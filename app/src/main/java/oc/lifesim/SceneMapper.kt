@@ -31,7 +31,12 @@ data class CharacterCard(
     val trust: Int,
 )
 
+data class BagItem(val id: String, val name: String, val description: String, val art: String, val count: Int, val category: String)
+
+data class RelationRow(val fromId: String, val fromName: String, val toName: String, val type: String, val axes: List<Pair<String, Float>>)
+
 data class HostState(
+    val worldName: String,
     val frame: SceneFrame,
     val time: String,
     val day: String,
@@ -39,6 +44,9 @@ data class HostState(
     val speed: TimeSpeed,
     val characters: List<CharacterCard>,
     val journal: List<JournalLine>,
+    val bag: List<BagItem>,
+    val relations: List<RelationRow>,
+    val residentCap: Int,
 )
 
 /** 把模擬狀態轉成渲染器與介面需要的不可變資料。只在模擬執行緒上呼叫。 */
@@ -85,10 +93,19 @@ object SceneMapper {
             val p = w.profile(s.id)
             val act = s.activity
             val room = w.roomAt(act?.targetX ?: s.x).name
+            val def = act?.let { content.interaction(it.interactionId) }
+            val with = act?.partnerId?.let { pid -> w.profiles.firstOrNull { it.id == pid }?.displayName }
+            val what = when {
+                def == null -> ""
+                with != null -> "和$with${def.verb}"
+                act.itemId != null -> "${def.verb}（${content.items[oc.core.model.ContentId(act.itemId!!)]?.name ?: ""}）"
+                else -> def.verb
+            }
             val activity = when {
                 act == null -> "正在想接下來要做什麼"
-                act.phase == Phase.APPROACH -> "正走去$room${content.interaction(act.interactionId).verb}"
-                else -> "在$room${content.interaction(act.interactionId).verb}"
+                act.phase == Phase.APPROACH && with != null -> "正走去找$with"
+                act.phase == Phase.APPROACH -> "正走去$room$what"
+                else -> "在$room$what"
             }
             val (emotion, strength) = sim.dominantEmotion(s.id)
             CharacterCard(
@@ -102,7 +119,18 @@ object SceneMapper {
                 trust = s.playerTrust.toInt(),
             )
         }
+        val bag = w.bag.entries.filter { it.value > 0 }.mapNotNull { (id, n) ->
+            content.items[oc.core.model.ContentId(id)]?.let { BagItem(id, it.name, it.description, it.art, n, it.category.label) }
+        }.sortedBy { it.category }
+        val relations = w.relationships.filter { r -> w.characters.any { it.id == r.from } && w.characters.any { it.id == r.to } }.map { r ->
+            RelationRow(
+                r.from.value, w.profile(r.from).displayName, w.profile(r.to).displayName, r.type,
+                listOf(oc.core.model.RelAxis.AFFINITY, oc.core.model.RelAxis.TRUST, oc.core.model.RelAxis.FAMILIARITY, oc.core.model.RelAxis.CLOSENESS)
+                    .map { it.label to r[it] },
+            )
+        }
         return HostState(
+            worldName = w.meta.name,
             frame = frame,
             time = GameTime.format(w.gameMs),
             day = "${GameTime.season(w.gameMs).label} · 第 ${GameTime.dayNumber(w.gameMs)} 天",
@@ -110,6 +138,9 @@ object SceneMapper {
             speed = w.speed,
             characters = cards,
             journal = journal,
+            bag = bag,
+            relations = relations,
+            residentCap = w.residentCap,
         )
     }
 
@@ -134,6 +165,19 @@ object SceneMapper {
             NeedKind.SOCIAL -> BubbleIcon.LONELY
             NeedKind.FUN -> BubbleIcon.QUESTION
             NeedKind.COMFORT, NeedKind.SAFETY, NeedKind.SOLITUDE -> BubbleIcon.SWEAT
+        }
+        if (act != null && act.partnerId != null && act.phase == Phase.LOOP) {
+            return when (act.topic?.substringBefore(':')) {
+                "sweets", "food" -> BubbleIcon.BOWL
+                "music" -> BubbleIcon.NOTE
+                "sunlight" -> BubbleIcon.SUN
+                "rain" -> BubbleIcon.RAIN
+                "reading" -> BubbleIcon.BOOK
+                "play" -> BubbleIcon.STAR
+                "weather" -> if (sim.world.weather.name in setOf("DRIZZLE", "RAIN", "STORM")) BubbleIcon.RAIN else BubbleIcon.SUN
+                "species", "identity" -> BubbleIcon.QUESTION
+                else -> BubbleIcon.HEART
+            }
         }
         if (act != null && act.phase != Phase.APPROACH) {
             val tags = content.interaction(act.interactionId).tags

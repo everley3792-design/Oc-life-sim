@@ -18,8 +18,16 @@ data class JournalLine(val seq: Long, val gameMs: Long, val text: String) {
  */
 class Journal(private val content: ContentRegistry) {
 
-    fun lines(world: WorldState, fromSeq: Long = 0, limit: Int = 200): List<JournalLine> =
-        world.log.asSequence().filter { it.seq >= fromSeq }.mapNotNull { line(world, it) }.toList().takeLast(limit)
+    fun lines(world: WorldState, fromSeq: Long = 0, limit: Int = 200): List<JournalLine> {
+        // 同一對角色 12 小時內只記一次被拒，日誌不被重複的小事洗版（紀錄本身仍完整保留）
+        val lastReject = HashMap<String, Long>()
+        return world.log.asSequence().filter { it.seq >= fromSeq }.filter { e ->
+            if (e.kind != LogKind.SOCIAL_REJECT) return@filter true
+            val key = "${e.characterId}>${e.detail["partner"]}"
+            val prev = lastReject[key]
+            if (prev != null && e.gameMs - prev < 12 * GameTime.MS_PER_HOUR) false else { lastReject[key] = e.gameMs; true }
+        }.mapNotNull { line(world, it) }.toList().takeLast(limit)
+    }
 
     fun line(world: WorldState, e: LogEntry): JournalLine? {
         val text = when (e.kind) {
@@ -34,6 +42,17 @@ class Journal(private val content: ContentRegistry) {
             }
             LogKind.PETTED -> petted(world, e)
             LogKind.WEATHER -> weather(e)
+            LogKind.SOCIAL -> social(world, e)
+            LogKind.SOCIAL_REJECT -> {
+                val i = content.interaction(e.interactionId ?: return null)
+                val b = nameOf(world, e.detail["partner"])
+                "${name(world, e)}走向$b，想${i.inviteVerb ?: i.verb}，但${b}現在不太想。"
+            }
+            LogKind.GIFT -> gift(world, e)
+            LogKind.ARRIVE -> "${name(world, e)}搬進了這個家。"
+            LogKind.DEPART -> "${name(world, e)}收拾好行李，搬離了這個家。"
+            LogKind.EXPAND -> "家裡加蓋了一間${e.detail["room"] ?: "新房間"}。"
+            LogKind.REFILL -> "早上的補給送到了，背包裡多了一些食物。"
             LogKind.FAIL -> null
             LogKind.START, LogKind.MOODLET, LogKind.WAKE -> null
         } ?: return null
@@ -52,6 +71,35 @@ class Journal(private val content: ContentRegistry) {
             .replace("{furniture}", furniture)
             .replace("{room}", room)
             .replace("{duration}", duration(e.durationGameMs))
+            .replace("{item}", e.detail["item"]?.let { content.items[oc.core.model.ContentId(it)]?.name } ?: "東西")
+    }
+
+    private fun social(world: WorldState, e: LogEntry): String? {
+        val i = content.interaction(e.interactionId ?: return null)
+        if (i.journal.isEmpty()) return null
+        val a = name(world, e)
+        val b = nameOf(world, e.detail["partner"])
+        val topic = e.detail["topic"]?.substringAfter(':') ?: "最近的事"
+        val base = i.journal[(mix(e.seq) % i.journal.size).toInt()]
+            .replace("{a}", a).replace("{b}", b).replace("{topic}", topic).replace("{duration}", duration(e.durationGameMs))
+        val tail = when (e.detail["outcome"]) {
+            "GREAT" -> listOf("兩個越聊越起勁。", "看起來氣氛很好。", "兩個都笑了。")[(mix(e.seq + 7) % 3).toInt()]
+            "AWKWARD" -> listOf("氣氛有點尷尬。", "好像有點對不上話。")[(mix(e.seq + 7) % 2).toInt()]
+            else -> ""
+        }
+        val rel = e.detail["newType"]?.let { "${a}覺得${b}現在是「$it」了。" } ?: ""
+        return base + tail + rel
+    }
+
+    private fun gift(world: WorldState, e: LogEntry): String {
+        val n = name(world, e)
+        val item = e.detail["item"]?.let { content.items[oc.core.model.ContentId(it)]?.name } ?: "禮物"
+        return when (e.detail["reaction"]) {
+            "LOVED" -> "你送給${n}一份$item。${n}開心得不得了。"
+            "LIKED" -> "你送給${n}一份$item，${n}很喜歡。"
+            "DISLIKED" -> "你想送${n}$item，但${n}好像不太喜歡，沒有收下。"
+            else -> "你送給${n}一份$item。"
+        }
     }
 
     private fun petted(world: WorldState, e: LogEntry): String {
@@ -74,8 +122,10 @@ class Journal(private val content: ContentRegistry) {
         Weather.STORM -> "遠處傳來雷聲。"
     }
 
-    private fun name(world: WorldState, e: LogEntry) =
-        e.characterId?.let { id -> world.profiles.firstOrNull { it.id == id }?.displayName } ?: "有人"
+    private fun name(world: WorldState, e: LogEntry) = nameOf(world, e.characterId?.value)
+
+    private fun nameOf(world: WorldState, id: String?): String =
+        id?.let { raw -> (world.profiles + world.departed).firstOrNull { it.id.value == raw }?.displayName } ?: "有人"
 
     companion object {
         fun duration(ms: Long): String {

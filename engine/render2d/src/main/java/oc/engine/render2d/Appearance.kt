@@ -16,6 +16,7 @@ data class SwaySpec(
 /** 外觀規格（C.9）。L0 只需要圖與腳底錨點；其餘欄位越完整，動作越細緻。 */
 data class AppearanceSpec(
     val id: String,
+    val image: String = "full.webp",
     val imageWidth: Float,
     val imageHeight: Float,
     val heightDp: Float,
@@ -26,6 +27,8 @@ data class AppearanceSpec(
     val eyes: List<EyeSpec>,
     val sway: List<SwaySpec>,
     val headMaxX: Float?, val headPivotX: Float, val headPivotY: Float,
+    /** 正面立繪用：頭部＝這個高度以上的區域，點頭改為上下位移。 */
+    val headMaxY: Float? = null,
 ) {
     companion object {
         fun parse(text: String): AppearanceSpec {
@@ -63,12 +66,13 @@ data class AppearanceSpec(
             val headRegion = o.optJSONObject("headRegion")
             val headPivot = headRegion?.let { pt(it, "pivot", w / 2, h * 0.6f) } ?: (w / 2 to h * 0.6f)
             return AppearanceSpec(
-                id = o.getString("id"), imageWidth = w, imageHeight = h,
+                id = o.getString("id"), image = o.optString("image", "full.webp"), imageWidth = w, imageHeight = h,
                 heightDp = o.optDouble("heightDp", 150.0).toFloat(), naturalFacing = o.optInt("naturalFacing", -1),
                 feetX = feet.first, feetY = feet.second, headX = head.first, headY = head.second,
                 mouthX = mouth.first, mouthY = mouth.second, eyes = eyes, sway = sway,
                 headMaxX = headRegion?.optDouble("maxX")?.takeIf { !it.isNaN() }?.toFloat(),
                 headPivotX = headPivot.first, headPivotY = headPivot.second,
+                headMaxY = headRegion?.optDouble("maxY")?.takeIf { !it.isNaN() }?.toFloat(),
             )
         }
     }
@@ -89,10 +93,13 @@ class AppearanceLibrary(private val open: (String) -> java.io.InputStream) {
 
     private val cache = HashMap<String, PuppetAsset?>()
 
+    /** 重新匯入或編輯外觀後清掉快取。 */
+    fun invalidate(id: String) { cache.remove(id) }
+
     fun get(id: String): PuppetAsset? = cache.getOrPut(id) {
         runCatching {
             val spec = AppearanceSpec.parse(open("characters/$id/appearance.json").bufferedReader().use { it.readText() })
-            val bmp = open("characters/$id/full.webp").use {
+            val bmp = open("characters/$id/${spec.image}").use {
                 BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 })
             } ?: return@runCatching null
             PuppetAsset(bmp, spec)

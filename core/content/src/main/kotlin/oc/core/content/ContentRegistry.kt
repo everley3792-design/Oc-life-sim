@@ -14,14 +14,17 @@ class ContentRegistry private constructor(
     val moodlets: Map<ContentId, MoodletDef>,
     val furniture: Map<ContentId, FurnitureDef>,
     val interactions: Map<ContentId, InteractionDef>,
+    val items: Map<ContentId, ItemDef>,
 ) {
     fun need(kind: NeedKind) = needs.getValue(kind)
     fun trait(id: ContentId) = traits.getValue(id)
     fun moodlet(id: ContentId) = moodlets.getValue(id)
     fun furniture(id: ContentId) = furniture.getValue(id)
     fun interaction(id: ContentId) = interactions.getValue(id)
+    fun item(id: ContentId) = items.getValue(id)
 
-    val selfInteractions: List<InteractionDef> by lazy { interactions.values.filter { it.target == TargetKind.SELF } }
+    val selfInteractions: List<InteractionDef> by lazy { interactions.values.filter { it.target == TargetKind.SELF && it.autonomous } }
+    val socialInteractions: List<InteractionDef> by lazy { interactions.values.filter { it.target == TargetKind.CHARACTER && it.autonomous } }
 
     companion object {
         val json = Json { ignoreUnknownKeys = false; isLenient = false }
@@ -48,6 +51,11 @@ class ContentRegistry private constructor(
             val moodlets = collect("moodlet", packs.flatMap { it.moodlets }) { it.id }
             val furniture = collect("furniture", packs.flatMap { it.furniture }) { it.id }
             val interactions = collect("interaction", packs.flatMap { it.interactions }) { it.id }
+            val items = collect("item", packs.flatMap { it.items }) { it.id }
+            items.forEach { (id, item) ->
+                if (item.starter !in 0..99 || item.dailyRefill !in 0..9) errors += "物品 $id 數量設定超出範圍"
+                item.needGain.values.forEach { if (!it.isFinite() || it !in -100f..100f) errors += "物品 $id 需求變化超出 ±100" }
+            }
 
             fun checkMoodlet(owner: String, raw: String?) {
                 if (raw != null && ContentId(raw) !in moodlets) errors += "$owner 引用不存在的心情小卡 $raw"
@@ -86,7 +94,7 @@ class ContentRegistry private constructor(
                     val def = interactions[iid]
                     when {
                         def == null -> errors += "家具 $id 提供不存在的互動 $raw"
-                        def.target != TargetKind.FURNITURE -> errors += "家具 $id 不能提供自身互動 $raw"
+                        def.target != TargetKind.FURNITURE -> errors += "家具 $id 不能提供非家具互動 $raw"
                         else -> advertised += iid
                     }
                 }
@@ -97,6 +105,9 @@ class ContentRegistry private constructor(
             interactions.forEach { (id, i) ->
                 if (i.minMinutes <= 0 || i.maxMinutes < i.minMinutes) errors += "互動 $id 持續時間不合法"
                 if (i.target == TargetKind.FURNITURE && id !in advertised) errors += "互動 $id 沒有任何家具提供"
+                if (i.target == TargetKind.CHARACTER && i.relationGain.isEmpty()) errors += "雙人互動 $id 沒有任何關係變化"
+                if (i.target != TargetKind.CHARACTER && i.relationGain.isNotEmpty()) errors += "互動 $id 不是雙人互動，不能有關係變化"
+                i.relationGain.values.forEach { if (!it.isFinite() || it !in -20f..20f) errors += "互動 $id 單次關係變化超出 ±20" }
                 i.needGain.forEach { (need, perHour) ->
                     val total = perHour * i.maxMinutes / 60f
                     when {
@@ -111,7 +122,7 @@ class ContentRegistry private constructor(
             }
 
             if (errors.isNotEmpty()) throw ContentValidationException(errors)
-            return ContentRegistry(needs, traits, moodlets, furniture, interactions)
+            return ContentRegistry(needs, traits, moodlets, furniture, interactions, items)
         }
 
         /** 載入內建內容包（classpath: /content/core.json）。 */

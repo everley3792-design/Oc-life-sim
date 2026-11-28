@@ -24,11 +24,14 @@ data class Candidate(
     val score: Float,
     val factors: List<Pair<String, Float>>,
     val criticalFor: NeedKind? = null,
+    /** 雙人互動的對象。 */
+    val partner: oc.core.model.CharacterId? = null,
+    val label: String = interaction.name,
 ) {
     fun explain(): String {
         val top = factors.sortedByDescending { abs(it.second - 1f) }.take(3)
             .joinToString("、") { (k, v) -> if (k.startsWith("+")) "${k.drop(1)} +${"%.2f".format(v)}" else "$k ×${"%.2f".format(v)}" }
-        return "${interaction.name}（${"%.2f".format(score)}）← $top"
+        return "$label（${"%.2f".format(score)}）← $top"
     }
 }
 
@@ -87,6 +90,20 @@ internal class UtilitySelector(
             if (!available(profile, state, def)) continue
             out += score(profile, state, def, null, -1, critical)
         }
+        for (other in world.characters) {
+            if (other.id == state.id || !socialTargetAvailable(other)) continue
+            state.blocked["social:${other.id}"]?.let { if (world.gameMs < it) continue }
+            val rel = world.relation(state.id, other.id) ?: continue
+            val otherProfile = world.profile(other.id)
+            for (def in content.socialInteractions) {
+                if (!available(profile, state, def)) continue
+                if (def.requiresBody.any { it !in otherProfile.bodyTags }) continue
+                if (rel[oc.core.model.RelAxis.FAMILIARITY] < def.minFamiliarity) continue
+                val needsComfort = mood.dominant(other).first in setOf(Emotion.SAD, Emotion.LONELY, Emotion.ANXIOUS)
+                if ("comfort" in def.tags && !needsComfort) continue
+                out += socialScore(profile, state, def, other, rel, critical, needsComfort)
+            }
+        }
         if (critical != null) {
             val addressing = out.filter { (it.interaction.needGain[critical] ?: 0f) > 0f }
             if (addressing.isNotEmpty()) return addressing.map { it.copy(criticalFor = critical) }.sortedByDescending { it.score }
@@ -105,6 +122,43 @@ internal class UtilitySelector(
         var r = rng.nextFloat() * weights.sum()
         for (i in top.indices) { r -= weights[i]; if (r <= 0f) return top[i] to ranked }
         return top.last() to ranked
+    }
+
+    /** 對方正在睡覺、處於危急狀態、已經在跟別人互動或有承諾時，不會被邀請。 */
+    fun socialTargetAvailable(other: CharacterState): Boolean {
+        val a = other.activity ?: return true
+        if (a.partnerId != null) return false
+        if (a.pose == "sleep" && a.phase == oc.core.model.Phase.LOOP) return false
+        return a.band.rank > oc.core.model.Band.COMMITMENT.rank
+    }
+
+    private fun socialScore(
+        profile: CharacterProfile, state: CharacterState, def: InteractionDef, other: CharacterState,
+        rel: oc.core.model.Relationship, critical: NeedKind?, needsComfort: Boolean,
+    ): Candidate {
+        val base = score(profile, state, def, null, -1, critical)
+        val factors = base.factors.toMutableList()
+        var s = base.score
+        fun mul(label: String, m: Float) { if (m != 1f) { s *= m; factors += label to m } }
+        val aff = rel[oc.core.model.RelAxis.AFFINITY]
+        val res = rel[oc.core.model.RelAxis.RESENTMENT]
+        mul("關係", (1f + 0.6f * aff / 100f - 0.8f * res / 100f).coerceIn(0.2f, 1.8f))
+        mul("主動性", 0.7f + 0.6f * profile.personality[Dim.INITIATIVE] / 100f)
+        val fam = rel[oc.core.model.RelAxis.FAMILIARITY]
+        if ("greet" in def.tags) mul(if (fam < 10f) "還不熟" else "已經熟了", if (fam < 10f) 2.2f else 0.15f)
+        if (needsComfort && "comfort" in def.tags) mul("對方心情不好", 2f + profile.personality.norm(Dim.EMPATHY))
+        mul("距離", 1f / (1f + abs(other.x - state.x) / 900f))
+        val socialToday = state.recent.count {
+            world.gameMs - it.endedGameMs < GameTime.MS_PER_DAY && content.interactions[it.interactionId]?.target == oc.core.content.TargetKind.CHARACTER
+        }
+        if (socialToday > 0) mul("今天已社交 $socialToday 次", 1f / (1f + 0.22f * socialToday))
+        if (state.needs.getValue(NeedKind.SOCIAL) > 80f) mul("社交需求已滿", 0.6f)
+        state.recent.lastOrNull { it.interactionId.value == def.id }?.let {
+            val since = (world.gameMs - it.endedGameMs).toFloat()
+            if (since < SimConfig.NOVELTY_WINDOW_GAME_MS) mul("剛和人互動過", 0.4f + 0.6f * since / SimConfig.NOVELTY_WINDOW_GAME_MS)
+        }
+        val name = world.profile(other.id).displayName
+        return Candidate(def, null, -1, s, factors, partner = other.id, label = "和${name}${def.verb}")
     }
 
     fun criticalNeed(state: CharacterState): NeedKind? =

@@ -13,12 +13,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import oc.core.content.ContentRegistry
 import oc.core.model.CharacterId
+import oc.core.model.CharacterProfile
 import oc.core.model.GameTime
 import oc.core.model.OfflineProgress
 import oc.core.model.TimeSpeed
+import oc.core.persist.WorldJson
 import oc.core.persist.WorldStore
+import oc.core.persist.WorldSummary
 import oc.core.sim.Simulation
 import oc.core.sim.WorldFactory
 import oc.core.text.Journal
@@ -37,11 +43,13 @@ class SimHost(context: Context) {
     private val dispatcher = Executors.newSingleThreadExecutor { r -> Thread(r, "sim").apply { isDaemon = true } }.asCoroutineDispatcher()
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
     private val store = WorldStore(appContext.filesDir)
+    val library = CharacterLibrary(appContext)
 
-    private lateinit var content: ContentRegistry
-    private lateinit var journal: Journal
+    val content: ContentRegistry by lazy { ContentRegistry.builtin() }
+    private val journal by lazy { Journal(content) }
     private var sim: Simulation? = null
     private var loopJob: Job? = null
+    private var foreground = false
     private var lastSaveAt = 0L
     private var journalCache: List<JournalLine> = emptyList()
     private var journalLogKey = -1L
@@ -50,52 +58,38 @@ class SimHost(context: Context) {
     val state: StateFlow<HostState?> = _state
     private val _away = MutableStateFlow<AwaySummary?>(null)
     val away: StateFlow<AwaySummary?> = _away
+    private val _openWorld = MutableStateFlow<String?>(null)
+    val openWorld: StateFlow<String?> = _openWorld
+    private val _worlds = MutableStateFlow<List<WorldSummary>>(emptyList())
+    val worlds: StateFlow<List<WorldSummary>> = _worlds
+    private val _libraryVersion = MutableStateFlow(0)
+    /** 角色庫變動時遞增，讓介面重新讀取。 */
+    val libraryVersion: StateFlow<Int> = _libraryVersion
 
-    fun start() {
-        scope.launch {
-            val s = ensureLoaded()
-            catchUpOffline(s)
-            loopJob?.cancelAndJoin()
-            loopJob = launch { loop(s) }
-        }
+    // ───────────── 生命週期 ─────────────
+
+    fun onForeground() = scope.launch {
+        foreground = true
+        refreshWorlds()
+        sim?.let { catchUpOffline(it); startLoop(it) }
     }
 
-    fun stop() {
-        scope.launch {
-            loopJob?.cancelAndJoin()
-            loopJob = null
-            sim?.let { save(it) }
-        }
+    fun onBackground() = scope.launch {
+        foreground = false
+        stopLoop()
+        sim?.let { save(it) }
     }
 
-    private fun ensureLoaded(): Simulation {
-        sim?.let { return it }
-        content = ContentRegistry.builtin()
-        journal = Journal(content)
-        val world = if (store.exists(WORLD_ID)) {
-            runCatching { store.load(WORLD_ID) }.getOrNull()
-        } else null
-        val w = world ?: WorldFactory.createApartment(
-            content, WORLD_ID, "肉桂捲的家", seed = System.currentTimeMillis(), createdAtEpochMs = System.currentTimeMillis(),
-        ).also { store.save(it, System.currentTimeMillis()) }
-        return Simulation(w, content).also { sim = it }
+    private suspend fun startLoop(s: Simulation) {
+        stopLoop()
+        if (!foreground) return
+        loopJob = scope.launch { loop(s) }
     }
 
-    private fun catchUpOffline(s: Simulation) {
-        val w = s.world
-        if (w.offlineProgress != OfflineProgress.REALTIME || w.lastSavedRealEpochMs <= 0) return
-        val away = System.currentTimeMillis() - w.lastSavedRealEpochMs
-        if (away < 60_000) return
-        val result = s.catchUp(away)
-        if (result.advancedGameMs >= 30 * GameTime.MS_PER_MINUTE) {
-            val lines = w.log.filter { it.seq in result.fromSeq..result.toSeq }.mapNotNull { journal.line(w, it) }
-            _away.value = AwaySummary(Journal.duration(result.advancedGameMs), pickHighlights(lines))
-        }
-        save(s)
+    private suspend fun stopLoop() {
+        loopJob?.cancelAndJoin()
+        loopJob = null
     }
-
-    private fun pickHighlights(lines: List<JournalLine>): List<JournalLine> =
-        if (lines.size <= 5) lines else lines.filterIndexed { i, _ -> i % (lines.size / 5 + 1) == 0 }.take(5)
 
     private suspend fun loop(s: Simulation) {
         var last = SystemClock.elapsedRealtime()
@@ -109,12 +103,85 @@ class SimHost(context: Context) {
         }
     }
 
+    // ───────────── 世界管理（§1.4、§4.1） ─────────────
+
+    private fun refreshWorlds() { _worlds.value = runCatching { store.list() }.getOrDefault(emptyList()) }
+
+    fun refresh() = scope.launch { refreshWorlds() }
+
+    fun open(id: String) = scope.launch {
+        stopLoop()
+        sim?.let { save(it) }
+        val w = runCatching { store.load(id) }.getOrNull() ?: return@launch refreshWorlds()
+        val s = Simulation(w, content)
+        sim = s
+        journalLogKey = -1
+        _away.value = null
+        catchUpOffline(s)
+        _openWorld.value = id
+        publish(s)
+        startLoop(s)
+    }
+
+    fun close() = scope.launch {
+        stopLoop()
+        sim?.let { save(it) }
+        sim = null
+        _state.value = null
+        _away.value = null
+        _openWorld.value = null
+        refreshWorlds()
+    }
+
+    fun create(name: String, lore: String, residentIds: List<String>) = scope.launch {
+        val profiles = residentIds.mapNotNull { library.profile(it) }
+        val id = newWorldId()
+        val w = WorldFactory.createApartment(content, id, name.ifBlank { "新世界" }, System.currentTimeMillis(), System.currentTimeMillis(), profiles, lore)
+        store.save(w, System.currentTimeMillis())
+        refreshWorlds()
+        open(id)
+    }
+
+    /** 複製世界：完整的平行副本，之後各自發展。 */
+    fun copy(id: String) = scope.launch {
+        val src = runCatching { store.load(id) }.getOrNull() ?: return@launch
+        val obj = WorldJson.json.parseToJsonElement(WorldJson.encode(src)).jsonObject
+        val meta = obj["meta"]!!.jsonObject
+        val newMeta = JsonObject(meta + mapOf("id" to JsonPrimitive(newWorldId()), "name" to JsonPrimitive("${src.meta.name}（副本）")))
+        val copy = WorldJson.decode(JsonObject(obj + ("meta" to newMeta)).toString())
+        store.save(copy, System.currentTimeMillis())
+        refreshWorlds()
+    }
+
+    fun delete(id: String) = scope.launch {
+        if (_openWorld.value == id) return@launch
+        store.delete(id)
+        refreshWorlds()
+    }
+
+    private fun newWorldId() = "w" + java.lang.Long.toString(System.currentTimeMillis(), 36) + (0..99).random()
+
+    private fun catchUpOffline(s: Simulation) {
+        val w = s.world
+        if (w.offlineProgress != OfflineProgress.REALTIME || w.lastSavedRealEpochMs <= 0) return
+        val awayMs = System.currentTimeMillis() - w.lastSavedRealEpochMs
+        if (awayMs < 60_000) return
+        val result = s.catchUp(awayMs)
+        if (result.advancedGameMs >= 30 * GameTime.MS_PER_MINUTE) {
+            val lines = journal.lines(w, fromSeq = result.fromSeq).filter { it.seq <= result.toSeq }
+            _away.value = AwaySummary(Journal.duration(result.advancedGameMs), pickHighlights(lines))
+        }
+        save(s)
+    }
+
+    private fun pickHighlights(lines: List<JournalLine>): List<JournalLine> =
+        if (lines.size <= 5) lines else lines.filterIndexed { i, _ -> i % (lines.size / 5 + 1) == 0 }.take(5)
+
     private fun publish(s: Simulation) {
         val w = s.world
-        val key = w.nextSeq
-        if (key != journalLogKey) {
+        if (w.nextSeq != journalLogKey) {
             journalCache = journal.lines(w, limit = 150).asReversed()
-            journalLogKey = key
+            journalLogKey = w.nextSeq
         }
         _state.value = SceneMapper.map(s, content, SystemClock.elapsedRealtime(), journalCache)
     }
@@ -136,8 +203,29 @@ class SimHost(context: Context) {
         s.why(CharacterId(id)).take(5).map { it.explain() }
     }
 
+    suspend fun give(itemId: String, characterId: String): Simulation.GiftResult? = withContext(dispatcher) {
+        val s = sim ?: return@withContext null
+        s.give(itemId, CharacterId(characterId)).also { publish(s) }
+    }
+
+    /** 邀請角色庫中的角色入住目前的世界。回傳錯誤訊息，成功時為 null。 */
+    suspend fun invite(templateId: String): String? = withContext(dispatcher) {
+        val s = sim ?: return@withContext "沒有開啟的世界"
+        val p = s.world.departed.firstOrNull { it.id.value == templateId } ?: library.profile(templateId) ?: return@withContext "找不到角色"
+        s.addResident(p).also { if (it == null) { save(s); publish(s) } }
+    }
+
+    fun removeResident(id: String) = scope.launch { sim?.let { it.removeResident(CharacterId(id)); save(it); publish(it) } }
+
+    fun updateResident(profile: CharacterProfile) = scope.launch { sim?.let { it.updateProfile(profile); save(it); publish(it) } }
+
+    suspend fun residentProfile(id: String): CharacterProfile? = withContext(dispatcher) {
+        sim?.world?.profiles?.firstOrNull { it.id.value == id }
+    }
+
+    fun libraryChanged() { _libraryVersion.value++ }
+
     companion object {
-        const val WORLD_ID = "home"
         const val TICK_MS = 100L
     }
 }

@@ -18,7 +18,9 @@ internal class NeedSystem(private val world: WorldState, private val content: Co
     fun update(profile: CharacterProfile, state: CharacterState, gameDtMs: Long) {
         val hours = gameDtMs.toFloat() / GameTime.MS_PER_HOUR
         val act = state.activity
-        val looping = act != null && act.phase == Phase.LOOP
+        // 雙人互動：對方還沒到場時只是在等，不算開始
+        val partnerReady = act?.partnerId?.let { pid -> world.characters.firstOrNull { it.id == pid }?.activity?.phase == Phase.LOOP } ?: true
+        val looping = act != null && act.phase == Phase.LOOP && partnerReady
         val sleeping = looping && act!!.pose == "sleep"
         val interaction = if (looping) content.interaction(act!!.interactionId) else null
         val othersInRoom = othersInRoom(state)

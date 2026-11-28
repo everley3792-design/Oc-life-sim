@@ -171,8 +171,14 @@ class PuppetRenderer {
             px = sw.pivotX + dx * cos(ang) - dy * sin(ang)
             py = sw.pivotY + dx * sin(ang) + dy * cos(ang)
         }
+        val hy = s.headMaxY
+        if (p.head != 0f && hy != null) {
+            // 正面立繪：頭部上下輕點
+            val w = smooth((hy - y) / (s.imageHeight * 0.12f))
+            py -= p.head * 1.4f * w
+        }
         val hm = s.headMaxX
-        if (p.head != 0f && hm != null) {
+        if (p.head != 0f && hm != null && hy == null) {
             val w = smooth((hm - x) / 90f)
             if (w > 0f) {
                 // 頭在原圖的朝向那一側；朝左時正角度＝往下點頭。

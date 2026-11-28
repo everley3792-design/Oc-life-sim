@@ -80,6 +80,8 @@ class RoomPainter {
             "peach" -> 0xFFF3DAC8.toInt() to 0xFFEACBB5.toInt()
             "mint" -> 0xFFDDEBDF.toInt() to 0xFFCCDFD1.toInt()
             "sky" -> 0xFFD9E7F1.toInt() to 0xFFC8DAE8.toInt()
+            "lavender" -> 0xFFE6DEF0.toInt() to 0xFFD8CDE6.toInt()
+            "sage" -> 0xFFE2E8D6.toInt() to 0xFFD3DCC4.toInt()
             else -> 0xFFF4E9D5.toInt() to 0xFFE9DABF.toInt()
         }
         val (floorC, floorL) = when (room.floor) {
@@ -93,7 +95,7 @@ class RoomPainter {
         fill.color = wallC; c.drawRect(x0, 0f, x1, SceneMetrics.FLOOR_TOP, fill)
         fill.color = patC
         when (room.wallpaper) {
-            "peach", "mint" -> { var x = x0 + 14f; while (x < x1) { c.drawRect(x, 0f, x + 7f, SceneMetrics.FLOOR_TOP, fill); x += 28f } }
+            "peach", "mint", "lavender" -> { var x = x0 + 14f; while (x < x1) { c.drawRect(x, 0f, x + 7f, SceneMetrics.FLOOR_TOP, fill); x += 28f } }
             "sky" -> { var y = 150f; while (y < SceneMetrics.FLOOR_TOP) { c.drawRect(x0, y, x1, y + 1.5f, fill); y += 24f }
                 var x = x0; while (x < x1) { c.drawRect(x, 150f, x + 1.5f, SceneMetrics.FLOOR_TOP, fill); x += 24f } }
             else -> { var y = 20f; var row = 0

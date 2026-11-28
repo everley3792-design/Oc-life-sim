@@ -43,7 +43,7 @@ class FurnitureInstance(
     val roomId: RoomId,
     /** 家具中心的世界 x 座標（dp）。 */
     val x: Float,
-    val owner: CharacterId? = null,
+    var owner: CharacterId? = null,
     /** 使用位索引 → 預約者。 */
     val reservations: MutableMap<Int, CharacterId> = mutableMapOf(),
 )
@@ -73,7 +73,18 @@ class Activity(
     var interruptReason: String? = null,
     /** 是否進入過循環階段：決定中斷時要不要寫入紀錄。 */
     var reachedLoop: Boolean = false,
+    /** 雙人互動的對象；兩人的 Activity 共用同一個 sessionId。 */
+    val partnerId: CharacterId? = null,
+    val sessionId: Long = 0,
+    val initiator: Boolean = false,
+    val topic: String? = null,
+    val outcome: SocialOutcome? = null,
+    /** 玩家送的物品（吃禮物、玩禮物時）。 */
+    val itemId: String? = null,
 )
+
+@Serializable
+enum class SocialOutcome(val label: String) { GREAT("融洽"), GOOD("普通"), AWKWARD("尷尬") }
 
 /** 被打斷而待續的互動（D.4 規則 4）。 */
 @Serializable
@@ -117,10 +128,15 @@ class CharacterState(
     var petsInWindow: Int = 0,
     var petWindowStartGameMs: Long = 0,
     var lastDecisionExplain: List<String> = emptyList(),
+    /** 收藏起來的禮物（之後的情感價值系統會用到，§33.5）。 */
+    val treasures: MutableList<Treasure> = mutableListOf(),
 )
 
 @Serializable
-enum class LogKind { START, FINISH, INTERRUPT, RESUME, FAIL, PETTED, MOODLET, WAKE, WEATHER }
+data class Treasure(val itemId: String, val fromPlayer: Boolean, val gameMs: Long)
+
+@Serializable
+enum class LogKind { START, FINISH, INTERRUPT, RESUME, FAIL, PETTED, MOODLET, WAKE, WEATHER, SOCIAL, SOCIAL_REJECT, GIFT, ARRIVE, DEPART, REFILL, EXPAND }
 
 /** 動作紀錄：觀察日誌、回放與記憶的唯一事實來源。 */
 @Serializable
@@ -154,8 +170,8 @@ class WorldState(
     var speed: TimeSpeed = TimeSpeed.NORMAL,
     var weather: Weather = Weather.SUNNY,
     var nextWeatherCheckGameMs: Long = 0,
-    val rooms: List<Room>,
-    val furniture: List<FurnitureInstance>,
+    val rooms: MutableList<Room>,
+    val furniture: MutableList<FurnitureInstance>,
     val profiles: MutableList<CharacterProfile>,
     val characters: MutableList<CharacterState>,
     val log: MutableList<LogEntry> = mutableListOf(),
@@ -165,15 +181,26 @@ class WorldState(
     var nextSeq: Long = 1,
     var lastSavedRealEpochMs: Long = 0,
     var offlineProgress: OfflineProgress = OfflineProgress.REALTIME,
+    /** 有向關係（A→B 與 B→A 各一筆，§8.1）。 */
+    val relationships: MutableList<Relationship> = mutableListOf(),
+    /** 玩家的背包：物品 ID → 數量。 */
+    val bag: MutableMap<String, Int> = mutableMapOf(),
+    var lastRefillDay: Int = 0,
+    /** 搬離的居民：保留資料，重新邀請時關係與回憶都還在（§31）。 */
+    val departed: MutableList<CharacterProfile> = mutableListOf(),
+    var nextSessionId: Long = 1,
+    /** 住宅最多容納幾位居民（擴建上限）。 */
+    var residentCap: Int = 4,
 ) {
     fun profile(id: CharacterId): CharacterProfile = profiles.first { it.id == id }
+    fun relation(from: CharacterId, to: CharacterId): Relationship? = relationships.firstOrNull { it.from == from && it.to == to }
     fun state(id: CharacterId): CharacterState = characters.first { it.id == id }
     fun furniture(id: FurnitureId): FurnitureInstance = furniture.first { it.id == id }
     fun roomAt(x: Float): Room = rooms.firstOrNull { it.contains(x) } ?: if (x < rooms.first().x0) rooms.first() else rooms.last()
     val worldWidth: Float get() = rooms.maxOf { it.x1 }
 
     companion object {
-        const val SCHEMA_VERSION = 1
+        const val SCHEMA_VERSION = 2
         /** 記錄保留上限；超過時舊紀錄只保留重要事件（記憶已另存）。 */
         const val LOG_CAP = 4000
     }

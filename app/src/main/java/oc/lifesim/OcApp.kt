@@ -14,8 +14,8 @@ class OcApp : Application() {
         host = SimHost(this)
         // App 在前景時完整模擬；離開時停止並存檔，回來時離線補算（D.3）。
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) = host.start()
-            override fun onStop(owner: LifecycleOwner) = host.stop()
+            override fun onStart(owner: LifecycleOwner) { host.onForeground() }
+            override fun onStop(owner: LifecycleOwner) { host.onBackground() }
         })
     }
 }

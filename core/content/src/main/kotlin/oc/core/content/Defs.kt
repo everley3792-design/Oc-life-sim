@@ -6,6 +6,7 @@ import oc.core.model.ContentId
 import oc.core.model.Emotion
 import oc.core.model.Lane
 import oc.core.model.NeedKind
+import oc.core.model.RelAxis
 import oc.core.model.Weather
 
 @Serializable
@@ -75,7 +76,7 @@ data class FurnitureDef(
 )
 
 @Serializable
-enum class TargetKind { SELF, FURNITURE }
+enum class TargetKind { SELF, FURNITURE, CHARACTER }
 
 @Serializable
 data class InteractionDef(
@@ -99,8 +100,36 @@ data class InteractionDef(
     val ownerOnly: Boolean = false,
     /** 角色自己決定的閒晃類互動會在房間內隨機挑位置。 */
     val roam: Boolean = false,
-    /** 觀察日誌模板；可用 {name} {verb} {furniture} {room} {duration}。 */
+    /** 觀察日誌模板；可用 {name} {verb} {furniture} {room} {duration} {item}；雙人互動用 {a} {b} {topic}。 */
     val journal: List<String> = emptyList(),
+    /** 雙人互動完成時的關係變化（融洽 ×1.5、尷尬時大幅打折）。 */
+    val relationGain: Map<RelAxis, Float> = emptyMap(),
+    /** 發起者對對象的熟悉度至少要多少才會考慮這個互動。 */
+    val minFamiliarity: Float = 0f,
+    /** 邀約時的說法，例如「聊聊天」。 */
+    val inviteVerb: String? = null,
+    /** false：只由玩家或事件觸發，角色不會自己選。 */
+    val autonomous: Boolean = true,
+)
+
+@Serializable
+enum class ItemCategory(val label: String) { FOOD("食物"), DRINK("飲料"), GIFT("禮物"), TOY("玩具") }
+
+@Serializable
+data class ItemDef(
+    val id: String,
+    val name: String,
+    val description: String,
+    val category: ItemCategory,
+    /** 程式繪製圖示的鍵。 */
+    val art: String,
+    val tags: List<String> = emptyList(),
+    /** 吃完、喝完時一次給予的需求變化。 */
+    val needGain: Map<NeedKind, Float> = emptyMap(),
+    /** 新世界背包裡的初始數量。 */
+    val starter: Int = 0,
+    /** 每天早上 6 點補給的數量。 */
+    val dailyRefill: Int = 0,
 )
 
 @Serializable
@@ -112,6 +141,7 @@ data class ContentPack(
     val moodlets: List<MoodletDef> = emptyList(),
     val furniture: List<FurnitureDef> = emptyList(),
     val interactions: List<InteractionDef> = emptyList(),
+    val items: List<ItemDef> = emptyList(),
 )
 
 fun cid(raw: String) = ContentId(raw)

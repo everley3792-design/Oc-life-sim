@@ -5,7 +5,6 @@ import oc.core.model.AgeStage
 import oc.core.model.AppearanceRef
 import oc.core.model.CharacterId
 import oc.core.model.CharacterProfile
-import oc.core.model.CharacterState
 import oc.core.model.Chronotype
 import oc.core.model.ContentId
 import oc.core.model.Dim
@@ -64,6 +63,7 @@ object WorldFactory {
         seed: Long,
         createdAtEpochMs: Long,
         residents: List<CharacterProfile> = listOf(DefaultCharacters.cinnamonRoll()),
+        lore: String = "",
     ): WorldState {
         val rooms = listOf(
             Room(RoomId("bedroom"), "臥室", 0f, ROOM_WIDTH, wallpaper = "peach", floor = "wood_light"),
@@ -72,12 +72,11 @@ object WorldFactory {
             Room(RoomId("bath"), "浴室", ROOM_WIDTH * 3, ROOM_WIDTH, wallpaper = "sky", floor = "tile_blue"),
         )
         var n = 0
-        fun f(def: String, room: String, x: Float, owner: CharacterId? = null) =
-            FurnitureInstance(FurnitureId("f${++n}_$def"), ContentId("core:furniture/$def"), RoomId(room), x, owner)
+        fun f(def: String, room: String, x: Float) =
+            FurnitureInstance(FurnitureId("f${++n}_$def"), ContentId("core:furniture/$def"), RoomId(room), x)
 
-        val owner = residents.firstOrNull()?.id
-        val furniture = listOf(
-            f("bed_single", "bedroom", 95f, owner),
+        val furniture = mutableListOf(
+            f("bed_single", "bedroom", 95f),
             f("window_bedroom", "bedroom", 200f),
             f("desk", "bedroom", 295f),
             f("lamp_floor", "bedroom", 22f),
@@ -98,16 +97,20 @@ object WorldFactory {
             f("plant_pot", "bath", 1205f),
         )
         furniture.forEach { content.furniture(it.defId) } // 確認全部存在
-        val characters = residents.mapIndexed { i, p ->
-            CharacterState(p.id, x = 180f + i * 60f, lane = Lane.MID, facing = -1)
-        }
-        return WorldState(
-            meta = WorldMeta(id = id, name = name, seed = seed, createdAtEpochMs = createdAtEpochMs, styleTags = listOf("溫馨日常")),
+        val world = WorldState(
+            meta = WorldMeta(id = id, name = name, lore = lore, seed = seed, createdAtEpochMs = createdAtEpochMs, styleTags = listOf("溫馨日常")),
             gameMs = GameTime.at(1, 7, 30),
-            rooms = rooms,
+            rooms = rooms.toMutableList(),
             furniture = furniture,
-            profiles = residents.toMutableList(),
-            characters = characters.toMutableList(),
+            profiles = mutableListOf(),
+            characters = mutableListOf(),
+            lastRefillDay = 1,
         )
+        content.items.values.filter { it.starter > 0 }.forEach { world.bag[it.id] = it.starter }
+        val sim = Simulation(world, content)
+        residents.forEach { p -> sim.addResident(p)?.let { error(it) } }
+        // 第一位居民從臥室開始一天
+        world.characters.firstOrNull()?.let { it.x = 180f }
+        return world
     }
 }

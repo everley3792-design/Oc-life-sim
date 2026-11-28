@@ -36,7 +36,12 @@ class SceneView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     var liftScenePx: Float = 0f
         set(value) { field = value; invalidate() }
 
+    /** 拖曳物品時，手指下方的角色會被高亮（有效投放區域，§13.3）。 */
+    var highlightId: String? = null
+        set(value) { if (field != value) { field = value; invalidate() } }
+
     private var frame: SceneFrame? = null
+    private val glowPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
     private val painter = RoomPainter()
     private val puppet = PuppetRenderer()
     private val density = resources.displayMetrics.density
@@ -114,6 +119,11 @@ class SceneView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         val y = sy + (targetY - sy) * (1 - exp(-dt * 8f))
         shownX[v.id] = x; shownY[v.id] = y
         val b = bounds.getOrPut(v.id) { RectF() }
+        if (highlightId == v.id) {
+            glowPaint.color = 0x55F2B84B
+            val r = RectF(x - 70f, y - 12f, x + 70f, y + 12f)
+            c.drawOval(r, glowPaint)
+        }
         puppet.draw(c, asset, v, t, x, y, b)
     }
 
@@ -168,6 +178,9 @@ class SceneView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     private var strokeSign = 0f
     private var strokeTravel = 0f
     private var reversals = 0
+
+    /** 以 View 座標查詢角色（拖放投放用）。 */
+    fun characterAtScreen(px: Float, py: Float): String? = characterAt(px, py)
 
     private fun characterAt(px: Float, py: Float): String? {
         val k = pxPerDp()
