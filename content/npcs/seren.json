@@ -2,13 +2,6 @@
  "id": "npc.seren",
  "name": "賽倫",
  "fullName": "賽倫・薇恩",
- "aliases": [
-  "賽倫",
-  "詩人",
-  "吟遊詩人",
-  "精靈詩人",
-  "歌手"
- ],
  "unknownName": "精靈詩人",
  "age": 128,
  "race": "race.elf",
@@ -163,13 +156,6 @@
   {
    "id": "songs",
    "label": "你唱的是什麼歌？",
-   "keywords": [
-    "歌",
-    "唱",
-    "音樂",
-    "舊歌",
-    "律"
-   ],
    "text": [
     {
      "text": "「舊歌。」賽倫撫過琴弦，「靜默之年前的歌謠。我只唱旋律，不唱裡面的『律』——就是那些會牽動魔力的音節。」她笑了笑，「至少，在衛兵隊長聽得到的時候不唱。」"
@@ -187,12 +173,6 @@
   {
    "id": "license",
    "label": "你的執照",
-   "keywords": [
-    "執照",
-    "過期",
-    "靜鐘會",
-    "衛兵"
-   ],
    "text": [
     {
      "text": "賽倫的笑容淡了下來。「……過期了。三年前續照的時候，靜鐘會要我發誓『永不唱律』。我拒絕了。」她看著自己的手，「律不是只有毀滅的那一種。有些律是用來修補的。我不能發誓忘記它們。」"
@@ -231,12 +211,6 @@
   {
    "id": "ward_song",
    "label": "守鈴之律",
-   "keywords": [
-    "守鈴",
-    "守鈴之律",
-    "旋律",
-    "古歌"
-   ],
    "text": [
     {
      "text": "賽倫的手停在琴弦上。「……你從哪裡知道的？」她深吸一口氣，「是的。我知道一段旋律，古代守鈴人用它來喚醒守鈴。如果守鈴裂了，這首歌也沒用。可是如果有人修好了它……」她看著你，「帶我去。讓我在它面前唱一次。」"
@@ -282,13 +256,6 @@
   {
    "id": "travel",
    "label": "旅途的故事",
-   "keywords": [
-    "旅行",
-    "旅途",
-    "故事",
-    "外面",
-    "各地"
-   ],
    "text": [
     {
      "text": "「東方群島的漁民會對著海唱歌，他們說鯨魚聽得懂。霜冠高地的山民在雪崩前會敲冰鐘。南方赤沙原的人根本不唱歌——他們說沙子會把聲音吃掉。」賽倫笑了，「每個地方都有自己對聲音的害怕和愛。」"
@@ -311,11 +278,6 @@
   {
    "id": "flirt",
    "label": "和她多聊一會兒",
-   "keywords": [
-    "喜歡",
-    "陪你",
-    "聊聊"
-   ],
    "text": [
     {
      "text": "賽倫歪著頭，耳上的銀環輕輕響了一下。「嗯？今天的你看起來有話要說。」"
@@ -395,11 +357,6 @@
   {
    "id": "confess",
    "label": "告訴她你的心意",
-   "keywords": [
-    "告白",
-    "心意",
-    "在一起"
-   ],
    "text": [
     {
      "text": "賽倫放下魯特琴，安靜地看著你。過了很久，她伸手把你額前的頭髮撥開。「我是個流浪的人。」她輕聲說，「我不知道我會在白蘆渡待多久。如果你不介意一首歌只唱到一半……那我願意。」"
@@ -452,11 +409,6 @@
   {
    "id": "confess_no",
    "label": "告訴她你的心意",
-   "keywords": [
-    "告白",
-    "心意",
-    "在一起"
-   ],
    "text": [
     {
      "text": "賽倫溫柔地笑了，搖搖頭。「你是個好人。可是我的心還在路上，還沒停下來。」她握了握你的手，「我們做朋友吧。最好的那一種。」"
@@ -496,14 +448,62 @@
      "text": "向她告白，她婉拒了"
     }
    ]
-  }
- ],
- "unknownTopic": [
-  {
-   "text": "「這個嘛……我可以為它寫一首歌，但我不知道答案。」"
   },
   {
-   "text": "賽倫撥了一個疑問的和弦。"
+   "id": "join_party",
+   "label": "一起去冒險吧",
+   "text": [
+    {
+     "text": "賽倫挑了挑眉。「你是說——一起？」她笑了，「我很久沒有同路人了。"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "not",
+      "cond": {
+       "type": "flag",
+       "id": "recruited.npc.seren"
+      }
+     },
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "trust",
+      "gte": 12
+     },
+     {
+      "type": "any",
+      "of": [
+       {
+        "type": "flag",
+        "id": "seren_will_sing"
+       },
+       {
+        "type": "quest",
+        "id": "q.bells",
+        "state": "active"
+       },
+       {
+        "type": "quest",
+        "id": "q.seren_song",
+        "state": "completed"
+       }
+      ]
+     }
+    ]
+   },
+   "refusal": "「我再想想。」",
+   "effects": [
+    {
+     "type": "party",
+     "npc": "npc.seren",
+     "op": "join"
+    }
+   ],
+   "once": false,
+   "hideAfter": true
   }
  ],
  "observe": [
@@ -543,5 +543,104 @@
   }
  ],
  "romanceable": true,
- "sociability": 0.75
+ "sociability": 0.75,
+ "look": {
+  "skin": "#efd4b8",
+  "hair": "#5a3b2a",
+  "hairStyle": "short",
+  "eyes": "#3f7f6a",
+  "ears": "pointed",
+  "beard": "none",
+  "outfit": "#4a7a5a",
+  "accent": "#e0d08a",
+  "extra": "none",
+  "tall": 1
+ },
+ "companion": {
+  "role": "吟遊詩人・支援",
+  "hp": 20,
+  "ac": 12,
+  "toHit": 4,
+  "damage": "1d6",
+  "damageType": "pierce",
+  "attackName": "細劍刺擊",
+  "support": {
+   "name": "安魂小調",
+   "dice": "1d8",
+   "below": 0.5,
+   "every": 2,
+   "text": "撥動琴弦，一段溫柔的低律拂過傷口"
+  },
+  "joinText": "「那就一起走吧。」賽倫把魯特琴背到肩上，笑得像個終於找到同路人的旅人，「我負責唱，你負責別讓我被咬。」",
+  "leaveText": "「我在酒館等你。」賽倫朝你揮揮手，「想聽歌了就來。」"
+ },
+ "banter": [
+  {
+   "id": "market",
+   "location": "loc.market",
+   "text": [
+    {
+     "text": "「滿街的鈴。」賽倫仰頭笑了，「這座鎮把整個世界的恐懼，都掛成了裝飾品。我喜歡。」"
+    }
+   ],
+   "cooldownHours": 48
+  },
+  {
+   "id": "forest",
+   "location": "loc.forest_edge",
+   "text": [
+    {
+     "text": "賽倫停下腳步，側耳聽了很久。「你聽見了嗎？……沒有風的時候，它們在呼吸。」"
+    }
+   ],
+   "cooldownHours": 48
+  },
+  {
+   "id": "grove",
+   "location": "loc.bell_grove",
+   "text": [
+    {
+     "text": "「小聲點。」賽倫壓低聲音，「這種地方的安靜是活的，會把你說的每一句話記下來。」"
+    }
+   ],
+   "cooldownHours": 72
+  },
+  {
+   "id": "tower",
+   "location": "loc.old_watchtower",
+   "text": [
+    {
+     "text": "賽倫的手按在琴上，指節發白。「我來過很多地方。第一次，我不想唱歌。」"
+    }
+   ],
+   "cooldownHours": 72
+  },
+  {
+   "id": "rain",
+   "when": {
+    "type": "weather",
+    "in": [
+     "rain",
+     "storm",
+     "drizzle"
+    ]
+   },
+   "text": [
+    {
+     "text": "「下雨天，鈴會啞一點。」賽倫抹掉臉上的水，「但雨聲本身就是一首歌，不需要誰許可。」"
+    }
+   ],
+   "cooldownHours": 48
+  },
+  {
+   "id": "temple",
+   "location": "loc.temple",
+   "text": [
+    {
+     "text": "賽倫在神殿門口站了一下，沒有進去。「我跟這口鐘……有點複雜的關係。」"
+    }
+   ],
+   "cooldownHours": 96
+  }
+ ]
 }

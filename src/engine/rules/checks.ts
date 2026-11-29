@@ -30,6 +30,7 @@ export interface CheckResult {
   dc: number;
   mods: Mod[];
   line: string;
+  label: string;
 }
 
 /** 依標籤收集來自種族、職業、個性、狀態、需求、裝備的修正。 */
@@ -108,13 +109,14 @@ export function performCheck(ctx: Ctx, check: Check, label?: string): CheckResul
   const { mods, dc } = checkModifiers(ctx, check);
   const bonus = mods.reduce((s, m) => s + m.value, 0);
   const skillName = check.skill ? ctx.db.skills.get(check.skill)?.name : undefined;
-  const head = `【${label ?? `${ABILITY_LABEL[check.ability]}${skillName ? `（${skillName}）` : ''}`}檢定 DC ${dc}】`;
+  const title = label ?? `${ABILITY_LABEL[check.ability]}${skillName ? `・${skillName}` : ''}`;
+  const head = `【${title}檢定 DC ${dc}】`;
   const modText = mods.map((m) => `${m.label}${signed(m.value)}`).join('、');
   ctx.gs.stats.checks += 1;
   if (check.routine && 10 + bonus >= dc) {
     const total = 10 + bonus;
     if (check.skill) gainXp(ctx, check.skill, 4);
-    return { tier: 'success', roll: null, total, dc, mods, line: `${head}熟練處理（取 10，${modText}）= ${total} → 成功` };
+    return { tier: 'success', roll: null, total, dc, mods, label: title, line: `${head}熟練處理（取 10，${modText}）= ${total} → 成功` };
   }
   const roll = d(ctx.gs, 20);
   const total = roll + bonus;
@@ -122,10 +124,15 @@ export function performCheck(ctx: Ctx, check: Check, label?: string): CheckResul
   if (tier === 'critSuccess') ctx.gs.stats.crits += 1;
   if (tier === 'critFailure') ctx.gs.stats.fumbles += 1;
   if (check.skill) gainXp(ctx, check.skill, tier === 'critSuccess' || tier === 'success' ? 12 : 8);
-  return { tier, roll, total, dc, mods, line: `${head}擲出 ${roll}（${modText}）= ${total} → ${TIER_LABEL[tier]}` };
+  return { tier, roll, total, dc, mods, label: title, line: `${head}擲出 ${roll}（${modText}）= ${total} → ${TIER_LABEL[tier]}` };
 }
 
 /** 預估成功率（給 UI 顯示），不擲骰。 */
+/** 轉成可寫入日誌的結構（UI 用它播放擲骰動畫）。 */
+export function checkLog(r: CheckResult) {
+  return { label: r.label, roll: r.roll, total: r.total, dc: r.dc, tier: r.tier, tierLabel: TIER_LABEL[r.tier], mods: r.mods, line: r.line };
+}
+
 export function successChance(ctx: Ctx, check: Check): number {
   const { mods, dc } = checkModifiers(ctx, check);
   const bonus = mods.reduce((s, m) => s + m.value, 0);

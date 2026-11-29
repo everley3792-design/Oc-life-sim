@@ -4,9 +4,9 @@
  */
 import type { Choice, Outcome } from '../content/schema';
 import type { Ctx } from '../core/context';
-import { log } from '../core/log';
+import { log, logCheck } from '../core/log';
 import { evalCond } from '../rules/conditions';
-import { describeCheck, performCheck, type Tier } from '../rules/checks';
+import { describeCheck, performCheck, type Tier, checkLog } from '../rules/checks';
 import { applyEffects, type EffectOutput } from '../rules/effects';
 import { pickText } from '../narrative/text';
 import type { SceneChoiceView } from '../state';
@@ -54,7 +54,7 @@ export function resolveChoice(ctx: Ctx, scope: string, choice: Choice, out: Effe
   if (choice.check && choice.outcomes) {
     const res = performCheck(ctx, choice.check);
     tier = res.tier;
-    log(ctx, 'check', res.line);
+    logCheck(ctx, checkLog(res));
     const o = choice.outcomes;
     const key2 = FALLBACK[res.tier].find((t) => o[t]) as keyof typeof o;
     outcome = o[key2]!;

@@ -7,10 +7,10 @@
  */
 import type { CombatAbility, DamageType, EncounterDef, ItemDef } from '../content/schema';
 import type { Ctx } from '../core/context';
-import { journal, log } from '../core/log';
+import { journal, log, logCheck } from '../core/log';
 import { d, rand, randInt, rollDice } from '../core/rng';
 import { abilityMod, clamp } from '../core/util';
-import { performCheck } from '../rules/checks';
+import { performCheck, checkLog } from '../rules/checks';
 import { applyEffects, discover, type EffectOutput } from '../rules/effects';
 import { addItem, removeItem } from '../rules/inventory';
 import { gainXp } from '../rules/skills';
@@ -102,6 +102,7 @@ export function startCombat(ctx: Ctx, encounterId: string, out: EffectOutput): v
   const state: CombatState = {
     encounter: encounterId, round: 1, order, enemies,
     player: { initiative: pInit, statuses: [], defending: false }, usedEnvironment: [], log: [], negotiateTried: false, over: null,
+    allies: gs.party.map((id) => { const cp = ctx.db.npcs.get(id)!.companion!; return { npc: id, hp: cp.hp, maxHp: cp.hp, ac: cp.ac }; }),
   };
   gs.combat = state;
   log(ctx, 'combat', `⚔ ${e.name}`);
@@ -163,6 +164,33 @@ function addCStatus(list: { id: string; turns: number }[], id: string, turns: nu
   else list.push({ id, turns });
 }
 
+/** 夥伴在玩家行動之後各自出手一次。 */
+function allyTurns(ctx: Ctx): void {
+  const { gs } = ctx;
+  const c = gs.combat;
+  if (!c) return;
+  for (const a of c.allies) {
+    if (a.hp <= 0) continue;
+    const def = ctx.db.npcs.get(a.npc)!;
+    const cp = def.companion!;
+    if (living(c).length === 0) return;
+    const p = gs.player;
+    if (cp.support && p.hp / p.maxHp < cp.support.below && c.round % cp.support.every === 0) {
+      const heal = rollDice(gs, cp.support.dice).total;
+      p.hp = clamp(p.hp + heal, 0, p.maxHp);
+      cLog(ctx, `${def.name}${cp.support.text}（{我}恢復 ${heal} 點生命，${p.hp}/${p.maxHp}）。`);
+      continue;
+    }
+    const t = living(c).sort((x, y) => x.hp - y.hp)[0]!;
+    const roll = d(gs, 20);
+    if (roll === 20 || (roll !== 1 && roll + cp.toHit >= t.ac)) {
+      const dmg = rollDice(gs, cp.damage).total * (roll === 20 ? 2 : 1);
+      cLog(ctx, `${def.name}的${cp.attackName}命中${t.name}${roll === 20 ? '（爆擊）' : ''}。`);
+      hurtEnemy(ctx, t, dmg, cp.damageType);
+    } else cLog(ctx, `${def.name}的${cp.attackName}沒有打中${t.name}。`);
+  }
+}
+
 function enemyTurn(ctx: Ctx, e: Combatant): void {
   const { gs } = ctx;
   const c = gs.combat!;
@@ -188,6 +216,19 @@ function enemyTurn(ctx: Ctx, e: Combatant): void {
     return;
   }
   const slowed = e.statuses.some((s) => s.id === 'slowed') ? -2 : 0;
+  // 有同伴時，敵人有 40% 機會改打同伴。
+  const downable = c.allies.filter((a) => a.hp > 0);
+  if (downable.length > 0 && rand(gs) < 0.4) {
+    const a = downable[Math.floor(rand(gs) * downable.length)]!;
+    const nm = ctx.db.npcs.get(a.npc)!.name;
+    const r2 = d(gs, 20);
+    if (r2 === 20 || (r2 !== 1 && r2 + st.toHit + slowed >= a.ac)) {
+      const dmg = rollDice(gs, st.damage).total;
+      a.hp = Math.max(0, a.hp - dmg);
+      cLog(ctx, `${e.name}的${st.attackName}擊中了${nm}（${dmg} 點傷害，${a.hp}/${a.maxHp}）。${a.hp === 0 ? `${nm}倒下了！` : ''}`);
+    } else cLog(ctx, `${e.name}撲向${nm}，被${ctx.db.npcs.get(a.npc)!.pronoun}閃開了。`);
+    return;
+  }
   const roll = d(gs, 20);
   const total = roll + st.toHit + slowed;
   const ac = playerAC(ctx);
@@ -230,7 +271,8 @@ function runUntilPlayer(ctx: Ctx, fromIdx: number): void {
 }
 
 function checkEnd(ctx: Ctx): boolean {
-  const c = ctx.gs.combat!;
+  const c = ctx.gs.combat;
+  if (!c) return true; // 戰鬥已經結束（例如夥伴出手後敵人全滅並已結算）
   if (c.over) return true;
   if (ctx.gs.player.hp <= 0) { finish(ctx, 'defeat'); return true; }
   if (living(c).length === 0) { finish(ctx, 'victory'); return true; }
@@ -376,7 +418,7 @@ export function combatAct(ctx: Ctx, a: CombatAction, out: EffectOutput): string 
       const t = findTarget(c, a.target);
       if (!t) return '沒有目標。';
       const res = performCheck(ctx, { ability: 'int', skill: 'skill.biology', dc: 12, tags: ['knowledge'] });
-      log(ctx, 'check', res.line);
+      logCheck(ctx, checkLog(res));
       if (res.tier === 'success' || res.tier === 'critSuccess' || res.tier === 'partial') {
         t.revealed = true;
         const st = ctx.db.creatures.get(t.creature!)!.stats!;
@@ -393,7 +435,7 @@ export function combatAct(ctx: Ctx, a: CombatAction, out: EffectOutput): string 
       if (env.once && c.usedEnvironment.includes(env.id)) return '已經用過了。';
       c.usedEnvironment.push(env.id);
       const res = performCheck(ctx, { ability: env.ability, ...(env.skill ? { skill: env.skill } : {}), dc: env.dc, tags: ['combat'] });
-      log(ctx, 'check', res.line);
+      logCheck(ctx, checkLog(res));
       if (res.tier === 'success' || res.tier === 'critSuccess' || res.tier === 'partial') {
         cLog(ctx, env.success);
         const targets = living(c);
@@ -406,7 +448,7 @@ export function combatAct(ctx: Ctx, a: CombatAction, out: EffectOutput): string 
     }
     case 'flee': {
       const res = performCheck(ctx, { ability: 'dex', skill: 'skill.survival', dc: e.fleeDc, tags: ['combat'] });
-      log(ctx, 'check', res.line);
+      logCheck(ctx, checkLog(res));
       if (res.tier === 'success' || res.tier === 'critSuccess') { finish(ctx, 'fled'); return null; }
       cLog(ctx, '{我}沒能脫身！');
       break;
@@ -416,7 +458,7 @@ export function combatAct(ctx: Ctx, a: CombatAction, out: EffectOutput): string 
       if (c.negotiateTried) return '對方已經不想再聽你說話了。';
       c.negotiateTried = true;
       const res = performCheck(ctx, { ability: e.negotiate.ability, skill: e.negotiate.skill, dc: e.negotiate.dc, tags: ['social'] });
-      log(ctx, 'check', res.line);
+      logCheck(ctx, checkLog(res));
       if (res.tier === 'success' || res.tier === 'critSuccess') { cLog(ctx, e.negotiate.success); finish(ctx, 'negotiated'); return null; }
       cLog(ctx, e.negotiate.failure);
       break;
@@ -426,7 +468,8 @@ export function combatAct(ctx: Ctx, a: CombatAction, out: EffectOutput): string 
       return null;
   }
   if (!gs.combat) return null;
-  runUntilPlayer(ctx, pIdx);
+  if (!checkEnd(ctx)) allyTurns(ctx);
+  if (!checkEnd(ctx)) runUntilPlayer(ctx, pIdx);
   return null;
 }
 

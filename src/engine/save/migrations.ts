@@ -6,7 +6,8 @@ import { SAVE_SCHEMA_VERSION } from '../state';
 
 type Raw = Record<string, unknown>;
 export const MIGRATIONS: Record<number, (s: Raw) => Raw> = {
-  // 範例：1: (s) => ({ ...s, newField: defaultValue, schema: 2 }),
+  // v1 → v2：加入同伴隊伍、過場卡片、章節。
+  1: (s) => ({ ...s, party: [], cards: [], chapter: 0, schema: 2 }),
 };
 
 export function migrate(raw: Raw): Raw {

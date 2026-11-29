@@ -144,7 +144,7 @@ export function newGame(db: ContentDB, c: CreationInput, seed: number, now = Dat
     time: START_TIME, player, npcs, flags, counters: {}, weather, quests: {},
     events: { last: {}, count: {}, choicesUsed: [], lastText: {} }, npcScenesLast: {}, shops, market: {},
     discoveries: { creature: {}, location: {}, lore: {}, npc: {} }, gatherUses: {}, jobLog: {}, failedChecks: {},
-    scene: null, eventQueue: [], combat: null, log: [], logSeq: 0, journal: [],
+    scene: null, eventQueue: [], party: [], cards: [], chapter: 0, combat: null, log: [], logSeq: 0, journal: [],
     stats: { checks: 0, crits: 0, fumbles: 0, daysLived: 0, moneyEarned: 0, moneySpent: 0, kills: 0 },
     settings: { adult: c.adult && c.age >= 18, perspective: c.perspective },
   };

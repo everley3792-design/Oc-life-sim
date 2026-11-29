@@ -15,6 +15,8 @@ import { gainXp } from './skills';
 import { addStatus, STATUS_DEFS } from './statuses';
 import { MIN_PER_DAY, dayIndex } from '../world/time';
 
+export const MAX_PARTY = 3;
+
 export interface EffectOutput {
   minutes: number;
   move: string | null;
@@ -97,6 +99,27 @@ export function applyEffect(ctx: Ctx, e: Effect, out: EffectOutput): void {
       if (had && def) log(ctx, 'system', `「${def.label}」消失了。`);
       return;
     }
+    case 'party': {
+      const def = db.npcs.get(e.npc);
+      if (!def?.companion) return;
+      if (e.op === 'join') {
+        if (gs.party.includes(e.npc)) return;
+        if (gs.party.length >= MAX_PARTY) { log(ctx, 'system', '隊伍已滿（最多 3 位同伴）。'); return; }
+        gs.party.push(e.npc);
+        gs.flags[`recruited.${e.npc}`] = true;
+        const st = gs.npcs[e.npc]!;
+        st.location = p.location; st.activity = '同行'; st.available = true; st.override = null;
+        log(ctx, 'dialogue', def.companion.joinText, def.name);
+        log(ctx, 'system', `${def.name}加入了隊伍。`);
+        journal(ctx, 'note', `${def.fullName}成為了同伴。`);
+      } else if (gs.party.includes(e.npc)) {
+        gs.party = gs.party.filter((x) => x !== e.npc);
+        log(ctx, 'dialogue', def.companion.leaveText, def.name);
+        log(ctx, 'system', `${def.name}暫時離隊。`);
+      }
+      return;
+    }
+    case 'card': gs.cards.push({ kind: e.kind, ...(e.kicker ? { kicker: e.kicker } : {}), title: e.title, text: e.text }); return;
     case 'npcOverride': {
       const s = gs.npcs[e.npc];
       if (s) {

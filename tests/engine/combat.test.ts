@@ -15,7 +15,6 @@ describe('戰鬥', () => {
     g.act({ t: 'travel', to: 'loc.forest_edge' });
     clearScenes(g);
     g.gs.player.maxHp = 200; g.gs.player.hp = 200; // 確保會打完
-    g.act({ t: 'free', text: '看看' });
     (g as unknown as { out: { combat: string } }).out.combat = 'enc.thorn_rats';
     g.flush();
     expect(g.gs.combat).not.toBeNull();

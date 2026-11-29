@@ -1,14 +1,14 @@
 import { MemoryStorage, SaveManager, deserialize, serialize } from '../../src/engine/save/save';
 import { MIGRATIONS, migrate } from '../../src/engine/save/migrations';
 import { SAVE_SCHEMA_VERSION } from '../../src/engine/state';
-import { Game } from '../../src/engine/game';
+import { Game, type Command } from '../../src/engine/game';
 import { clearScenes, db, makeGame } from '../helpers';
 
 describe('存檔', () => {
   test('round trip preserves the whole state exactly', async () => {
     const g = makeGame();
     clearScenes(g);
-    g.act({ t: 'free', text: '去市場' });
+    g.act({ t: 'travel', to: 'loc.market' });
     clearScenes(g);
     const mgr = new SaveManager(new MemoryStorage(), db());
     await mgr.save('slot1', g.gs);
@@ -21,8 +21,8 @@ describe('存檔', () => {
     const g = makeGame({}, 42);
     clearScenes(g);
     const copy = new Game(db(), deserialize(db(), serialize(db(), g.gs)));
-    const script = ['去市場', '買一個麵包', '等一小時', '去渡口', '釣魚', '探索'];
-    for (const t of script) { g.act({ t: 'free', text: t }); clearScenes(g); copy.act({ t: 'free', text: t }); clearScenes(copy); }
+    const script: Command[] = [{ t: 'travel', to: 'loc.market' }, { t: 'wait', minutes: 60 }, { t: 'travel', to: 'loc.dock' }, { t: 'fish' }, { t: 'wait', minutes: 90 }];
+    for (const c of script) { g.act(c); clearScenes(g); copy.act(c); clearScenes(copy); }
     expect(copy.gs.time).toBe(g.gs.time);
     expect(copy.gs.player).toEqual(g.gs.player);
     expect(copy.gs.rng).toBe(g.gs.rng);

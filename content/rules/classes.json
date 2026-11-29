@@ -1,90 +1,406 @@
 [
-  {
-    "id": "class.warrior", "name": "戰士", "playable": true,
-    "summary": "以鋼鐵與意志站在最前線。",
-    "description": "受過正規武術訓練的戰士。擅長近身戰與承受傷害，也懂得用氣勢讓對手退讓。",
-    "primary": ["str", "con"],
-    "hpBase": 26, "staminaBase": 30, "manaBase": 4,
-    "skillRanks": { "skill.blades": 2, "skill.defense": 2, "skill.intimidation": 1, "skill.tactics": 1 },
-    "weaponTags": ["simple", "martial", "shield"],
-    "armorTags": ["light", "medium", "heavy"],
-    "startingItems": [
-      { "item": "item.longsword", "qty": 1, "equip": true },
-      { "item": "item.chainmail", "qty": 1, "equip": true },
-      { "item": "item.wooden_shield", "qty": 1, "equip": true },
-      { "item": "item.healing_potion", "qty": 1 }
-    ],
-    "abilities": [
-      { "id": "ab.power_strike", "name": "重擊", "description": "全力一擊，額外造成 1d8 斬擊傷害。", "cost": { "stamina": 4 }, "kind": "attack", "ability": "str", "dice": "2d8", "damageType": "slash", "toHitBonus": -1 },
-      { "id": "ab.shield_wall", "name": "架勢", "description": "擺出防禦架勢，兩回合內 AC +2。", "cost": { "stamina": 3 }, "kind": "buff", "ability": "con", "status": { "id": "guarded", "turns": 2 } },
-      { "id": "ab.shield_bash", "name": "盾擊", "description": "用盾牌撞擊，可能讓目標暈眩一回合。", "cost": { "stamina": 5 }, "kind": "attack", "ability": "str", "dice": "1d4", "damageType": "blunt", "status": { "id": "stunned", "turns": 1 }, "save": "con" }
-    ],
-    "checkMods": [{ "tags": ["fear"], "mod": 1, "label": "戰士的膽識" }]
+ {
+  "id": "class.warrior",
+  "name": "戰士",
+  "playable": true,
+  "summary": "以鋼鐵與意志站在最前線。",
+  "description": "受過正規武術訓練的戰士。擅長近身戰與承受傷害，也懂得用氣勢讓對手退讓。",
+  "primary": [
+   "str",
+   "con"
+  ],
+  "hpBase": 26,
+  "staminaBase": 30,
+  "manaBase": 4,
+  "skillRanks": {
+   "skill.blades": 2,
+   "skill.defense": 2,
+   "skill.intimidation": 1,
+   "skill.tactics": 1
   },
-  {
-    "id": "class.ranger", "name": "遊俠", "playable": true,
-    "summary": "荒野的嚮導、弓手與獵人。",
-    "description": "熟悉山林與野獸的遊俠。弓術精準，擅長追蹤、生存與觀察，比任何人都早察覺危險。",
-    "primary": ["dex", "wis"],
-    "hpBase": 22, "staminaBase": 28, "manaBase": 6,
-    "skillRanks": { "skill.archery": 2, "skill.tracking": 2, "skill.survival": 2, "skill.stealth": 1, "skill.biology": 1 },
-    "weaponTags": ["simple", "martial", "bow"],
-    "armorTags": ["light", "medium"],
-    "startingItems": [
-      { "item": "item.hunting_bow", "qty": 1, "equip": true },
-      { "item": "item.leather_armor", "qty": 1, "equip": true },
-      { "item": "item.hunting_knife", "qty": 1 },
-      { "item": "item.bandage", "qty": 2 }
+  "weaponTags": [
+   "simple",
+   "martial",
+   "shield"
+  ],
+  "armorTags": [
+   "light",
+   "medium",
+   "heavy"
+  ],
+  "startingItems": [
+   {
+    "item": "item.longsword",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.chainmail",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.wooden_shield",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.healing_potion",
+    "qty": 1
+   }
+  ],
+  "abilities": [
+   {
+    "id": "ab.power_strike",
+    "name": "重擊",
+    "description": "全力一擊，額外造成 1d8 斬擊傷害。",
+    "cost": {
+     "stamina": 4
+    },
+    "kind": "attack",
+    "ability": "str",
+    "dice": "2d8",
+    "damageType": "slash",
+    "toHitBonus": -1
+   },
+   {
+    "id": "ab.shield_wall",
+    "name": "架勢",
+    "description": "擺出防禦架勢，兩回合內 AC +2。",
+    "cost": {
+     "stamina": 3
+    },
+    "kind": "buff",
+    "ability": "con",
+    "status": {
+     "id": "guarded",
+     "turns": 2
+    }
+   },
+   {
+    "id": "ab.shield_bash",
+    "name": "盾擊",
+    "description": "用盾牌撞擊，可能讓目標暈眩一回合。",
+    "cost": {
+     "stamina": 5
+    },
+    "kind": "attack",
+    "ability": "str",
+    "dice": "1d4",
+    "damageType": "blunt",
+    "status": {
+     "id": "stunned",
+     "turns": 1
+    },
+    "save": "con"
+   }
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "fear"
     ],
-    "abilities": [
-      { "id": "ab.aimed_shot", "name": "瞄準射擊", "description": "花時間瞄準要害，命中 +3。", "cost": { "stamina": 3 }, "kind": "attack", "ability": "dex", "dice": "1d10", "damageType": "pierce", "toHitBonus": 3 },
-      { "id": "ab.mark_prey", "name": "標記獵物", "description": "看穿獵物的動作，三回合內攻擊它 +2。", "cost": { "stamina": 2 }, "kind": "debuff", "ability": "wis", "status": { "id": "marked", "turns": 3 } },
-      { "id": "ab.field_dressing", "name": "野地包紮", "description": "快速處理傷口，恢復 1d8 生命。", "cost": { "stamina": 4 }, "kind": "heal", "ability": "wis", "dice": "1d8" }
-    ],
-    "checkMods": [{ "tags": ["wild"], "mod": 1, "label": "荒野直覺" }]
+    "mod": 1,
+    "label": "戰士的膽識"
+   }
+  ]
+ },
+ {
+  "id": "class.ranger",
+  "name": "遊俠",
+  "playable": true,
+  "summary": "荒野的嚮導、弓手與獵人。",
+  "description": "熟悉山林與野獸的遊俠。弓術精準，擅長追蹤、生存與觀察，比任何人都早察覺危險。",
+  "primary": [
+   "dex",
+   "wis"
+  ],
+  "hpBase": 22,
+  "staminaBase": 28,
+  "manaBase": 6,
+  "skillRanks": {
+   "skill.archery": 2,
+   "skill.tracking": 2,
+   "skill.survival": 2,
+   "skill.stealth": 1,
+   "skill.biology": 1
   },
-  {
-    "id": "class.inscriber", "name": "刻印師", "playable": true,
-    "summary": "靜默之年後的魔法：把力量刻進符文，而不是唱出來。",
-    "description": "自從「律」被列為禁術，法師們改用刻印術——以墨、刀與精確的幾何把魔力封進符文。刻印師博學、謹慎，擅長以知識解決問題。",
-    "primary": ["int", "wis"],
-    "hpBase": 16, "staminaBase": 18, "manaBase": 24,
-    "skillRanks": { "skill.arcana": 3, "skill.history": 1, "skill.archaeology": 1, "skill.engineering": 1 },
-    "weaponTags": ["simple", "staff"],
-    "armorTags": ["cloth"],
-    "startingItems": [
-      { "item": "item.inscribed_staff", "qty": 1, "equip": true },
-      { "item": "item.scholar_robe", "qty": 1, "equip": true },
-      { "item": "item.rune_notebook", "qty": 1 },
-      { "item": "item.healing_potion", "qty": 1 }
+  "weaponTags": [
+   "simple",
+   "martial",
+   "bow"
+  ],
+  "armorTags": [
+   "light",
+   "medium"
+  ],
+  "startingItems": [
+   {
+    "item": "item.hunting_bow",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.leather_armor",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.hunting_knife",
+    "qty": 1
+   },
+   {
+    "item": "item.bandage",
+    "qty": 2
+   }
+  ],
+  "abilities": [
+   {
+    "id": "ab.aimed_shot",
+    "name": "瞄準射擊",
+    "description": "花時間瞄準要害，命中 +3。",
+    "cost": {
+     "stamina": 3
+    },
+    "kind": "attack",
+    "ability": "dex",
+    "dice": "1d10",
+    "damageType": "pierce",
+    "toHitBonus": 3
+   },
+   {
+    "id": "ab.mark_prey",
+    "name": "標記獵物",
+    "description": "看穿獵物的動作，三回合內攻擊它 +2。",
+    "cost": {
+     "stamina": 2
+    },
+    "kind": "debuff",
+    "ability": "wis",
+    "status": {
+     "id": "marked",
+     "turns": 3
+    }
+   },
+   {
+    "id": "ab.field_dressing",
+    "name": "野地包紮",
+    "description": "快速處理傷口，恢復 1d8 生命。",
+    "cost": {
+     "stamina": 4
+    },
+    "kind": "heal",
+    "ability": "wis",
+    "dice": "1d8"
+   }
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "wild"
     ],
-    "abilities": [
-      { "id": "ab.fire_rune", "name": "火焰刻印", "description": "在空中劃出火之符文。目標可豁免減半。", "cost": { "mana": 5 }, "kind": "attack", "ability": "int", "dice": "2d6", "damageType": "fire", "save": "dex" },
-      { "id": "ab.frost_bind", "name": "霜縛", "description": "以冰霜符文纏住目標的腳，使其遲緩兩回合。", "cost": { "mana": 4 }, "kind": "debuff", "ability": "int", "status": { "id": "slowed", "turns": 2 } },
-      { "id": "ab.ward_rune", "name": "護盾刻印", "description": "在身前刻下護盾，兩回合 AC +2。", "cost": { "mana": 3 }, "kind": "buff", "ability": "int", "status": { "id": "guarded", "turns": 2 } }
-    ],
-    "checkMods": [{ "tags": ["knowledge"], "mod": 1, "label": "刻印師的學養" }]
+    "mod": 1,
+    "label": "荒野直覺"
+   }
+  ]
+ },
+ {
+  "id": "class.inscriber",
+  "name": "刻印師",
+  "playable": true,
+  "summary": "靜默之年後的魔法：把力量刻進符文，而不是唱出來。",
+  "description": "自從「律」被列為禁術，法師們改用刻印術——以墨、刀與精確的幾何把魔力封進符文。刻印師博學、謹慎，擅長以知識解決問題。",
+  "primary": [
+   "int",
+   "wis"
+  ],
+  "hpBase": 16,
+  "staminaBase": 18,
+  "manaBase": 24,
+  "skillRanks": {
+   "skill.arcana": 3,
+   "skill.history": 1,
+   "skill.archaeology": 1,
+   "skill.engineering": 1
   },
-  {
-    "id": "class.bard", "name": "吟遊詩人", "playable": true,
-    "summary": "持照的歌者。只唱被允許的「低律」，卻總是讓人想起不被允許的那些。",
-    "description": "吟遊詩人以說書、樂曲與魅力謀生。靜默之年後，他們必須向神殿登記，只能演唱不帶魔力的「低律」。但最好的詩人都知道，一首歌就算沒有魔法，也能讓人放下刀。",
-    "primary": ["cha", "dex"],
-    "hpBase": 20, "staminaBase": 22, "manaBase": 16,
-    "skillRanks": { "skill.performance": 3, "skill.persuasion": 2, "skill.insight": 1, "skill.history": 1 },
-    "weaponTags": ["simple", "finesse"],
-    "armorTags": ["light"],
-    "startingItems": [
-      { "item": "item.rapier", "qty": 1, "equip": true },
-      { "item": "item.travel_cloak", "qty": 1, "equip": true },
-      { "item": "item.lute", "qty": 1, "equip": true },
-      { "item": "item.bard_license", "qty": 1 }
+  "weaponTags": [
+   "simple",
+   "staff"
+  ],
+  "armorTags": [
+   "cloth"
+  ],
+  "startingItems": [
+   {
+    "item": "item.inscribed_staff",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.scholar_robe",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.rune_notebook",
+    "qty": 1
+   },
+   {
+    "item": "item.healing_potion",
+    "qty": 1
+   }
+  ],
+  "abilities": [
+   {
+    "id": "ab.fire_rune",
+    "name": "火焰刻印",
+    "description": "在空中劃出火之符文。目標可豁免減半。",
+    "cost": {
+     "mana": 5
+    },
+    "kind": "attack",
+    "ability": "int",
+    "dice": "2d6",
+    "damageType": "fire",
+    "save": "dex"
+   },
+   {
+    "id": "ab.frost_bind",
+    "name": "霜縛",
+    "description": "以冰霜符文纏住目標的腳，使其遲緩兩回合。",
+    "cost": {
+     "mana": 4
+    },
+    "kind": "debuff",
+    "ability": "int",
+    "status": {
+     "id": "slowed",
+     "turns": 2
+    }
+   },
+   {
+    "id": "ab.ward_rune",
+    "name": "護盾刻印",
+    "description": "在身前刻下護盾，兩回合 AC +2。",
+    "cost": {
+     "mana": 3
+    },
+    "kind": "buff",
+    "ability": "int",
+    "status": {
+     "id": "guarded",
+     "turns": 2
+    }
+   }
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "knowledge"
     ],
-    "abilities": [
-      { "id": "ab.lullaby", "name": "安眠小調", "description": "輕柔的低律，讓目標著迷一回合、無法行動。", "cost": { "mana": 4 }, "kind": "debuff", "ability": "cha", "status": { "id": "charmed", "turns": 1 } },
-      { "id": "ab.rousing_tune", "name": "激昂旋律", "description": "鼓舞自己，三回合內攻擊 +2。", "cost": { "mana": 3 }, "kind": "buff", "ability": "cha", "status": { "id": "focused", "turns": 3 } },
-      { "id": "ab.dissonance", "name": "不協和音", "description": "刺耳的和弦直接撕扯對方的感官。", "cost": { "mana": 4 }, "kind": "attack", "ability": "cha", "dice": "1d10", "damageType": "sound", "save": "wis" }
+    "mod": 1,
+    "label": "刻印師的學養"
+   }
+  ]
+ },
+ {
+  "id": "class.bard",
+  "name": "吟遊詩人",
+  "playable": true,
+  "summary": "持照的歌者。只唱被允許的「低律」，卻總是讓人想起不被允許的那些。",
+  "description": "吟遊詩人以說書、樂曲與魅力謀生。靜默之年後，他們必須向神殿登記，只能演唱不帶魔力的「低律」。但最好的詩人都知道，一首歌就算沒有魔法，也能讓人放下刀。",
+  "primary": [
+   "cha",
+   "dex"
+  ],
+  "hpBase": 20,
+  "staminaBase": 22,
+  "manaBase": 16,
+  "skillRanks": {
+   "skill.performance": 3,
+   "skill.persuasion": 2,
+   "skill.insight": 1,
+   "skill.history": 1
+  },
+  "weaponTags": [
+   "simple",
+   "finesse"
+  ],
+  "armorTags": [
+   "light"
+  ],
+  "startingItems": [
+   {
+    "item": "item.rapier",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.travel_cloak",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.lute",
+    "qty": 1,
+    "equip": true
+   },
+   {
+    "item": "item.bard_license",
+    "qty": 1
+   }
+  ],
+  "abilities": [
+   {
+    "id": "ab.lullaby",
+    "name": "安眠小調",
+    "description": "輕柔的低律，讓目標著迷一回合、無法行動。",
+    "cost": {
+     "mana": 4
+    },
+    "kind": "debuff",
+    "ability": "cha",
+    "status": {
+     "id": "charmed",
+     "turns": 1
+    }
+   },
+   {
+    "id": "ab.rousing_tune",
+    "name": "激昂旋律",
+    "description": "鼓舞自己，三回合內攻擊 +2。",
+    "cost": {
+     "mana": 3
+    },
+    "kind": "buff",
+    "ability": "cha",
+    "status": {
+     "id": "focused",
+     "turns": 3
+    }
+   },
+   {
+    "id": "ab.dissonance",
+    "name": "不協和音",
+    "description": "刺耳的和弦直接撕扯對方的感官。",
+    "cost": {
+     "mana": 4
+    },
+    "kind": "attack",
+    "ability": "cha",
+    "dice": "1d10",
+    "damageType": "sound",
+    "save": "wis"
+   }
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "social"
     ],
-    "checkMods": [{ "tags": ["social"], "mod": 1, "label": "詩人的口才" }]
-  }
+    "mod": 1,
+    "label": "詩人的口才"
+   }
+  ]
+ }
 ]

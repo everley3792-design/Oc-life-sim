@@ -6,7 +6,41 @@ import { useSyncExternalStore } from 'react';
 import type { ContentDB } from '../engine/content/schema';
 import { Game, type ActResult, type Command } from '../engine/game';
 import { SaveManager, type SlotId } from '../engine/save/save';
-import type { GameState } from '../engine/state';
+import type { CheckLog, GameState, LogEntry } from '../engine/state';
+
+/** 敘事節拍：玩家一次讀一段，像 DM 一句一句說。 */
+export interface Beat {
+  kind: 'text' | 'dialogue' | 'check' | 'combat';
+  text: string;
+  speaker?: string;
+  check?: CheckLog;
+  lines?: string[];
+  /** 附在這一拍後面的系統提示（獲得物品、任務更新…）。 */
+  notes: string[];
+  world?: boolean;
+}
+
+export function compileBeats(entries: LogEntry[]): Beat[] {
+  const beats: Beat[] = [];
+  for (const e of entries) {
+    const last = beats[beats.length - 1];
+    switch (e.kind) {
+      case 'narration': case 'world': beats.push({ kind: 'text', text: e.text, notes: [], world: e.kind === 'world' }); break;
+      case 'dialogue': beats.push({ kind: 'dialogue', text: e.text, ...(e.speaker ? { speaker: e.speaker } : {}), notes: [] }); break;
+      case 'check': beats.push({ kind: 'check', text: e.text, ...(e.check ? { check: e.check } : {}), notes: [] }); break;
+      case 'combat':
+        if (last?.kind === 'combat') last.lines!.push(e.text); else beats.push({ kind: 'combat', text: '', lines: [e.text], notes: [] });
+        break;
+      case 'system': case 'travel': {
+        if (e.kind === 'travel') break;
+        if (last) last.notes.push(e.text); else beats.push({ kind: 'text', text: e.text, notes: [] });
+        break;
+      }
+      default: break;
+    }
+  }
+  return beats;
+}
 
 export class GameSession {
   private listeners = new Set<() => void>();
@@ -16,6 +50,8 @@ export class GameSession {
   private actionsSinceSave = 0;
   autosave = true;
   lastSaveError: string | null = null;
+  beats: Beat[] = [];
+  beatIdx = 0;
 
   constructor(readonly db: ContentDB, readonly saves: SaveManager) {}
 
@@ -27,16 +63,27 @@ export class GameSession {
     this.game = new Game(this.db, state);
     if (fresh) this.game.begin();
     this.lastAutosaveLoc = state.player.location;
+    this.beats = fresh ? compileBeats(state.log) : [];
+    this.beatIdx = 0;
     this.bump();
     if (fresh) void this.save('auto');
   }
+
+  /** 還有沒讀完的節拍：選項要等讀完才出現。 */
+  get reading(): boolean { return this.beatIdx < this.beats.length - 1 || (this.beats.length > 0 && this.beats[this.beatIdx]?.kind === 'check' && !this.diceDone); }
+  diceDone = false;
+  nextBeat() { if (this.beatIdx < this.beats.length - 1) { this.beatIdx++; this.diceDone = false; } this.bump(); }
+  skipBeats() { this.beatIdx = Math.max(0, this.beats.length - 1); this.diceDone = true; this.bump(); }
 
   close() { this.game = null; this.bump(); }
 
   act(cmd: Command): ActResult {
     if (!this.game) return { ok: false, error: '沒有進行中的遊戲。' };
     const before = this.game.gs.time;
+    const seq = this.game.gs.logSeq;
     const r = this.game.act(cmd);
+    const fresh = this.game.gs.log.filter((e) => e.id > seq);
+    if (cmd.t !== 'dismissCard') { this.beats = compileBeats(fresh); this.beatIdx = 0; }
     this.actionsSinceSave++;
     this.bump();
     const gs = this.game.gs;

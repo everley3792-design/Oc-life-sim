@@ -357,5 +357,106 @@
     }
    ]
   }
+ },
+ {
+  "id": "enc.reed_wraith",
+  "name": "蘆葦灘的水鬼",
+  "enemies": [
+   {
+    "creature": "cr.reed_wraith",
+    "count": 1
+   }
+  ],
+  "intro": "蘆葦叢忽然朝同一個方向彎了下去。一個濕淋淋的黑影從水裡站起來，細長的手臂往{我}伸過來。",
+  "environment": [
+   {
+    "id": "torch",
+    "label": "把火把扔進乾蘆葦",
+    "ability": "dex",
+    "skill": "skill.survival",
+    "dc": 11,
+    "success": "乾蘆葦轟地燒了起來，火光把水鬼逼得連連後退！",
+    "failure": "蘆葦太濕，只冒起一陣白煙。",
+    "damage": "2d6",
+    "damageType": "fire",
+    "enemyStatus": {
+     "id": "burning",
+     "turns": 2
+    }
+   },
+   {
+    "id": "lantern",
+    "label": "在岸邊點一盞燈，給它「回去的方向」",
+    "ability": "wis",
+    "skill": "skill.animals",
+    "dc": 13,
+    "success": "燈光亮起的那一瞬間，水鬼停了下來，歪著頭看那團光。它的手臂慢慢垂了下去。",
+    "failure": "它對燈光毫無反應。",
+    "enemyStatus": {
+     "id": "charmed",
+     "turns": 2
+    }
+   }
+  ],
+  "fleeDc": 12,
+  "negotiate": {
+   "ability": "wis",
+   "skill": "skill.insight",
+   "dc": 14,
+   "success": "{我}放下武器，把一尾魚輕輕放在水邊。水鬼盯著魚，又看看{我}，緩緩沉回水裡。蘆葦靜了下來。",
+   "failure": "它聽不懂，只覺得{我}在靠近。"
+  },
+  "victory": {
+   "text": "水鬼崩散成一堆濕草和渾濁的水，什麼聲音也沒留下。",
+   "effects": [
+    {
+     "type": "flag",
+     "id": "reed_wraith_resolved",
+     "value": true
+    }
+   ]
+  },
+  "defeat": {
+   "text": "冰冷的手把{我}拖進水裡，再醒來已經在渡口的棧道上。葛倫披著濕外套蹲在旁邊：「你命大。」",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.dock"
+    },
+    {
+     "type": "vital",
+     "id": "hp",
+     "delta": 3
+    },
+    {
+     "type": "stress",
+     "delta": 12
+    }
+   ]
+  },
+  "fled": {
+   "text": "{我}連滾帶爬地離開蘆葦灘，背後的水聲又慢慢靜了下來。",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.dock"
+    }
+   ]
+  },
+  "negotiated": {
+   "text": "蘆葦灘安靜了。{我}知道它還在，只是不再餓了。",
+   "effects": [
+    {
+     "type": "flag",
+     "id": "reed_wraith_resolved",
+     "value": true
+    },
+    {
+     "type": "flag",
+     "id": "reed_wraith_pacified",
+     "value": true
+    }
+   ]
+  }
  }
 ]

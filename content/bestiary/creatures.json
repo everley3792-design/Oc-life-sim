@@ -403,5 +403,69 @@
    }
   ],
   "drops": []
+ },
+ {
+  "id": "cr.reed_wraith",
+  "name": "蘆影水鬼",
+  "category": "spirit",
+  "habitat": [
+   "loc.reedbank"
+  ],
+  "active": "夜間",
+  "diet": "魚、鵝，還有被遺落的火光。",
+  "hostile": true,
+  "description": "像一叢站著的蘆葦，仔細看才發現它有手。它不是惡意，只是餓，而且怕冷清。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "夜裡蘆葦灘上會自己移動的黑影。"
+   },
+   {
+    "level": 2,
+    "text": "怕火與乾燥的煙；被魚腥吸引。"
+   },
+   {
+    "level": 3,
+    "text": "蘆影水鬼是溺水者留下的執念：只要給它一個「可以回去的地方」（一盞岸邊的燈），它就會安靜。"
+   }
+  ],
+  "stats": {
+   "hp": 26,
+   "ac": 12,
+   "toHit": 4,
+   "damage": "1d8",
+   "damageType": "blunt",
+   "initiative": 1,
+   "morale": 0.25,
+   "attackName": "纏繞",
+   "resist": [
+    "pierce",
+    "frost"
+   ],
+   "weak": [
+    "fire"
+   ],
+   "immune": [],
+   "special": {
+    "name": "水下拖行",
+    "every": 3,
+    "text": "從水裡伸出濕冷的手，抓住了腳踝，用力一拖！",
+    "damage": "1d6",
+    "status": {
+     "id": "slowed",
+     "turns": 2
+    }
+   }
+  },
+  "drops": [
+   {
+    "item": "item.river_pearl",
+    "chance": 0.6,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ]
  }
 ]

@@ -70,7 +70,7 @@ export function validateContent(db: ContentDB): ValidationReport {
         if ((c.gte ?? 0) > 10) err(where, `技能等級上限是 10，條件 ≥${c.gte} 永遠不成立`);
         return;
       case 'ability': if ((c.gte ?? 0) > 22) err(where, `能力值條件 ≥${c.gte} 實際上無法達成`); return;
-      case 'npcHere': if (!has.npc(c.npc)) err(where, `未知 NPC ${c.npc}`); return;
+      case 'npcHere': case 'party': if (!has.npc(c.npc)) err(where, `未知 NPC ${c.npc}`); return;
       case 'npcAt': if (!has.npc(c.npc)) err(where, `未知 NPC ${c.npc}`); if (!has.loc(c.location)) err(where, `未知地點 ${c.location}`); return;
       case 'rel': case 'npcMemory': if (!has.npc(c.npc)) err(where, `未知 NPC ${c.npc}`); return;
       case 'quest': {
@@ -112,6 +112,7 @@ export function validateContent(db: ContentDB): ValidationReport {
           return;
         case 'event': if (!has.event(e.id)) err(w, `未知事件 ${e.id}`); referencedEvents.add(e.id); return;
         case 'openShop': if (!has.shop(e.shop)) err(w, `未知商店 ${e.shop}`); return;
+        case 'party': if (!has.npc(e.npc)) err(w, `未知 NPC ${e.npc}`); else if (!db.npcs.get(e.npc)!.companion) err(w, `${e.npc} 沒有同伴資料`); return;
         case 'discover': {
           const ok = e.kind === 'creature' ? has.creature(e.id) : e.kind === 'location' ? has.loc(e.id) : e.kind === 'lore' ? has.lore(e.id) : has.npc(e.id);
           if (!ok) err(w, `未知${e.kind} ${e.id}`);
@@ -187,7 +188,9 @@ export function validateContent(db: ContentDB): ValidationReport {
     for (const l of n.loved) if (!has.item(l)) err(n.id, `最愛物品不存在 ${l}`);
     for (const r of n.npcRels) if (!has.npc(r.npc)) err(n.id, `關係對象不存在 ${r.npc}`);
     if (n.shop && !has.shop(n.shop)) err(n.id, `商店不存在 ${n.shop}`);
-    text(`${n.id}.greetings`, n.greetings); text(`${n.id}.smalltalk`, n.smalltalk); text(`${n.id}.observe`, n.observe); text(`${n.id}.unknownTopic`, n.unknownTopic);
+    text(`${n.id}.greetings`, n.greetings); text(`${n.id}.smalltalk`, n.smalltalk); text(`${n.id}.observe`, n.observe);
+    for (const b of n.banter) { cond(`${n.id}.banter.${b.id}`, b.when); text(`${n.id}.banter.${b.id}`, b.text); if (b.location && !has.loc(b.location)) err(n.id, `旁白地點不存在 ${b.location}`); }
+    if (n.companion && !n.romanceable && n.age < 18) err(n.id, '未成年角色不能成為戰鬥同伴');
     if (n.topics.length === 0) err(n.id, '缺少對話話題');
     const tids = new Set<string>();
     for (const t of n.topics) {
@@ -195,7 +198,6 @@ export function validateContent(db: ContentDB): ValidationReport {
       if (tids.has(t.id)) err(n.id, `重複話題 ${t.id}`);
       tids.add(t.id);
       cond(w, t.when); cond(w, t.require); text(w, t.text); effects(w, t.effects); choices(w, t.choices);
-      if (t.keywords.length === 0) warn(w, '沒有關鍵詞，自由輸入問不到這個話題');
     }
   }
   for (const sc of db.npcScenes) {

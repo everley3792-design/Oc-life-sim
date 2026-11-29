@@ -22,11 +22,11 @@ UI (React) ── Command ──► Game.act() ───┤──► GameState�
 | `src/engine/economy/` | 商店、動態價格、打工 |
 | `src/engine/combat/` | 回合制戰鬥 |
 | `src/engine/quests/` | 任務階段機 |
-| `src/engine/freeaction/` | 自由輸入解析 |
 | `src/engine/save/` | 序列化、校驗、備份、遷移 |
 | `src/engine/view.ts` | 給 UI 的衍生資料（行動清單、商店、戰鬥、人物） |
 | `src/platform/` | 儲存（IndexedDB／localStorage／記憶體）、偏好、檔案下載 |
-| `src/ui/` | React：`session.ts`（訂閱與自動存檔）、screens、panels、components |
+| `src/ui/` | React：`session.ts`（訂閱、自動存檔、日誌→節拍）、screens、panels、components |
+| `src/ui/art/` | 程式繪製的向量美術：`SceneArt`（17 種場景、天空／天氣／季節）、`Portrait`（立繪與表情）、`palette`（色票與玩家立繪） |
 | `tools/` | 內容驗證 CLI |
 | `tests/engine/` | 單元、整合、通關、長跑測試 |
 | `android/` | Capacitor 6 Android 專案 |

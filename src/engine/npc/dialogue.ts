@@ -4,10 +4,10 @@
  */
 import type { Topic } from '../content/schema';
 import type { Ctx } from '../core/context';
-import { journal, log } from '../core/log';
+import { journal, log, logCheck } from '../core/log';
 import { evalCond, npcAvailable, npcPresent } from '../rules/conditions';
 import { applyEffects, discover, type EffectOutput } from '../rules/effects';
-import { performCheck } from '../rules/checks';
+import { performCheck, checkLog } from '../rules/checks';
 import { removeItem } from '../rules/inventory';
 import { npcName, pickText, render } from '../narrative/text';
 import { choiceView, resolveChoice } from '../events/choices';
@@ -58,7 +58,12 @@ export function topicViews(ctx: Ctx, npc: string): SceneChoiceView[] {
     const t = def.topics.find((x) => x.id === scene.topicId);
     return (t?.choices ?? []).map((c) => choiceView(ctx, `tp:${npc}.${t!.id}`, c)).filter((v): v is SceneChoiceView => !!v);
   }
-  return def.topics.filter((t) => topicVisible(ctx, npc, t)).map((t) => ({ id: t.id, label: t.label, enabled: true }));
+  const base: SceneChoiceView[] = def.topics.filter((t) => topicVisible(ctx, npc, t)).map((t) => ({ id: t.id, label: t.label, enabled: true }));
+  if (def.companion) {
+    if (ctx.gs.party.includes(npc)) base.push({ id: '__dismiss', label: `請${def.name}先回去（暫時離隊）`, enabled: true });
+    else if (ctx.gs.flags[`recruited.${npc}`]) base.push({ id: '__recruit', label: `邀請${def.name}重新同行`, enabled: ctx.gs.party.length < 3, ...(ctx.gs.party.length < 3 ? {} : { hint: '隊伍已滿' }) });
+  }
+  return base;
 }
 
 export function sayTopic(ctx: Ctx, npc: string, topic: Topic, out: EffectOutput): void {
@@ -79,6 +84,11 @@ export function chooseTopic(ctx: Ctx, topicId: string, out: EffectOutput): strin
   if (scene?.kind !== 'dialogue') return '目前沒有在交談。';
   const npc = scene.npc;
   const def = ctx.db.npcs.get(npc)!;
+  if (topicId === '__dismiss' || topicId === '__recruit') {
+    applyEffects(ctx, [{ type: 'party', npc, op: topicId === '__dismiss' ? 'leave' : 'join' }], out);
+    if (topicId === '__dismiss') ctx.gs.scene = null;
+    return null;
+  }
   if (scene.topicId) {
     const t = def.topics.find((x) => x.id === scene.topicId)!;
     const c = t.choices?.find((x) => x.id === topicId);
@@ -93,19 +103,6 @@ export function chooseTopic(ctx: Ctx, topicId: string, out: EffectOutput): strin
   out.minutes += 10;
   sayTopic(ctx, npc, t, out);
   return null;
-}
-
-/** 自由輸入「問 X 關於 Y」：比對關鍵詞，連已經隱藏的話題也能回答。 */
-export function askAbout(ctx: Ctx, npc: string, words: string, out: EffectOutput): void {
-  const def = ctx.db.npcs.get(npc)!;
-  const hit = def.topics
-    .filter((t) => !t.when || evalCond(ctx, t.when))
-    .map((t) => ({ t, score: t.keywords.reduce((s, k) => (words.includes(k) ? s + k.length : s), 0) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)[0];
-  out.minutes += 10;
-  if (hit) sayTopic(ctx, npc, hit.t, out);
-  else speak(ctx, npc, pickText(ctx, def.unknownTopic, `unk:${npc}`));
 }
 
 export function smallTalk(ctx: Ctx, npc: string, out: EffectOutput): void {
@@ -162,7 +159,7 @@ export function observeNpc(ctx: Ctx, npc: string, stealth: boolean, out: EffectO
   out.minutes += 10;
   if (stealth) {
     const res = performCheck(ctx, { ability: 'dex', skill: 'skill.stealth', dc: 12, tags: ['stealth'] });
-    log(ctx, 'check', res.line);
+    logCheck(ctx, checkLog(res));
     if (res.tier === 'failure' || res.tier === 'critFailure') {
       log(ctx, 'narration', render(ctx, `${npcName(ctx, npc)}忽然轉過頭，正好對上{我的}視線。`));
       speak(ctx, npc, '「……你一直盯著我看做什麼？」');

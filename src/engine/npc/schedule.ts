@@ -21,6 +21,7 @@ export interface Placement { location: string; activity: string; available: bool
 export function resolveSchedule(ctx: Ctx, def: NpcDef): Placement {
   const { gs } = ctx;
   const st = gs.npcs[def.id];
+  if (gs.party.includes(def.id)) return { location: gs.player.location, activity: '同行', available: true };
   if (st?.override && st.override.until > gs.time) {
     return { location: st.override.location, activity: st.override.activity, available: true };
   }

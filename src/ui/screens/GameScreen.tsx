@@ -3,8 +3,11 @@ import { App as CapApp } from '@capacitor/app';
 import type { GameSession } from '../session';
 import { useSession } from '../session';
 import { headerView } from '../../engine/view';
-import { NarrativeLog } from '../components/NarrativeLog';
+import { Stage } from '../components/Stage';
+import { BeatPanel } from '../components/BeatPanel';
 import { ActionPanel } from '../components/ActionPanel';
+import { CardOverlay } from '../components/CardOverlay';
+import { Portrait } from '../art/Portrait';
 import { MapPanel } from '../panels/MapPanel';
 import { PeoplePanel } from '../panels/PeoplePanel';
 import { InventoryPanel } from '../panels/InventoryPanel';
@@ -17,14 +20,14 @@ import { SettingsPanel } from '../panels/SettingsPanel';
 
 export type Tab = 'world' | 'map' | 'people' | 'bag' | 'more' | 'character' | 'quests' | 'journal' | 'codex' | 'saves' | 'settings';
 const NAV: { id: Tab; label: string; ico: string }[] = [
-  { id: 'world', label: '世界', ico: '◎' }, { id: 'map', label: '地圖', ico: '⌖' }, { id: 'people', label: '人物', ico: '☺' },
+  { id: 'world', label: '場景', ico: '◎' }, { id: 'map', label: '地圖', ico: '⌖' }, { id: 'people', label: '人物', ico: '☺' },
   { id: 'bag', label: '背包', ico: '▣' }, { id: 'more', label: '更多', ico: '≡' },
 ];
 const MORE: { id: Tab; label: string; ico: string }[] = [
   { id: 'character', label: '角色', ico: '♙' }, { id: 'quests', label: '任務', ico: '✦' }, { id: 'journal', label: '日記', ico: '✎' },
   { id: 'codex', label: '圖鑑', ico: '❖' }, { id: 'saves', label: '存檔', ico: '⤓' }, { id: 'settings', label: '設定', ico: '⚙' },
 ];
-const NEED_LABEL: [keyof import('../../engine/state').Needs, string][] = [['hunger', '飽足'], ['thirst', '口渴'], ['energy', '精力'], ['hygiene', '清潔']];
+const WEATHER_ICO: Record<string, string> = { 晴朗: '☀', 多雲: '☁', 起霧: '≋', 毛毛雨: '☂', 下雨: '☂', 雷雨: '⚡', 下雪: '❄' };
 
 export function GameScreen({ session, onQuit }: { session: GameSession; onQuit: () => void }) {
   useSession(session);
@@ -35,37 +38,38 @@ export function GameScreen({ session, onQuit }: { session: GameSession; onQuit: 
   tabRef.current = tab;
   const h = headerView(game.ctx);
   const p = game.gs.player;
-
+  const cards = game.gs.cards;
   const flash = (t: string) => { setToast(t); window.setTimeout(() => setToast(''), 2200); };
+  const low = (['hunger', 'thirst', 'energy', 'hygiene', 'bladder'] as const).filter((k) => p.needs[k] < 20);
+  const NEED: Record<string, string> = { hunger: '餓了', thirst: '口渴', energy: '很累', hygiene: '髒兮兮', bladder: '急' };
 
-  // Android 返回鍵：先關面板，再離開場景，最後才回標題（先自動存檔）。
   useEffect(() => {
     const sub = CapApp.addListener('backButton', () => {
+      if (game.gs.cards.length) { session.act({ t: 'dismissCard' }); return; }
       if (tabRef.current !== 'world') { setTab(MORE.some((m) => m.id === tabRef.current) ? 'more' : 'world'); return; }
       const g = session.game;
       if (g?.gs.scene && g.gs.scene.kind !== 'event') { session.act({ t: 'leave' }); return; }
       void session.save('auto').then(onQuit);
     }).catch(() => null);
     return () => { void sub.then((x) => x?.remove()); };
-  }, [session, onQuit]);
+  }, [session, onQuit, game]);
+
+  const talk = (id: string) => { setTab('world'); session.act({ t: 'talk', npc: id }); };
+  const reading = session.reading;
 
   return (
     <div className="app">
-      <header className="topbar">
-        <div className="topbar-row"><span className="place">{h.location}</span><span className="clock">{h.clock}・{h.part}</span></div>
-        <div className="sub">{h.date}・{h.season}・{h.weather} {h.temperature}°C・{h.moon}{h.festival ? `・🎐${h.festival}` : ''}</div>
-        <div className="needs" aria-label="需求">
-          {NEED_LABEL.map(([k, label]) => {
-            const v = Math.round(p.needs[k]);
-            return <div key={k} className={`need ${v < 25 ? 'low' : ''}`}>{label} {v}<div className="bar"><i style={{ width: `${v}%` }} /></div></div>;
-          })}
-        </div>
+      <header className="topbar" onClick={() => setTab('character')} role="button" aria-label="角色狀態">
+        <div className="topbar-row"><span className="place">{h.location}</span><span className="clock">{WEATHER_ICO[h.weather] ?? ''} {h.clock}・{h.part}</span></div>
+        <div className="topbar-row sub"><span>{h.date.replace('復聲曆', '')}{h.festival ? `・${h.festival}` : ''}</span>
+          <span className="vitals"><b>♥ {p.hp}/{p.maxHp}</b>{low.length > 0 && <em>{low.map((k) => NEED[k]).join('・')}</em>}</span></div>
+        {game.gs.party.length > 0 && <div className="party">{game.gs.party.map((id) => <Portrait key={id} look={game.db.npcs.get(id)!.look} size={22} />)}<span>同伴 {game.gs.party.length}/3</span></div>}
       </header>
 
       {tab === 'world' && <>
-        <NarrativeLog session={session} />
-        <ActionPanel session={session} onOpen={setTab} />
-        <FreeInput session={session} />
+        <Stage session={session} onTalk={talk} />
+        <BeatPanel session={session} />
+        {!reading && <ActionPanel session={session} onOpen={setTab} />}
       </>}
       {tab !== 'world' && (
         <div className="scroll">
@@ -93,23 +97,8 @@ export function GameScreen({ session, onQuit }: { session: GameSession; onQuit: 
           return <button key={n.id} aria-current={current ? 'page' : undefined} onClick={() => setTab(n.id)}><span className="ico" aria-hidden>{n.ico}</span>{n.label}</button>;
         })}
       </nav>
+      {cards.length > 0 && <CardOverlay card={cards[0]!} remaining={cards.length} onDone={() => session.act({ t: 'dismissCard' })} />}
       {(toast || session.lastSaveError) && <div className="toast" role="status">{toast || `存檔失敗：${session.lastSaveError}`}</div>}
     </div>
-  );
-}
-
-function FreeInput({ session }: { session: GameSession }) {
-  const [text, setText] = useState('');
-  const submit = () => {
-    const t = text.trim();
-    if (!t) return;
-    session.act({ t: 'free', text: t });
-    setText('');
-  };
-  return (
-    <form className="inputbar" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-      <input value={text} onChange={(e) => setText(e.target.value)} placeholder="想做什麼？例如：問老闆最近有什麼怪事" enterKeyHint="send" aria-label="自由行動" maxLength={80} />
-      <button type="submit">行動</button>
-    </form>
   );
 }

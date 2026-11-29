@@ -143,6 +143,7 @@ export function combatView(ctx: Ctx) {
       };
     }),
     player: { hp: p.hp, maxHp: p.maxHp, stamina: p.stamina, maxStamina: p.maxStamina, mana: p.mana, maxMana: p.maxMana, ac: playerAC(ctx), statuses: c.player.statuses.map((s) => COMBAT_STATUS[s.id] ?? s.id) },
+    allies: c.allies.map((a) => ({ id: a.npc, name: db.npcs.get(a.npc)!.name, hp: a.hp, maxHp: a.maxHp, down: a.hp <= 0 })),
     weapon: weaponProfile(ctx).name,
     abilities: abilityList(ctx).map((a) => ({
       id: a.id, name: a.name, description: a.description,

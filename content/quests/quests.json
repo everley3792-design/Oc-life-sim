@@ -72,7 +72,16 @@
       "loc.bell_grove"
      ]
     },
-    "to": "tower"
+    "to": "tower",
+    "effects": [
+     {
+      "type": "card",
+      "kind": "chapter",
+      "kicker": "第一章",
+      "title": "無風之鈴",
+      "text": "森林裡的鈴，在沒有風的夜晚自己響了起來。\n神官說，那是靜默回來的徵兆。\n\n你可以去查，也可以裝作沒聽見。\n白蘆渡不會逼你——但鈴聲不會停。"
+     }
+    ]
    },
    {
     "id": "tower",
@@ -135,6 +144,13 @@
    {
     "type": "journal",
     "text": "守鈴再次響起。霧鈴森林的鈴，安靜了下來——這一次，是好的那種安靜。"
+   },
+   {
+    "type": "card",
+    "kind": "end",
+    "kicker": "第一章　完",
+    "title": "鈴聲回來了",
+    "text": "守鈴再次響起，霧鈴森林的鈴安靜了下來。\n這不是結束，只是第一次有人記得去修它。\n\n（第二章尚在製作中。你仍然可以繼續在白蘆渡生活、結交同伴、完成其他委託。）"
    }
   ],
   "solutions": [
@@ -636,6 +652,66 @@
   "solutions": [
    "social",
    "insight"
+  ]
+ },
+ {
+  "id": "q.contract_reed",
+  "title": "蘆葦裡的東西",
+  "giver": "npc.gren",
+  "category": "side",
+  "summary": "渡口下游這個月不見了三籠魚、一隻鵝，還有一條渡船的纜繩被整齊地咬斷。葛倫說，水裡有東西。",
+  "stages": [
+   {
+    "id": "investigate",
+    "journal": "調查蘆葦灘：找出是什麼在偷東西（夜裡去看；可以問葛倫、查腳印、翻希瑪的標本筆記）。",
+    "advanceWhen": {
+     "type": "all",
+     "of": [
+      {
+       "type": "flag",
+       "id": "reed_clue_tracks"
+      },
+      {
+       "type": "flag",
+       "id": "reed_clue_water"
+      }
+     ]
+    },
+    "to": "decide"
+   },
+   {
+    "id": "decide",
+    "journal": "線索指向一隻會在夜裡出沒的水生怪物。決定怎麼處理：用陷阱、安撫、火攻，或者正面對決。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "money",
+    "delta": 120
+   },
+   {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "trust",
+    "delta": 8
+   },
+   {
+    "type": "rel",
+    "npc": "npc.victor",
+    "axis": "respect",
+    "delta": 4
+   },
+   {
+    "type": "journal",
+    "text": "蘆葦灘夜裡又安靜了。"
+   }
+  ],
+  "solutions": [
+   "combat",
+   "herbalism",
+   "animals",
+   "fire",
+   "knowledge"
   ]
  }
 ]

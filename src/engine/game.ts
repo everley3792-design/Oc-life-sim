@@ -7,11 +7,11 @@
  */
 import type { ContentDB } from './content/schema';
 import type { Ctx } from './core/context';
-import { log } from './core/log';
+import { log, logCheck } from './core/log';
 import { combatAct, startCombat, type CombatAction } from './combat/combat';
 import { chooseEventOption, rollEvent, startEvent } from './events/events';
 import { choiceView, resolveChoice } from './events/choices';
-import { askAbout, chooseTopic, giveGift, observeNpc, smallTalk, speak, startTalk } from './npc/dialogue';
+import { chooseTopic, giveGift, observeNpc, smallTalk, speak, startTalk } from './npc/dialogue';
 import { addMemory } from './npc/memory';
 import { adjustRel } from './npc/relations';
 import { placeNpcs } from './npc/schedule';
@@ -19,7 +19,7 @@ import { buy, haggleMod, sell, shopOpen } from './economy/shop';
 import { work } from './economy/jobs';
 import { updateQuests } from './quests/quests';
 import { evalCond, npcAvailable, npcPresent } from './rules/conditions';
-import { performCheck } from './rules/checks';
+import { performCheck, checkLog } from './rules/checks';
 import { applyEffects, discover, newOutput, type EffectOutput } from './rules/effects';
 import { removeItem } from './rules/inventory';
 import { gainXp } from './rules/skills';
@@ -27,9 +27,9 @@ import { npcName, pickText, render } from './narrative/text';
 import type { GameState } from './state';
 import { afterSleep, fish, gather, runActivity, sleepBlocker, sleepMinutes } from './world/activities';
 import { advanceTime, type TickMode } from './world/tick';
-import { dayIndex, durationText } from './world/time';
+import { dateOf, dayIndex, durationText } from './world/time';
+import { WEATHER_LABEL } from './world/weather';
 import { exitBlocker, findPath } from './world/travel';
-import { parseFreeText, splitClauses } from './freeaction/parser';
 
 export type Slot = 'weapon' | 'offhand' | 'body' | 'accessory';
 
@@ -40,7 +40,6 @@ export type Command =
   | { t: 'talk'; npc: string }
   | { t: 'topic'; id: string }
   | { t: 'smalltalk' }
-  | { t: 'ask'; npc: string; words: string }
   | { t: 'gift'; npc?: string; item: string }
   | { t: 'observe'; npc: string; stealth?: boolean }
   | { t: 'invite'; npc: string }
@@ -64,12 +63,12 @@ export type Command =
   | { t: 'wait'; minutes: number }
   | { t: 'sleep' }
   | { t: 'combat'; a: CombatAction }
-  | { t: 'free'; text: string };
+  | { t: 'dismissCard' };
 
 export interface ActResult { ok: boolean; error?: string }
 
 /** 場景中不允許的指令（避免在事件選擇中途跑去別的地方）。 */
-const SCENE_SAFE = new Set<Command['t']>(['choose', 'topic', 'smalltalk', 'ask', 'gift', 'observe', 'leave', 'buy', 'sell', 'haggle', 'service', 'use', 'equip', 'unequip', 'drop', 'look', 'free', 'invite']);
+const SCENE_SAFE = new Set<Command['t']>(['choose', 'topic', 'smalltalk', 'gift', 'observe', 'leave', 'buy', 'sell', 'haggle', 'service', 'use', 'equip', 'unequip', 'drop', 'look', 'invite', 'dismissCard']);
 
 export class Game {
   readonly ctx: Ctx;
@@ -84,6 +83,7 @@ export class Game {
 
   /** 開新遊戲後呼叫一次：放置 NPC、描述起點、播放開場。 */
   begin(): void {
+    this.gs.cards.push({ kind: 'prologue', kicker: '序章', title: '鈴聲之鎮', text: '復聲曆 412 年，春。\n四百年前，世界曾失去聲音整整一年。\n如今，人們把鈴掛滿屋簷，假裝那件事已經過去。\n\n而你，在一個下雨的傍晚，走進了白蘆渡。' });
     placeNpcs(this.ctx, true);
     this.arrive(this.gs.player.location, true, false);
     startEvent(this.ctx, 'ev.intro_arrival', this.out);
@@ -107,7 +107,7 @@ export class Game {
     const { gs, db } = this;
     const ctx = this.ctx;
     if (!gs.player.alive) return '角色已經無法行動。';
-    if (gs.combat && cmd.t !== 'combat' && cmd.t !== 'free') return '戰鬥中！先處理眼前的敵人。';
+    if (gs.combat && cmd.t !== 'combat' && cmd.t !== 'dismissCard') return '戰鬥中！先處理眼前的敵人。';
     if (!gs.combat && cmd.t === 'combat') return '目前沒有在戰鬥。';
     if (gs.scene?.kind === 'event' && !SCENE_SAFE.has(cmd.t)) return '先做出眼前的選擇。';
 
@@ -147,15 +147,6 @@ export class Game {
       case 'smalltalk': {
         if (gs.scene?.kind !== 'dialogue') return '目前沒有在交談。';
         smallTalk(ctx, gs.scene.npc, this.out);
-        return null;
-      }
-      case 'ask': {
-        if (!npcAvailable(ctx, cmd.npc)) return this.whereIs(cmd.npc);
-        if (gs.scene?.kind !== 'dialogue' || gs.scene.npc !== cmd.npc) {
-          const e = startTalk(ctx, cmd.npc);
-          if (e) return e;
-        }
-        askAbout(ctx, cmd.npc, cmd.words, this.out);
         return null;
       }
       case 'gift': {
@@ -224,7 +215,7 @@ export class Game {
         const st = gs.shops[shopId]!;
         if (st.haggle?.day === dayIndex(gs.time)) return `${npcName(ctx, shop.owner)}擺擺手：「今天的價錢已經談過了。」`;
         const res = performCheck(ctx, { ability: 'cha', skill: 'skill.haggle', dc: 13, tags: ['social'] });
-        log(ctx, 'check', res.line);
+        logCheck(ctx, checkLog(res));
         st.haggle = { day: dayIndex(gs.time), mod: haggleMod(res.tier) };
         const lines: Record<string, string> = {
           critSuccess: '「……好吧好吧，算你厲害。今天全部給你打八五折，別到處講。」',
@@ -331,11 +322,12 @@ export class Game {
         log(ctx, 'narration', render(ctx, '{我}吹熄了燈，躺進被窩。'));
         this.spend(m, 'sleep');
         afterSleep(ctx, m);
+        this.pushDayCard();
         rollEvent(ctx, 'sleep', this.out);
         return null;
       }
       case 'combat': return combatAct(ctx, cmd.a, this.out);
-      case 'free': return this.free(cmd.text);
+      case 'dismissCard': this.gs.cards.shift(); return null;
     }
   }
 
@@ -361,6 +353,33 @@ export class Game {
     if (!this.gs.scene && !this.gs.combat) rollEvent(ctx, 'time', this.out);
   }
 
+  private pushDayCard(): void {
+    const { gs, db } = this;
+    const d = dateOf(gs.time, db.calendar);
+    const hooks = Object.entries(gs.quests).filter(([, q]) => q.status === 'active').map(([id, q]) => db.quests.get(id)!.stages.find((st) => st.id === q.stage)?.journal ?? '').filter(Boolean).slice(0, 3);
+    const lines = [`${WEATHER_LABEL[gs.weather.kind]}，${gs.weather.temperature}°C。${d.festival ? `今天是${d.festival}。` : ''}`, ...(hooks.length ? ['', '今天的牽掛：', ...hooks.map((h) => `・${h}`)] : [])];
+    gs.cards.push({ kind: 'day', kicker: `${d.monthName}${d.day}日・${d.weekdayName}`, title: '新的一天', text: lines.join('\n') });
+  }
+
+  /** 夥伴在進入地點時的隨口一句：每次抵達最多一句，各有冷卻。 */
+  private banter(): void {
+    const { gs, db } = this;
+    const ctx = this.ctx;
+    for (const id of gs.party) {
+      const def = db.npcs.get(id)!;
+      for (const b of def.banter) {
+        if (b.location && b.location !== gs.player.location) continue;
+        if (b.when && !evalCond(ctx, b.when)) continue;
+        const k = `banter:${id}:${b.id}`;
+        const last = gs.npcScenesLast[k];
+        if (last !== undefined && gs.time - last < b.cooldownHours * 60) continue;
+        gs.npcScenesLast[k] = gs.time;
+        speak(ctx, id, pickText(ctx, b.text, k));
+        return;
+      }
+    }
+  }
+
   private arrive(to: string, silentFirst = false, events = true): void {
     const { gs, db } = this;
     const ctx = this.ctx;
@@ -379,7 +398,7 @@ export class Game {
       if (amb.length) log(ctx, 'narration', pickText(ctx, amb, `amb:${to}`));
     }
     this.describePresence();
-    if (events) rollEvent(ctx, 'enter', this.out);
+    if (events) { this.banter(); rollEvent(ctx, 'enter', this.out); }
   }
 
   private describePresence(): void {
@@ -450,30 +469,6 @@ export class Game {
     gs.player.needs.social = Math.min(100, gs.player.needs.social + 30);
     addMemory(ctx, npc, 'shared_meal', 2, 2, '一起吃過飯');
     this.out.minutes += 60;
-    return null;
-  }
-
-  private free(text: string): string | null {
-    const ctx = this.ctx;
-    const trimmed = text.trim();
-    if (!trimmed) return null;
-    log(ctx, 'player', `> ${trimmed}`);
-    // 逐句解析、逐句執行：第二句要在第一句執行完之後的世界裡解析（例如先移動再買東西）。
-    const clauses = splitClauses(trimmed);
-    let executed = 0;
-    for (const clause of clauses) {
-      const parsed = parseFreeText(ctx, clause);
-      // 什麼都沒做成：把說明當作錯誤回傳（act 會寫進紀錄），讓呼叫端知道這次沒有行動。
-      if (parsed.commands.length === 0) return executed === 0 ? (parsed.reply ?? '不知道該怎麼做。') : (parsed.reply ? (log(ctx, 'system', parsed.reply), null) : null);
-      if (parsed.reply) log(ctx, 'system', parsed.reply);
-      for (const c of parsed.commands) {
-        const err = this.dispatch(c);
-        this.flush();
-        if (err) return err;
-        executed++;
-      }
-      if (this.gs.combat || this.gs.scene?.kind === 'event') break;
-    }
     return null;
   }
 

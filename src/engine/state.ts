@@ -7,7 +7,7 @@
  */
 import type { AbilityId, NeedId, QuestStatus, RelAxis, WeatherKind } from './content/schema';
 
-export const SAVE_SCHEMA_VERSION = 1;
+export const SAVE_SCHEMA_VERSION = 2;
 
 export type Abilities = Record<AbilityId, number>;
 export type Needs = Record<NeedId, number>;
@@ -93,7 +93,13 @@ export interface ShopState { stock: Record<string, number>; lastRestockDay: Reco
 export interface WeatherState { kind: WeatherKind; temperature: number; segmentStart: number }
 
 export type LogKind = 'narration' | 'dialogue' | 'system' | 'check' | 'combat' | 'travel' | 'world' | 'player';
-export interface LogEntry { id: number; time: number; kind: LogKind; text: string; speaker?: string }
+export interface CheckLog {
+  label: string; roll: number | null; total: number; dc: number; tier: string; tierLabel: string; mods: { label: string; value: number }[]; line: string;
+}
+export interface LogEntry { id: number; time: number; kind: LogKind; text: string; speaker?: string; check?: CheckLog }
+
+/** 全螢幕過場卡片：序章、章節、新的一天。 */
+export interface Card { kind: 'prologue' | 'chapter' | 'day' | 'end'; kicker?: string; title: string; text: string }
 
 export interface JournalEntry { time: number; kind: 'quest' | 'discovery' | 'memory' | 'note' | 'world'; text: string }
 
@@ -127,6 +133,8 @@ export interface CombatState {
   player: { initiative: number; statuses: { id: string; turns: number }[]; defending: boolean };
   usedEnvironment: string[];
   log: string[];
+  /** 同行的夥伴（戰鬥中只會倒下，不會死亡；戰鬥結束後恢復）。 */
+  allies: { npc: string; hp: number; maxHp: number; ac: number }[];
   negotiateTried: boolean;
   over: null | 'victory' | 'defeat' | 'fled' | 'negotiated' | 'surrendered';
 }
@@ -158,6 +166,11 @@ export interface GameState {
   scene: Scene | null;
   /** 場景進行中又被觸發的後續事件，場景結束後依序播放。 */
   eventQueue: string[];
+  /** 同行的夥伴（最多 3 位）。 */
+  party: string[];
+  /** 等待玩家確認的過場卡片。 */
+  cards: Card[];
+  chapter: number;
   combat: CombatState | null;
   log: LogEntry[];
   logSeq: number;

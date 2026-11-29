@@ -77,5 +77,7 @@ export function evalCond(ctx: Ctx, c: Condition | undefined): boolean {
     case 'day': return cmp(dayIndex(gs.time), c);
     case 'chance': return rand(gs) < c.p;
     case 'status': return hasStatus(ctx, c.id);
+    case 'party': return gs.party.includes(c.npc);
+    case 'partySize': return cmp(gs.party.length, c);
   }
 }

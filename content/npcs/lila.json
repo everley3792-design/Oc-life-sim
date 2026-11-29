@@ -2,13 +2,6 @@
  "id": "npc.lila",
  "name": "莉拉",
  "fullName": "莉拉・赫斯特",
- "aliases": [
-  "莉拉",
-  "女服務生",
-  "服務生",
-  "店員",
-  "老闆的女兒"
- ],
  "unknownName": "端盤子的女孩",
  "age": 22,
  "race": "race.human",
@@ -178,14 +171,6 @@
   {
    "id": "dream",
    "label": "你的夢想是什麼？",
-   "keywords": [
-    "夢想",
-    "冒險",
-    "冒險者",
-    "以後",
-    "想做什麼",
-    "北境"
-   ],
    "text": [
     {
      "text": "莉拉放下托盤，左右看了看，壓低聲音：「我想當冒險者。真的！我連裝備都存好錢買了——呃，買了一半。可是我爸……」她嘆氣，「我連霧鈴森林都沒去過。你能想像嗎？就在鎮外三十分鐘的地方！」"
@@ -276,12 +261,6 @@
   {
    "id": "father",
    "label": "你爸爸",
-   "keywords": [
-    "爸爸",
-    "父親",
-    "奧姆",
-    "老闆"
-   ],
    "text": [
     {
      "text": "「我爸？他啊，看起來很兇對吧？其實他每天晚上都會偷偷幫我把書籤夾回去，因為我老是看到睡著。」她笑了笑，「他最近不太對勁。半夜會一個人坐在吧檯，對著帳本發呆。」"
@@ -298,14 +277,6 @@
   {
    "id": "gossip",
    "label": "鎮上的八卦",
-   "keywords": [
-    "八卦",
-    "鎮上",
-    "消息",
-    "傳聞",
-    "托比",
-    "賽倫"
-   ],
    "text": [
     {
      "text": "「八卦？你問對人了。」莉拉神祕兮兮地湊過來，「托比——就是鐵匠鋪的學徒——他偷偷打了一把劍，不敢給嘉妲看。還有，那個精靈詩人賽倫，衛兵隊長已經盤問她三次了。然後……希瑪每次卡爾來的時候，耳朵都會變成粉紅色。」"
@@ -322,12 +293,6 @@
   {
    "id": "compliment",
    "label": "稱讚她",
-   "keywords": [
-    "稱讚",
-    "喜歡",
-    "可愛",
-    "漂亮"
-   ],
    "text": [
     {
      "text": "莉拉歪著頭看你。「嗯？你有話要說？」"
@@ -430,12 +395,6 @@
   {
    "id": "confess_yes",
    "label": "告訴她你的心意",
-   "keywords": [
-    "告白",
-    "心意",
-    "喜歡你",
-    "在一起"
-   ],
    "text": [
     {
      "text": "莉拉安靜了很久。久到你以為她沒聽見。然後她放下托盤，伸手握住你的手指，握得很輕。「……我也是。」她小聲說，「從你第一次走進醉鷺的時候就是了。可是你不准跟我爸說，至少現在不准。」"
@@ -494,12 +453,6 @@
   {
    "id": "confess_no",
    "label": "告訴她你的心意",
-   "keywords": [
-    "告白",
-    "心意",
-    "喜歡你",
-    "在一起"
-   ],
    "text": [
     {
      "text": "莉拉眨了眨眼，然後很認真地看著你。「謝謝你告訴我。真的。」她咬了咬嘴唇，「可是……我現在只把你當很重要的朋友。我不想騙你。這樣可以嗎？」\n\n她沒有躲開你的目光。那是一個誠實的拒絕。"
@@ -539,14 +492,54 @@
      "text": "向她告白，她婉拒了"
     }
    ]
-  }
- ],
- "unknownTopic": [
-  {
-   "text": "「呃……我不知道耶。要不要問問我爸？他什麼都知道，只是不講。」"
   },
   {
-   "text": "莉拉想了想，搖搖頭。「沒聽說過。不過聽起來好酷！」"
+   "id": "join_party",
+   "label": "想不想真的出去走走？",
+   "text": [
+    {
+     "text": "莉拉整個人僵住了，托盤差點掉下去。「你、你是認真的？！」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "not",
+      "cond": {
+       "type": "flag",
+       "id": "recruited.npc.lila"
+      }
+     },
+     {
+      "type": "quest",
+      "id": "q.lila_dream",
+      "state": "completed"
+     },
+     {
+      "type": "rel",
+      "npc": "npc.lila",
+      "axis": "affinity",
+      "gte": 25
+     }
+    ]
+   },
+   "effects": [
+    {
+     "type": "party",
+     "npc": "npc.lila",
+     "op": "join"
+    },
+    {
+     "type": "memory",
+     "npc": "npc.lila",
+     "tag": "joined_you",
+     "importance": 5,
+     "valence": 5,
+     "text": "決定跟你一起冒險"
+    }
+   ],
+   "hideAfter": true
   }
  ],
  "observe": [
@@ -588,5 +581,80 @@
   }
  ],
  "romanceable": true,
- "sociability": 0.85
+ "sociability": 0.85,
+ "look": {
+  "skin": "#f0cba5",
+  "hair": "#9b4a2a",
+  "hairStyle": "ponytail",
+  "eyes": "#4b6b3a",
+  "ears": "round",
+  "beard": "none",
+  "outfit": "#6f8f5a",
+  "accent": "#f2e7c9",
+  "extra": "freckles",
+  "tall": 1
+ },
+ "companion": {
+  "role": "新手冒險者・近戰",
+  "hp": 18,
+  "ac": 11,
+  "toHit": 2,
+  "damage": "1d6",
+  "damageType": "slash",
+  "attackName": "短刀",
+  "joinText": "莉拉緊緊握著新買的短刀，指節都白了，卻笑得合不攏嘴。「我、我不會拖累你的。我會很努力。真的。」",
+  "leaveText": "「好吧……我回去幫我爸。」莉拉把短刀收進鞘裡，「下次還要帶我！」"
+ },
+ "banter": [
+  {
+   "id": "market",
+   "location": "loc.market",
+   "text": [
+    {
+     "text": "莉拉東張西望。「從這個角度看市集感覺好不一樣！我以前都是端著托盤走過去的。」"
+    }
+   ],
+   "cooldownHours": 48
+  },
+  {
+   "id": "forest",
+   "location": "loc.forest_edge",
+   "text": [
+    {
+     "text": "「我在看足跡！」莉拉蹲下來，指著地上，「這是……鹿？還是很大的狗？」"
+    }
+   ],
+   "cooldownHours": 48
+  },
+  {
+   "id": "grove",
+   "location": "loc.bell_grove",
+   "text": [
+    {
+     "text": "莉拉抓緊你的袖子，小聲說：「我不怕。我只是……在確認你還在。」"
+    }
+   ],
+   "cooldownHours": 72
+  },
+  {
+   "id": "dock",
+   "location": "loc.dock",
+   "text": [
+    {
+     "text": "「米洛！」莉拉朝棧道揮手，「他以前老偷我的蜂蜜蛋糕。我假裝沒看見。」"
+    }
+   ],
+   "cooldownHours": 72
+  },
+  {
+   "id": "tavern",
+   "location": "loc.tavern",
+   "text": [
+    {
+     "text": "莉拉站在酒館門口猶豫了一下。「……我爸在看我。我是不是該去幫他端盤子？」"
+    }
+   ],
+   "cooldownHours": 48
+  }
+ ]
 }

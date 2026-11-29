@@ -12,9 +12,10 @@
 3. **存檔欄位變動**：`SAVE_SCHEMA_VERSION` 加一＋`save/migrations.ts` 加遷移＋測試。不可讓舊存檔失效。
 4. **時間只在 `advanceTime` 推進**；開選單、看資料、存檔不得花時間。
 5. **亂數只用 `core/rng.ts`**（狀態在存檔裡）。天氣等「與玩家無關」的隨機用 `hashRand`。
-6. **不做假功能**：沒有系統支撐的按鈕、文字、服務一律不放；未完成的寫進 `docs/KNOWN_ISSUES.md`，自由輸入遇到時要誠實說明。
+6. **不做假功能**：沒有系統支撐的按鈕、文字、服務一律不放；未完成的寫進 `docs/KNOWN_ISSUES.md`。
 7. **年齡閘門在核心**：`npc/relations.ts` 的 `canRomance`；任何內容都不能繞過。
-8. 自由輸入（`freeaction/parser.ts`）**只能產生一般指令**，永遠不能直接改數值。
+8. **沒有文字輸入框**：這不是 AI 遊戲。所有互動都是情境給出的有限選項（選項帶技能標籤與成功率），玩家永遠不能輸入任意文字。
+9. 敘事一次一段：UI 以「節拍」（`session.ts` 的 `compileBeats`）呈現日誌，擲骰是 `LogEntry.check` 結構，不要再從文字解析。
 
 ## 內容撰寫
 - 繁體中文（台灣）。玩家主詞一律寫 `{我}`／`{我的}`，NPC 稱呼用 `{n:npc.id}`。規範見 `docs/CONTENT_GUIDELINES.md`。

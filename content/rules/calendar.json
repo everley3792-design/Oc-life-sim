@@ -1,22 +1,117 @@
 {
-  "daysPerMonth": 28,
-  "months": [
-    { "name": "融雪月", "season": "spring" }, { "name": "萌芽月", "season": "spring" }, { "name": "鈴花月", "season": "spring" },
-    { "name": "長晝月", "season": "summer" }, { "name": "麥浪月", "season": "summer" }, { "name": "螢火月", "season": "summer" },
-    { "name": "收穫月", "season": "autumn" }, { "name": "霧鈴月", "season": "autumn" }, { "name": "落葉月", "season": "autumn" },
-    { "name": "初霜月", "season": "winter" }, { "name": "靜默月", "season": "winter" }, { "name": "長夜月", "season": "winter" }
-  ],
-  "weekdays": ["日曜", "月曜", "河曜", "木曜", "鐵曜", "麥曜", "鐘曜"],
-  "moonCycleDays": 28,
-  "moonPhases": ["新月", "眉月", "上弦月", "盈凸月", "滿月", "虧凸月", "下弦月", "殘月"],
-  "sunrise": { "spring": 6, "summer": 5, "autumn": 6.5, "winter": 7.5 },
-  "sunset": { "spring": 18.5, "summer": 20, "autumn": 18, "winter": 16.5 },
-  "startYear": 412,
-  "era": "復聲曆",
-  "festivals": [
-    { "id": "fest.bell_bloom", "name": "鈴花祭", "month": 3, "day": 14, "description": "白蘆渡最重要的節日。家家戶戶在門前掛上新鈴，紀念靜默之年結束、聲音回到世界的那一天。" },
-    { "id": "fest.long_day", "name": "長晝夜市", "month": 4, "day": 21, "description": "一年中白晝最長的一天，渡口開夜市，船家點燈到天亮。" },
-    { "id": "fest.harvest", "name": "收穫感謝日", "month": 7, "day": 20, "description": "向土地與河流致謝，酒館免費供應第一桶新麥酒。" },
-    { "id": "fest.hush_vigil", "name": "靜默守夜", "month": 11, "day": 1, "description": "全鎮熄燈、不出聲一整夜，悼念在靜默之年中消失的人。" }
-  ]
+ "daysPerMonth": 28,
+ "months": [
+  {
+   "name": "融雪月",
+   "season": "spring"
+  },
+  {
+   "name": "萌芽月",
+   "season": "spring"
+  },
+  {
+   "name": "鈴花月",
+   "season": "spring"
+  },
+  {
+   "name": "長晝月",
+   "season": "summer"
+  },
+  {
+   "name": "麥浪月",
+   "season": "summer"
+  },
+  {
+   "name": "螢火月",
+   "season": "summer"
+  },
+  {
+   "name": "收穫月",
+   "season": "autumn"
+  },
+  {
+   "name": "霧鈴月",
+   "season": "autumn"
+  },
+  {
+   "name": "落葉月",
+   "season": "autumn"
+  },
+  {
+   "name": "初霜月",
+   "season": "winter"
+  },
+  {
+   "name": "靜默月",
+   "season": "winter"
+  },
+  {
+   "name": "長夜月",
+   "season": "winter"
+  }
+ ],
+ "weekdays": [
+  "日曜",
+  "月曜",
+  "河曜",
+  "木曜",
+  "鐵曜",
+  "麥曜",
+  "鐘曜"
+ ],
+ "moonCycleDays": 28,
+ "moonPhases": [
+  "新月",
+  "眉月",
+  "上弦月",
+  "盈凸月",
+  "滿月",
+  "虧凸月",
+  "下弦月",
+  "殘月"
+ ],
+ "sunrise": {
+  "spring": 6,
+  "summer": 5,
+  "autumn": 6.5,
+  "winter": 7.5
+ },
+ "sunset": {
+  "spring": 18.5,
+  "summer": 20,
+  "autumn": 18,
+  "winter": 16.5
+ },
+ "startYear": 412,
+ "era": "復聲曆",
+ "festivals": [
+  {
+   "id": "fest.bell_bloom",
+   "name": "鈴花祭",
+   "month": 3,
+   "day": 14,
+   "description": "白蘆渡最重要的節日。家家戶戶在門前掛上新鈴，紀念靜默之年結束、聲音回到世界的那一天。"
+  },
+  {
+   "id": "fest.long_day",
+   "name": "長晝夜市",
+   "month": 4,
+   "day": 21,
+   "description": "一年中白晝最長的一天，渡口開夜市，船家點燈到天亮。"
+  },
+  {
+   "id": "fest.harvest",
+   "name": "收穫感謝日",
+   "month": 7,
+   "day": 20,
+   "description": "向土地與河流致謝，酒館免費供應第一桶新麥酒。"
+  },
+  {
+   "id": "fest.hush_vigil",
+   "name": "靜默守夜",
+   "month": 11,
+   "day": 1,
+   "description": "全鎮熄燈、不出聲一整夜，悼念在靜默之年中消失的人。"
+  }
+ ]
 }

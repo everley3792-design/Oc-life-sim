@@ -5,10 +5,13 @@ import { combatView, locationActions, sceneChoices, shopView } from '../../engin
 import { moneyText } from '../../engine/rules/inventory';
 import { npcName } from '../../engine/narrative/text';
 
+type Cat = 'people' | 'look' | 'act' | 'go' | 'shop';
+
 export function ActionPanel({ session, onOpen }: { session: GameSession; onOpen: (t: Tab) => void }) {
   const game = session.game!;
   const gs = game.gs;
   const act = session.act.bind(session);
+  const [cat, setCat] = useState<Cat | null>(null);
   if (gs.combat) return <CombatActions session={session} />;
   const scene = gs.scene;
   if (scene?.kind === 'shop') return <ShopActions session={session} shopId={scene.shop} />;
@@ -20,7 +23,7 @@ export function ActionPanel({ session, onOpen }: { session: GameSession; onOpen:
           {scene.kind !== 'event' && <button className="link" onClick={() => act({ t: 'leave' })}>{scene.kind === 'dialogue' && scene.topicId ? '返回' : '離開'}</button>}</div>
         {choices.map((c) => (
           <button key={c.id} className={`choice ${c.check ? 'check' : ''}`} disabled={!c.enabled} onClick={() => act({ t: 'choose', id: c.id })}>
-            {c.label}{(c.check || c.hint) && <small>{c.enabled ? c.check : c.hint}</small>}
+            <span>{c.label}</span>{(c.check || c.hint) && <small className={c.check && c.enabled ? 'badge' : ''}>{c.enabled ? c.check : c.hint}</small>}
           </button>
         ))}
         {scene.kind === 'event' && choices.every((c) => !c.enabled) && <p className="err">沒有可行的選項。</p>}
@@ -38,13 +41,22 @@ export function ActionPanel({ session, onOpen }: { session: GameSession; onOpen:
     if (id.startsWith('gather:')) return act({ t: 'gather', node: id.slice(7) });
     if (id.startsWith('work:')) return act({ t: 'work', job: id.slice(5) });
   };
+  const tabs: { id: Cat; label: string; n: number }[] = [
+    { id: 'people', label: '交談', n: la.people.length }, { id: 'look', label: '查看', n: la.objects.length },
+    { id: 'act', label: '行動', n: la.activities.length }, { id: 'shop', label: '店家', n: la.shops.length }, { id: 'go', label: '前往', n: la.exits.length },
+  ];
+  const visible = tabs.filter((t) => t.n > 0);
+  const cur = cat && visible.some((t) => t.id === cat) ? cat : (visible.find((t) => t.id === 'people') ?? visible.find((t) => t.id === 'look') ?? visible[0])?.id;
   return (
-    <section className="actions" aria-label="行動">
-      {la.people.length > 0 && <><h3>人物</h3><div className="chips">{la.people.map((p) => <button key={p.id} className="chip" disabled={!p.enabled} onClick={() => act({ t: 'talk', npc: p.id })}>{p.label}<small>{p.sub}・{p.rel}</small></button>)}</div></>}
-      {la.shops.length > 0 && <><h3>店家</h3><div className="chips">{la.shops.map((s) => <button key={s.id} className="chip" disabled={!s.enabled} onClick={() => act({ t: 'openShop', shop: s.id })}>{s.label}{s.hint && <small>{s.hint}</small>}</button>)}</div></>}
-      {la.objects.length > 0 && <><h3>可以查看</h3><div className="chips">{la.objects.map((o) => <button key={o.id} className="chip" onClick={() => act({ t: 'object', id: o.id })}>{o.label}</button>)}</div></>}
-      <h3>活動</h3><div className="chips">{la.activities.map((a) => <button key={a.id} className="chip" disabled={!a.enabled} title={a.hint} onClick={() => actId(a.id)}>{a.label}<small>{a.enabled ? a.sub : a.hint}</small></button>)}</div>
-      <h3>前往</h3><div className="chips">{la.exits.map((e) => <button key={e.id} className="chip" disabled={!e.enabled} onClick={() => act({ t: 'move', to: e.id })}>{e.label}<small>{e.enabled ? e.sub : e.hint}</small></button>)}</div>
+    <section className="actions hub" aria-label="行動" key={gs.player.location}>
+      <div className="hub-tabs" role="tablist">{visible.map((t) => <button key={t.id} role="tab" aria-selected={cur === t.id} onClick={() => setCat(t.id)}>{t.label}<i>{t.n}</i></button>)}</div>
+      <div className="hub-list">
+        {cur === 'people' && la.people.map((p) => <button key={p.id} className="row-btn" disabled={!p.enabled} onClick={() => act({ t: 'talk', npc: p.id })}><span>{p.label}</span><small>{p.sub}・{p.rel}</small></button>)}
+        {cur === 'look' && la.objects.map((o) => <button key={o.id} className="row-btn" onClick={() => act({ t: 'object', id: o.id })}><span>{o.label}</span><small>查看</small></button>)}
+        {cur === 'shop' && la.shops.map((x) => <button key={x.id} className="row-btn" disabled={!x.enabled} onClick={() => act({ t: 'openShop', shop: x.id })}><span>{x.label}</span><small>{x.hint ?? '進去看看'}</small></button>)}
+        {cur === 'act' && la.activities.map((a) => <button key={a.id} className="row-btn" disabled={!a.enabled} onClick={() => actId(a.id)}><span>{a.label}</span><small>{a.enabled ? a.sub : a.hint}</small></button>)}
+        {cur === 'go' && la.exits.map((e) => <button key={e.id} className="row-btn" disabled={!e.enabled} onClick={() => act({ t: 'move', to: e.id })}><span>{e.label}</span><small>{e.enabled ? e.sub : e.hint}</small></button>)}
+      </div>
     </section>
   );
 }
@@ -116,6 +128,7 @@ function CombatActions({ session }: { session: GameSession }) {
           <span className="muted">{e.fled ? '逃走' : `${e.hp}/${e.maxHp}`}</span>
         </button>
       ))}
+      {v.allies.length > 0 && <p className="muted" style={{ fontSize: '.8em' }}>同伴：{v.allies.map((al) => `${al.name} ${al.down ? '（倒下）' : `${al.hp}/${al.maxHp}`}`).join('、')}</p>}
       {v.player.statuses.length > 0 && <p className="muted" style={{ fontSize: '.8em' }}>你的狀態：{v.player.statuses.join('、')}</p>}
       <div className="chips">
         <button className="chip primary" onClick={() => a({ t: 'combat', a: { action: 'attack', target: t } })}>攻擊<small>{v.weapon}</small></button>

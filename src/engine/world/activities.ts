@@ -3,10 +3,10 @@
  * 採集與釣魚有每日上限、季節與時段條件，防止無限刷資源。
  */
 import type { Ctx } from '../core/context';
-import { log } from '../core/log';
+import { log, logCheck } from '../core/log';
 import { rand, randInt, weightedPick } from '../core/rng';
 import { clamp, inHourRange } from '../core/util';
-import { performCheck } from '../rules/checks';
+import { performCheck, checkLog } from '../rules/checks';
 import { discover } from '../rules/effects';
 import { addItem, removeItem } from '../rules/inventory';
 import { addStatus, hasStatus } from '../rules/statuses';
@@ -122,7 +122,7 @@ export function gather(ctx: Ctx, nodeId: string): { minutes: number } | { error:
   ctx.gs.gatherUses[key] = { day: today, uses: used && used.day === today ? used.uses + 1 : 1 };
   log(ctx, 'narration', render(ctx, node.text));
   const res = performCheck(ctx, { ability: node.ability, skill: node.skill, dc: node.dc, routine: true, tags: ['labor'] });
-  log(ctx, 'check', res.line);
+  logCheck(ctx, checkLog(res));
   let qty = 0;
   if (res.tier === 'critSuccess') qty = node.qty[1] + 1;
   else if (res.tier === 'success') qty = randInt(ctx.gs, node.qty[0], node.qty[1]);
@@ -169,7 +169,7 @@ export function fish(ctx: Ctx): { minutes: number } | { error: string } {
   }
   const entry = weightedPick(gs, pool, (f) => f.weight);
   const res = performCheck(ctx, { ability: 'dex', skill: 'skill.fishing', dc: entry.dc - (baited ? 2 : 0), tags: ['labor'] });
-  log(ctx, 'check', res.line);
+  logCheck(ctx, checkLog(res));
   const item = ctx.db.items.get(entry.item)!;
   if (res.tier === 'success' || res.tier === 'critSuccess' || res.tier === 'partial') {
     const n = res.tier === 'critSuccess' ? 2 : 1;

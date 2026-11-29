@@ -3,10 +3,10 @@
  */
 import type { JobDef } from '../content/schema';
 import type { Ctx } from '../core/context';
-import { log } from '../core/log';
+import { log, logCheck } from '../core/log';
 import { clamp } from '../core/util';
 import { evalCond, npcAvailable } from '../rules/conditions';
-import { performCheck } from '../rules/checks';
+import { performCheck, checkLog } from '../rules/checks';
 import { adjustRel } from '../npc/relations';
 import { moneyText } from '../rules/inventory';
 import { skillRank } from '../rules/skills';
@@ -33,7 +33,7 @@ export function work(ctx: Ctx, job: JobDef): { minutes: number } | { error: stri
   const { gs } = ctx;
   gs.jobLog[job.id] = dayIndex(gs.time);
   const res = performCheck(ctx, { ability: job.ability, skill: job.skill, dc: job.dc, tags: ['labor'] });
-  log(ctx, 'check', res.line);
+  logCheck(ctx, checkLog(res));
   const pay = Math.round(job.basePay * (1 + skillRank(ctx, job.skill) * 0.08) * PAY_MULT[res.tier]!);
   const key = res.tier === 'critSuccess' || res.tier === 'success' ? 'success' : res.tier === 'partial' ? 'partial' : 'failure';
   log(ctx, 'narration', render(ctx, job.text[key]));

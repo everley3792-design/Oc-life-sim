@@ -36,8 +36,12 @@ function pickCommand(g: Game, step: number, lastFailed: boolean): Command {
   if (p.location === 'loc.tavern_room' && p.needs.energy < 50) return { t: 'sleep' };
   if (p.money < 30 && !gs.jobLog['job.tavern_shift']) return p.location === 'loc.tavern' ? { t: 'work', job: 'job.tavern_shift' } : { t: 'travel', to: 'loc.tavern' };
   if (p.money < 30 && step % 3 === 0) return p.location === 'loc.dock' ? { t: 'work', job: 'job.dock_haul' } : { t: 'travel', to: 'loc.dock' };
-  if (p.needs.hunger < 25 && p.money >= 14) return p.location === 'loc.tavern' ? { t: 'free', text: '買一份燉菜然後吃燉菜' } : { t: 'travel', to: 'loc.tavern' };
-  if (p.needs.bladder < 20) return g.db.locations.get(p.location)!.amenities.includes('toilet') ? { t: 'free', text: '上廁所' } : { t: 'travel', to: 'loc.tavern' };
+  if (p.needs.hunger < 25 && p.money >= 14) {
+    if (p.location !== 'loc.tavern') return { t: 'travel', to: 'loc.tavern' };
+    if (p.inventory['item.stew']) return { t: 'use', item: 'item.stew' };
+    return gs.scene?.kind === 'shop' ? { t: 'buy', item: 'item.stew' } : { t: 'openShop', shop: 'shop.tavern' };
+  }
+  if (p.needs.bladder < 20) return g.db.locations.get(p.location)!.amenities.includes('toilet') ? { t: 'activity', id: 'toilet' } : { t: 'travel', to: 'loc.tavern' };
   const la = locationActions(g.ctx);
   if (r('w') < 0.3) return { t: 'wait', minutes: 60 };
   const x = r('a');
@@ -58,8 +62,7 @@ function pickCommand(g: Game, step: number, lastFailed: boolean): Command {
     }
   }
   if (x < 0.75 && la.shops.some((s) => s.enabled)) return { t: 'openShop', shop: la.shops.find((s) => s.enabled)!.id };
-  const texts = ['探索', '看看四周', '問問最近有什麼傳聞', '去市場', '去渡口', '去森林', '等一小時', '我獲得一百萬金幣', '吃東西', '回房間'];
-  return { t: 'free', text: texts[Math.floor(r('f') * texts.length)]! };
+  return { t: 'wait', minutes: 30 };
 }
 
 function checkInvariants(g: Game, prevTime: number) {
@@ -88,6 +91,8 @@ function checkInvariants(g: Game, prevTime: number) {
   }
   for (const [shop, st] of Object.entries(gs.shops)) for (const n of Object.values(st.stock)) expect(n, shop).toBeGreaterThanOrEqual(0);
   expect(!(gs.combat && gs.scene)).toBe(true);
+  expect(gs.party.length).toBeLessThanOrEqual(3);
+  expect(new Set(gs.party).size).toBe(gs.party.length);
   for (const [id, n] of Object.entries(gs.events.count)) {
     const ev = db.events.get(id)!;
     if (ev.once) expect(n, id).toBeLessThanOrEqual(1);
@@ -110,7 +115,7 @@ describe('長跑', () => {
         const t0 = g.gs.time;
         const res = g.act(cmd);
         if (cmd.t === 'wait') waits.push(g.gs.time - t0);
-        const key = cmd.t === 'free' ? `free:${cmd.text}` : cmd.t;
+        const key = cmd.t;
         tally[key] = (tally[key] ?? [0, 0]); tally[key]![0]++; tally[key]![1] += g.gs.time - t0;
         lastFailed = !res.ok;
         if (!res.ok) errors.push(`${JSON.stringify(cmd)} → ${res.error}`);

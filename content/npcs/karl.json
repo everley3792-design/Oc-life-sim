@@ -2,12 +2,6 @@
  "id": "npc.karl",
  "name": "卡爾",
  "fullName": "卡爾・灰鬃",
- "aliases": [
-  "卡爾",
-  "獵人",
-  "灰鬃",
-  "狼人"
- ],
  "unknownName": "狼耳獵人",
  "age": 41,
  "race": "race.fenn",
@@ -158,12 +152,6 @@
   {
    "id": "wolves",
    "label": "陷阱被破壞的事",
-   "keywords": [
-    "陷阱",
-    "狼",
-    "霧狼",
-    "灰狼"
-   ],
    "text": [
     {
      "text": "卡爾的耳朵往後一貼。「霧狼。兩隻，也許三隻。從北邊下來的。以前牠們不會靠這麼近。」他看著北方，「森林深處有什麼東西讓牠們害怕。害怕的狼，最危險。」他頓了頓，「幫我把牠們趕走。殺了也行，趕走更好。」"
@@ -180,11 +168,6 @@
   {
    "id": "wolves_done",
    "label": "狼的事解決了",
-   "keywords": [
-    "狼",
-    "解決",
-    "趕走"
-   ],
    "text": [
     {
      "text": "卡爾聽完，沉默地點點頭。過了一會兒，他從牆上取下一張鞣好的狐皮，塞到你手裡。「謝禮。」他頓了頓，「……謝謝。」他說了兩遍。"
@@ -208,13 +191,6 @@
   {
    "id": "hunting",
    "label": "打獵的技巧",
-   "keywords": [
-    "打獵",
-    "狩獵",
-    "技巧",
-    "追蹤",
-    "弓"
-   ],
    "text": [
     {
      "text": "「風要從獵物那邊吹過來。腳要踩在苔蘚上，不要踩落葉。」卡爾盯著你，「最重要的：不要拿超過你需要的。森林會記得。」"
@@ -246,13 +222,6 @@
   {
    "id": "forest",
    "label": "霧鈴森林",
-   "keywords": [
-    "森林",
-    "鈴木",
-    "北邊",
-    "塔",
-    "深處"
-   ],
    "text": [
     {
      "text": "「鈴木深處再往北，有一座塔。」卡爾的聲音低了下來，「最近那邊太安靜了。鳥不叫。我的狗走到那邊就不肯再往前。」他看著你，「那裡有東西。不是動物。」"
@@ -269,12 +238,6 @@
   {
    "id": "pack",
    "label": "你的狼群",
-   "keywords": [
-    "家人",
-    "狼群",
-    "過去",
-    "雪崩"
-   ],
    "text": [
     {
      "text": "卡爾沉默了很久。久到你以為他不會回答。「……雪崩。十年前。七個人。」他看著自己的手，「我在山下打獵。回去的時候，什麼都沒了。」他站起來，背對著你，「不要可憐我。」"
@@ -308,10 +271,6 @@
   {
    "id": "sima",
    "label": "希瑪",
-   "keywords": [
-    "希瑪",
-    "藥草師"
-   ],
    "text": [
     {
      "text": "卡爾的尾巴僵了一下。「……她很吵。」停頓。「她的藥很好。」又停頓。「她做的安神茶，我都留著。」他說完就後悔了，耳朵貼得平平的。"
@@ -330,14 +289,46 @@
      "value": true
     }
    ]
-  }
- ],
- "unknownTopic": [
-  {
-   "text": "「不知道。」"
   },
   {
-   "text": "卡爾聳聳肩。"
+   "id": "join_party",
+   "label": "願意跟我走一趟嗎？",
+   "text": [
+    {
+     "text": "卡爾看了你很久，耳朵慢慢轉向你。「……你趕走了狼。我欠你。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "not",
+      "cond": {
+       "type": "flag",
+       "id": "recruited.npc.karl"
+      }
+     },
+     {
+      "type": "quest",
+      "id": "q.karl_wolves",
+      "state": "completed"
+     },
+     {
+      "type": "rel",
+      "npc": "npc.karl",
+      "axis": "trust",
+      "gte": 18
+     }
+    ]
+   },
+   "effects": [
+    {
+     "type": "party",
+     "npc": "npc.karl",
+     "op": "join"
+    }
+   ],
+   "hideAfter": true
   }
  ],
  "observe": [
@@ -368,5 +359,85 @@
  ],
  "romanceable": true,
  "shop": "shop.karl",
- "sociability": 0.15
+ "sociability": 0.15,
+ "look": {
+  "skin": "#cda27c",
+  "hair": "#8d8f93",
+  "hairStyle": "messy",
+  "eyes": "#c4a24a",
+  "ears": "wolf",
+  "beard": "none",
+  "outfit": "#5a4a36",
+  "accent": "#8a6a4a",
+  "extra": "scar",
+  "tall": 1.1
+ },
+ "companion": {
+  "role": "獵人・遠程",
+  "hp": 30,
+  "ac": 13,
+  "toHit": 5,
+  "damage": "1d8+1",
+  "damageType": "pierce",
+  "attackName": "獵弓",
+  "joinText": "卡爾沉默地點點頭，把弓背上肩。「……我走前面。」他說，然後又補了一句，「你跟緊。」",
+  "leaveText": "卡爾轉身，拍了拍腿邊不存在的狗。「我回林子。有事，來找。」"
+ },
+ "banter": [
+  {
+   "id": "forest",
+   "location": "loc.forest_edge",
+   "text": [
+    {
+     "text": "卡爾的鼻子動了動。「兩天前有鹿經過。往北。」說完他又沉默了。"
+    }
+   ],
+   "cooldownHours": 48
+  },
+  {
+   "id": "market",
+   "location": "loc.market",
+   "text": [
+    {
+     "text": "「太吵。」卡爾的耳朵貼平，「早點辦完事。」"
+    }
+   ],
+   "cooldownHours": 48
+  },
+  {
+   "id": "grove",
+   "location": "loc.bell_grove",
+   "text": [
+    {
+     "text": "「這裡的東西，不對勁。」卡爾低聲說，手已經搭在弓上，「味道很乾淨。乾淨得像什麼都被吃掉了。」"
+    }
+   ],
+   "cooldownHours": 72
+  },
+  {
+   "id": "herbal",
+   "location": "loc.herbalist",
+   "text": [
+    {
+     "text": "卡爾站在門口，耳朵朝著櫃檯的方向轉了一下又轉開。「……我在外面等。」"
+    }
+   ],
+   "cooldownHours": 72
+  },
+  {
+   "id": "fog",
+   "when": {
+    "type": "weather",
+    "in": [
+     "fog"
+    ]
+   },
+   "text": [
+    {
+     "text": "「霧天，」卡爾說，「獵物聞不到我。敵人也一樣。」"
+    }
+   ],
+   "cooldownHours": 48
+  }
+ ]
 }

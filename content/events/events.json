@@ -3818,5 +3818,1379 @@
   },
   "chance": 0.3,
   "cooldownHours": 24
+ },
+ {
+  "id": "ev.reed_contract",
+  "title": "渡口的委託",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "葛倫把一條斷掉的纜繩遞到你面前。斷口不是被切的，是被咬的，齒痕細小而整齊。「這個月第三條。」他看著下游，「我不想報衛兵——那東西不是人。你看起來……不怕這種事。酬勞一百二十銅。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "accept",
+    "label": "「我去查。」",
+    "when": {
+     "type": "quest",
+     "id": "q.contract_reed",
+     "state": "inactive"
+    },
+    "result": {
+     "text": "葛倫點點頭，把纜繩收起來。「晚上去。白天它不出來。」",
+     "effects": [
+      {
+       "type": "quest",
+       "id": "q.contract_reed",
+       "op": "start"
+      }
+     ]
+    }
+   },
+   {
+    "id": "pass",
+    "label": "「我考慮看看。」",
+    "result": {
+     "text": "葛倫沒有勉強。「纜繩不會自己變好。」"
+    }
+   }
+  ],
+  "locations": [
+   "loc.dock"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "npcHere",
+     "npc": "npc.gren"
+    },
+    {
+     "type": "quest",
+     "id": "q.contract_reed",
+     "state": "inactive"
+    },
+    {
+     "type": "day",
+     "gte": 3
+    },
+    {
+     "type": "rel",
+     "npc": "npc.gren",
+     "axis": "familiarity",
+     "gte": 4
+    }
+   ]
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.reed_tracks",
+  "title": "泥地上的腳印",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "夜裡的蘆葦灘沒有月光。{我}蹲在泥地上，用手指描出一串腳印——不是人，也不是水獺。它們有五根細長的趾，每一步之間的距離，剛好是水草彎下腰的高度。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "tracks",
+    "label": "循著腳印追蹤",
+    "check": {
+     "ability": "wis",
+     "dc": 12,
+     "skill": "skill.tracking",
+     "tags": [
+      "tracking",
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "腳印從水裡上來，到蘆葦叢深處的一個小水塘就消失了。塘邊的草全都被壓平，像有什麼東西常常蹲在那裡。{我}留意到泥裡有被拖行的魚鱗。",
+      "effects": [
+       {
+        "type": "flag",
+        "id": "reed_clue_tracks",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.tracking",
+        "amount": 8
+       }
+      ]
+     },
+     "failure": {
+      "text": "腳印被昨夜的潮水弄得一塌糊塗，什麼也看不出來。"
+     }
+    }
+   },
+   {
+    "id": "bestiary",
+    "label": "對照希瑪的標本筆記",
+    "when": {
+     "type": "flag",
+     "id": "knows_hush_beast"
+    },
+    "check": {
+     "ability": "int",
+     "dc": 12,
+     "skill": "skill.biology",
+     "tags": [
+      "knowledge"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "筆記裡有一頁寫著「水域類精怪的共通點：怕乾火、被『方向』吸引」。{我}把這一頁撕下來，塞進口袋。",
+      "effects": [
+       {
+        "type": "flag",
+        "id": "reed_clue_water",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.biology",
+        "amount": 6
+       }
+      ]
+     },
+     "failure": {
+      "text": "筆記太潦草，{我}沒辦法確定。"
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.reedbank"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "quest",
+     "id": "q.contract_reed",
+     "state": "active",
+     "stage": "investigate"
+    },
+    {
+     "type": "hour",
+     "from": 19,
+     "to": 5
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "flag",
+      "id": "reed_clue_tracks"
+     }
+    }
+   ]
+  },
+  "priority": 4,
+  "cooldownHours": 6
+ },
+ {
+  "id": "ev.reed_water",
+  "title": "水面下的光",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "{我}把火把湊近水面。水下有什麼東西慢慢浮上來——是一盞破掉的舊提燈，燈罩上刻著「流水」。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "ask",
+    "label": "把提燈撿起來帶去問葛倫",
+    "result": {
+     "text": "{我}撈起提燈。濕透的鐵框摸起來冰涼。葛倫看見它，臉色一下子白了。「這是……我太太掉下去那天，我手上拿的。」他沉默了很久，「如果它在那下面，那東西……可能是被它『招』來的。」",
+     "effects": [
+      {
+       "type": "flag",
+       "id": "reed_clue_water",
+       "value": true
+      },
+      {
+       "type": "rel",
+       "npc": "npc.gren",
+       "axis": "trust",
+       "delta": 5
+      },
+      {
+       "type": "flag",
+       "id": "reed_lantern_found",
+       "value": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "ignore",
+    "label": "放回去，繼續調查",
+    "result": {
+     "text": "{我}把提燈放回水裡。有什麼東西，在更深的地方輕輕動了一下。"
+    }
+   }
+  ],
+  "locations": [
+   "loc.reedbank"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "quest",
+     "id": "q.contract_reed",
+     "state": "active",
+     "stage": "investigate"
+    },
+    {
+     "type": "hour",
+     "from": 19,
+     "to": 5
+    },
+    {
+     "type": "flag",
+     "id": "reed_clue_tracks"
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "flag",
+      "id": "reed_clue_water"
+     }
+    }
+   ]
+  },
+  "priority": 4,
+  "cooldownHours": 6
+ },
+ {
+  "id": "ev.reed_confront",
+  "title": "蘆影",
+  "category": "combat",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "夜深了。蘆葦灘裡什麼聲音也沒有——連蛙鳴都沒有。{我}知道它就在附近。水面的波紋以一種奇怪的節奏向岸邊靠近，彷彿有什麼東西在「呼吸」。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "lantern",
+    "label": "在岸邊點起提燈，退後",
+    "require": {
+     "type": "flag",
+     "id": "reed_lantern_found"
+    },
+    "lockedHint": "需要找到葛倫太太的舊提燈。",
+    "check": {
+     "ability": "wis",
+     "dc": 13,
+     "skill": "skill.animals",
+     "tags": [
+      "social",
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "提燈的光在水面上鋪出一條金色的路。蘆影在光的邊緣停住了。它歪著頭，沉默了很久——然後慢慢沉回水裡。蘆葦灘從這天起，再也沒有東西失蹤。",
+      "effects": [
+       {
+        "type": "flag",
+        "id": "reed_wraith_resolved",
+        "value": true
+       },
+       {
+        "type": "flag",
+        "id": "reed_wraith_pacified",
+        "value": true
+       },
+       {
+        "type": "quest",
+        "id": "q.contract_reed",
+        "op": "complete"
+       },
+       {
+        "type": "xp",
+        "skill": "skill.animals",
+        "amount": 15
+       }
+      ]
+     },
+     "failure": {
+      "text": "光太弱了。蘆影被驚動了，朝{我}撲來——",
+      "effects": [
+       {
+        "type": "combat",
+        "encounter": "enc.reed_wraith"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "fire",
+    "label": "點燃乾蘆葦",
+    "result": {
+     "text": "{我}把火把扔進蘆葦。火舌竄起，水鬼憤怒地尖嘯。",
+     "effects": [
+      {
+       "type": "combat",
+       "encounter": "enc.reed_wraith"
+      }
+     ]
+    }
+   },
+   {
+    "id": "fight",
+    "label": "正面迎戰",
+    "result": {
+     "text": "{我}握緊武器。",
+     "effects": [
+      {
+       "type": "combat",
+       "encounter": "enc.reed_wraith"
+      }
+     ]
+    }
+   },
+   {
+    "id": "leave",
+    "label": "現在還沒準備好，離開",
+    "result": {
+     "text": "{我}退回渡口。蘆葦灘後方傳來一聲長長的嘆息。"
+    }
+   }
+  ],
+  "locations": [
+   "loc.reedbank"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "quest",
+     "id": "q.contract_reed",
+     "state": "active",
+     "stage": "decide"
+    },
+    {
+     "type": "hour",
+     "from": 19,
+     "to": 5
+    }
+   ]
+  },
+  "priority": 6
+ },
+ {
+  "id": "ev.reed_resolved",
+  "title": "葛倫的謝意",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "葛倫聽完{我}的敘述，把一枚小小的、被磨亮的鵝卵石放在你手裡。「它在岸邊撿的，一直在我口袋裡。」他頓了頓，「你解決得比我想的好。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "label": "收下",
+    "result": {
+     "text": "{我}把鵝卵石收進口袋。",
+     "effects": [
+      {
+       "type": "quest",
+       "id": "q.contract_reed",
+       "op": "complete"
+      },
+      {
+       "type": "money",
+       "delta": 10
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.dock"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "flag",
+     "id": "reed_wraith_resolved"
+    },
+    {
+     "type": "quest",
+     "id": "q.contract_reed",
+     "state": "active"
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.gren"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 5
+ },
+ {
+  "id": "ev.fe_lightning",
+  "title": "雷雨中的鐵",
+  "category": "environment",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "雷雲壓在林梢上，空氣裡全是金屬的味道。{我}身上的鎧甲正在微微發麻。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "strip",
+    "label": "立刻卸下金屬裝備，躲到低處",
+    "result": {
+     "text": "{我}把武器和鎧甲拋在石牆後面，蹲進一個凹陷。轟——！一道閃電劈在不遠處的古樹上，鈴全部同時亂響。{我}毫髮無傷。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": 6
+      },
+      {
+       "type": "xp",
+       "skill": "skill.survival",
+       "amount": 8
+      }
+     ]
+    }
+   },
+   {
+    "id": "run",
+    "label": "往鎮上跑",
+    "check": {
+     "ability": "dex",
+     "dc": 13,
+     "skill": "skill.survival",
+     "tags": [
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}一口氣衝回石牆內側。身後的閃電把整片林緣照成了白晝。",
+      "effects": [
+       {
+        "type": "stress",
+        "delta": 4
+       }
+      ]
+     },
+     "failure": {
+      "text": "閃電擊中了{我}身後的樹，震波把{我}掀翻在地。",
+      "effects": [
+       {
+        "type": "vital",
+        "id": "hp",
+        "delta": -4
+       },
+       {
+        "type": "stress",
+        "delta": 10
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "stay",
+    "label": "賭一把，繼續往前",
+    "result": {
+     "text": "閃電落在了五步外。{我}的頭髮全豎了起來。",
+     "effects": [
+      {
+       "type": "vital",
+       "id": "hp",
+       "delta": -3
+      },
+      {
+       "type": "stress",
+       "delta": 12
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.forest_edge",
+   "loc.bell_grove"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "weather",
+     "in": [
+      "storm"
+     ]
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "equipped",
+       "id": "item.chainmail"
+      },
+      {
+       "type": "equipped",
+       "id": "item.longsword"
+      },
+      {
+       "type": "equipped",
+       "id": "item.iron_mace"
+      }
+     ]
+    }
+   ]
+  },
+  "chance": 0.5,
+  "cooldownHours": 24,
+  "priority": 3
+ },
+ {
+  "id": "ev.reed_dry_fire",
+  "title": "乾蘆葦",
+  "category": "environment",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "夏天的蘆葦灘乾得發脆，風一吹就沙沙作響。有人在上風處留下一堆沒熄滅的營火灰，風一直把火星往蘆葦叢裡送。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "stomp",
+    "label": "衝過去踩熄",
+    "check": {
+     "ability": "dex",
+     "dc": 11,
+     "skill": "skill.survival",
+     "tags": [
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}把火星一顆一顆踩滅，直到鞋底都燙了。渡口的人老遠看見，向{我}揮手。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.gren",
+        "axis": "affinity",
+        "delta": 3
+       },
+       {
+        "type": "need",
+        "id": "hygiene",
+        "delta": -10
+       }
+      ]
+     },
+     "failure": {
+      "text": "火勢還是躥進了蘆葦。{我}拚命打滅，但燒掉了一小片灘地。",
+      "effects": [
+       {
+        "type": "vital",
+        "id": "hp",
+        "delta": -2
+       },
+       {
+        "type": "need",
+        "id": "hygiene",
+        "delta": -15
+       },
+       {
+        "type": "stress",
+        "delta": 8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "water",
+    "label": "用河水潑",
+    "timeMinutes": 30,
+    "result": {
+     "text": "{我}一桶一桶地從河裡舀水，花了半個時辰才把火星澆透。",
+     "effects": [
+      {
+       "type": "need",
+       "id": "energy",
+       "delta": -8
+      },
+      {
+       "type": "need",
+       "id": "hygiene",
+       "delta": -10
+      }
+     ]
+    }
+   },
+   {
+    "id": "leave",
+    "label": "不管，走開",
+    "result": {
+     "text": "{我}走遠幾步，回頭時，天空已經飄起了一縷煙。——不久之後，鎮上的鐘響了。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": 8
+      },
+      {
+       "type": "rel",
+       "npc": "npc.gren",
+       "axis": "trust",
+       "delta": -3
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.reedbank"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "season",
+     "in": [
+      "summer"
+     ]
+    },
+    {
+     "type": "weather",
+     "in": [
+      "clear"
+     ]
+    },
+    {
+     "type": "hour",
+     "from": 10,
+     "to": 18
+    }
+   ]
+  },
+  "chance": 0.5,
+  "cooldownHours": 72,
+  "priority": 2
+ },
+ {
+  "id": "ev.heart_orm",
+  "title": "吧檯後的舊照片",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "打烊後的醉鷺很安靜。奧姆沒有趕你，反而推了一杯麥酒過來。吧檯後面，一張泛黃的畫像靠在酒桶上——一個笑著的女人，抱著一個紅頭髮的小女孩。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "ask",
+    "label": "「她是誰？」",
+    "result": {
+     "text": "「我老婆。蘭。」奧姆擦著杯子，聲音很平，「她走那年，莉拉九歲。她說最討厭人家替她擔心，所以我什麼也沒說。」他把杯子放下，「謝謝你願意聽。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.orm",
+       "axis": "intimacy",
+       "delta": 10
+      },
+      {
+       "type": "rel",
+       "npc": "npc.orm",
+       "axis": "trust",
+       "delta": 6
+      },
+      {
+       "type": "memory",
+       "npc": "npc.orm",
+       "tag": "shared_wife",
+       "importance": 5,
+       "valence": 4,
+       "text": "跟你說了亡妻的事"
+      },
+      {
+       "type": "journal",
+       "text": "奧姆終於說起了他的妻子。"
+      }
+     ]
+    }
+   },
+   {
+    "id": "silent",
+    "label": "安靜陪他喝完這杯",
+    "timeMinutes": 30,
+    "result": {
+     "text": "兩個人誰也沒說話。壁爐裡的火慢慢暗下來。奧姆最後只說了一句：「……好。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.orm",
+       "axis": "affinity",
+       "delta": 6
+      },
+      {
+       "type": "rel",
+       "npc": "npc.orm",
+       "axis": "trust",
+       "delta": 4
+      },
+      {
+       "type": "need",
+       "id": "social",
+       "delta": 15
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 23,
+     "to": 24
+    },
+    {
+     "type": "rel",
+     "npc": "npc.orm",
+     "axis": "affinity",
+     "gte": 30
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.orm"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 4
+ },
+ {
+  "id": "ev.heart_tobi",
+  "title": "夜裡的爐火",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "鍛鐵坊本該打烊了，爐裡卻還亮著。托比一個人站在鐵砧前，反覆敲打同一塊鐵。看見{我}，他慌忙把鐵藏到背後，耳朵紅了。「我、我在練習。師傅不知道。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "help",
+    "label": "「我陪你練。」",
+    "check": {
+     "ability": "str",
+     "dc": 12,
+     "skill": "skill.smithing",
+     "tags": [
+      "craft"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}拉風箱，托比敲鐵。火星飛濺中，他慢慢找到了節奏。最後一錘落下時，鐵條漂亮地伸直了。托比愣愣看著，然後突然笑了出來。「我、我做到了。」",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "affinity",
+        "delta": 10
+       },
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "trust",
+        "delta": 8
+       },
+       {
+        "type": "xp",
+        "skill": "skill.smithing",
+        "amount": 12
+       },
+       {
+        "type": "memory",
+        "npc": "npc.tobi",
+        "tag": "night_forge",
+        "importance": 5,
+        "valence": 5,
+        "text": "陪他在夜裡練習打鐵"
+       }
+      ]
+     },
+     "failure": {
+      "text": "火候太大，鐵條燒過了頭。托比沮喪地垮下肩膀，但還是說：「……謝謝你陪我。」",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "affinity",
+        "delta": 4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "leave",
+    "label": "不打擾他",
+    "result": {
+     "text": "{我}悄悄退出去。鐵砧的敲擊聲在夜裡又響了起來，比剛才穩了一點。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.tobi",
+       "axis": "affinity",
+       "delta": 2
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.smithy"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 20,
+     "to": 24
+    },
+    {
+     "type": "rel",
+     "npc": "npc.tobi",
+     "axis": "affinity",
+     "gte": 28
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "npcHere",
+      "npc": "npc.garda"
+     }
+    }
+   ]
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.heart_sima",
+  "title": "藏起來的筆記",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "希瑪的耳朵一直在抖。她把一本厚厚的筆記推到{我}面前，又縮回去，又推過來。「你、你可以看……但不准笑。我在寫一首歌。給人類聽的那種。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "read",
+    "label": "翻開筆記",
+    "result": {
+     "text": "第一頁是歪歪扭扭的樂譜，旁邊註記：「卡爾聽到這個音，尾巴會動。」第二頁：「卡爾說『藥很好』。三次。一共三次。」{我}的嘴角差點壓不住。「不准笑！」希瑪把筆記抱走，耳朵整個變成了粉紅色。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.sima",
+       "axis": "intimacy",
+       "delta": 8
+      },
+      {
+       "type": "rel",
+       "npc": "npc.sima",
+       "axis": "trust",
+       "delta": 6
+      },
+      {
+       "type": "memory",
+       "npc": "npc.sima",
+       "tag": "shared_notes",
+       "importance": 4,
+       "valence": 4,
+       "text": "讓你看了她寫的歌"
+      }
+     ]
+    }
+   },
+   {
+    "id": "encourage",
+    "label": "「寫得很好。給他聽吧。」",
+    "result": {
+     "text": "希瑪愣了一下，然後把臉埋進筆記本裡。「……我會想想。」她的尾巴——不，她的耳朵，輕輕地豎了起來。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.sima",
+       "axis": "affinity",
+       "delta": 8
+      },
+      {
+       "type": "flag",
+       "id": "sima_will_tell_karl",
+       "value": true
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.herbalist"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 18,
+     "to": 21
+    },
+    {
+     "type": "rel",
+     "npc": "npc.sima",
+     "axis": "affinity",
+     "gte": 30
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.sima"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 4
+ },
+ {
+  "id": "ev.camp_seren",
+  "title": "酒館角落的夜談",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "夜深了，醉鷺只剩壁爐邊還有人。賽倫抱著魯特琴，沒有彈，只是看著火。「你知道為什麼我不想發那個誓嗎？」她沒回頭，「因為我母親是唱詠師。她唱了全域之律的第七個音節。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "listen",
+    "label": "「說下去。」",
+    "result": {
+     "text": "「她沒有再開口唱過歌。直到死前一年，她用最小的聲音，哼了一首只有一個音的搖籃曲給我聽。」賽倫停了一下，「我想把那個音，唱給一口還能響的鐘。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "intimacy",
+       "delta": 10
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "trust",
+       "delta": 8
+      },
+      {
+       "type": "memory",
+       "npc": "npc.seren",
+       "tag": "shared_mother",
+       "importance": 5,
+       "valence": 5,
+       "text": "跟你說了母親的事"
+      },
+      {
+       "type": "journal",
+       "text": "賽倫的母親，是全域之律的唱詠師之一。"
+      }
+     ]
+    }
+   },
+   {
+    "id": "comfort",
+    "label": "默默把酒杯推給她",
+    "result": {
+     "text": "賽倫笑了一下，眼角有點濕。「你這人……不太會說話，但很會做事。」她接過酒杯。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "affinity",
+       "delta": 8
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "intimacy",
+       "delta": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "blame",
+    "label": "「所以你覺得自己有責任。」",
+    "result": {
+     "text": "賽倫的笑容淡了。「……也許吧。」她把琴抱緊了一點，沒再說下去。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "trust",
+       "delta": -4
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "intimacy",
+       "delta": 2
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "party",
+     "npc": "npc.seren"
+    },
+    {
+     "type": "hour",
+     "from": 21,
+     "to": 24
+    },
+    {
+     "type": "rel",
+     "npc": "npc.seren",
+     "axis": "trust",
+     "gte": 15
+    }
+   ]
+  },
+  "once": true,
+  "priority": 4
+ },
+ {
+  "id": "ev.camp_karl",
+  "title": "夜裡的哨聲",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}回到酒館時，卡爾沒有進去，而是坐在門外的石階上，擦著他那張舊弓。「……你有沒有想過，」他沒抬頭，「為什麼我總是活下來？」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "listen",
+    "label": "坐到他旁邊",
+    "result": {
+     "text": "「雪崩那天，我本來該在家。」卡爾說，「我是為了追一頭鹿才下山的。那頭鹿，救了我的命。」他把弓放在膝上，「所以我現在……不再獵鹿了。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.karl",
+       "axis": "intimacy",
+       "delta": 10
+      },
+      {
+       "type": "rel",
+       "npc": "npc.karl",
+       "axis": "trust",
+       "delta": 8
+      },
+      {
+       "type": "memory",
+       "npc": "npc.karl",
+       "tag": "told_deer",
+       "importance": 5,
+       "valence": 5,
+       "text": "跟你說了鹿的事"
+      }
+     ]
+    }
+   },
+   {
+    "id": "task",
+    "label": "「活下來，就是用來做事的。」",
+    "result": {
+     "text": "卡爾抬起頭，第一次認真地看著你。「……你說話，跟我族裡的長輩一樣。」他的耳朵朝你轉了轉。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.karl",
+       "axis": "respect",
+       "delta": 8
+      }
+     ]
+    }
+   },
+   {
+    "id": "leave",
+    "label": "「早點休息。」",
+    "result": {
+     "text": "卡爾點點頭。「嗯。」"
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern",
+   "loc.market"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "party",
+     "npc": "npc.karl"
+    },
+    {
+     "type": "hour",
+     "from": 20,
+     "to": 24
+    },
+    {
+     "type": "rel",
+     "npc": "npc.karl",
+     "axis": "trust",
+     "gte": 20
+    }
+   ]
+  },
+  "once": true,
+  "priority": 4
+ },
+ {
+  "id": "ev.camp_lila",
+  "title": "第一次旅途的夜",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "莉拉坐在酒館的長凳上，腳不停晃著，小本子攤在膝蓋上，筆尖都快戳破紙了。「我、我把今天看到的全記下來了。你看，這是霧鈴林緣的樹，這是你，這是……我自己。我畫得有點醜。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "praise",
+    "label": "「畫得很好。」",
+    "result": {
+     "text": "莉拉的臉一下子紅了。「真的？……我一直以為自己只會端盤子。」她小聲說，「謝謝你帶我出來。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.lila",
+       "axis": "affinity",
+       "delta": 8
+      },
+      {
+       "type": "rel",
+       "npc": "npc.lila",
+       "axis": "intimacy",
+       "delta": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "teach",
+    "label": "教她怎麼畫地形圖",
+    "check": {
+     "ability": "int",
+     "dc": 11,
+     "skill": "skill.geography",
+     "tags": [
+      "knowledge"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}示範了怎麼用符號標地形、方位、水源。莉拉聽得眼睛發亮，在本子上劃了整整三頁。「我要把整個蘆風谷都畫完。」",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "respect",
+        "delta": 8
+       },
+       {
+        "type": "xp",
+        "skill": "skill.geography",
+        "amount": 6
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}解釋得有點亂，莉拉越聽越糊塗，但還是很認真地點頭。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "affinity",
+        "delta": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "warn",
+    "label": "提醒她旅途很危險",
+    "result": {
+     "text": "莉拉點點頭，把筆放下。「我知道。所以我才想先學會保護自己。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.lila",
+       "axis": "respect",
+       "delta": 4
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "party",
+     "npc": "npc.lila"
+    },
+    {
+     "type": "hour",
+     "from": 19,
+     "to": 23
+    },
+    {
+     "type": "rel",
+     "npc": "npc.lila",
+     "axis": "affinity",
+     "gte": 25
+    }
+   ]
+  },
+  "once": true,
+  "priority": 4
+ },
+ {
+  "id": "ev.orm_lila_leaves",
+  "title": "老闆的眼神",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}推開酒館的門，莉拉跟在後面。奧姆的手在擦杯子，擦得比平常慢。他看了女兒一眼，又看了{我}。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "promise",
+    "label": "「我會照顧她。」",
+    "result": {
+     "text": "奧姆沒有看你。「她跟她媽一樣倔。」他放下杯子，「……東西都帶齊了嗎？」莉拉愣了一下，然後撲過去抱住了他。奧姆的耳根紅了。「別、別在客人面前。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.orm",
+       "axis": "trust",
+       "delta": 10
+      },
+      {
+       "type": "rel",
+       "npc": "npc.orm",
+       "axis": "affinity",
+       "delta": 8
+      },
+      {
+       "type": "rel",
+       "npc": "npc.lila",
+       "axis": "affinity",
+       "delta": 6
+      },
+      {
+       "type": "memory",
+       "npc": "npc.orm",
+       "tag": "trusted_you_lila",
+       "importance": 5,
+       "valence": 5,
+       "text": "把女兒交給你"
+      }
+     ]
+    }
+   },
+   {
+    "id": "silent",
+    "label": "點點頭，沒說話",
+    "result": {
+     "text": "奧姆也點了點頭，轉身去擦酒桶。莉拉站在門口，眼睛有點亮。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.orm",
+       "axis": "respect",
+       "delta": 3
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "party",
+     "npc": "npc.lila"
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.orm"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 5
  }
 ]

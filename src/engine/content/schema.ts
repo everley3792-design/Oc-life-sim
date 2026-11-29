@@ -79,7 +79,9 @@ export type Condition =
   | ({ type: 'age' } & CmpT)
   | ({ type: 'day' } & CmpT)
   | { type: 'chance'; p: number }
-  | { type: 'status'; id: string };
+  | { type: 'status'; id: string }
+  | { type: 'party'; npc: string }
+  | { type: 'partySize'; gte?: number; lte?: number };
 
 type CmpT = { gte?: number; lte?: number; gt?: number; lt?: number; eq?: number };
 export type QuestStatus = 'inactive' | 'active' | 'completed' | 'failed';
@@ -123,6 +125,8 @@ export const ConditionZ: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('day'), ...Cmp }).strict(),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }).strict(),
     z.object({ type: z.literal('status'), id: Key }).strict(),
+    z.object({ type: z.literal('party'), npc: Id }).strict(),
+    z.object({ type: z.literal('partySize'), gte: z.number().optional(), lte: z.number().optional() }).strict(),
   ]),
 );
 
@@ -159,6 +163,8 @@ export const EffectZ = z.discriminatedUnion('type', [
   z.object({ type: z.literal('openShop'), shop: Id }).strict(),
   z.object({ type: z.literal('status'), id: Key, hours: z.number().positive() }).strict(),
   z.object({ type: z.literal('clearStatus'), id: Key }).strict(),
+  z.object({ type: z.literal('party'), npc: Id, op: z.enum(['join', 'leave']) }).strict(),
+  z.object({ type: z.literal('card'), kind: z.enum(['chapter', 'end']).default('chapter'), kicker: z.string().optional(), title: z.string(), text: z.string() }).strict(),
   z.object({ type: z.literal('npcOverride'), npc: Id, location: Id, activity: z.string(), hours: z.number().positive() }).strict(),
   z.object({ type: z.literal('lodging'), location: Id, nights: z.number().int().positive() }).strict(),
 ]);
@@ -249,7 +255,6 @@ export type EventDef = z.infer<typeof EventDefZ>;
 export const ObjectDefZ = z.object({
   id: Id,
   name: z.string().min(1),
-  aliases: z.array(z.string()).default([]),
   when: ConditionZ.optional(),
   description: TextZ,
   interactions: z.array(ChoiceZ),
@@ -294,7 +299,6 @@ export const FishEntryZ = z.object({
 export const LocationDefZ = z.object({
   id: Id,
   name: z.string().min(1),
-  aliases: z.array(z.string()).default([]),
   region: Id,
   kind: z.enum(['street', 'building', 'room', 'wild']),
   indoor: z.boolean(),
@@ -324,7 +328,6 @@ export const ITEM_CATEGORIES = ['food', 'drink', 'ingredient', 'material', 'herb
 export const ItemDefZ = z.object({
   id: Id,
   name: z.string().min(1),
-  aliases: z.array(z.string()).default([]),
   category: z.enum(ITEM_CATEGORIES),
   description: z.string().min(1),
   /** 基準價值（銅幣）。0 代表無法買賣。 */
@@ -448,8 +451,6 @@ export type ScheduleEntry = z.infer<typeof ScheduleEntryZ>;
 export const TopicZ = z.object({
   id: Key,
   label: z.string(),
-  /** 自由輸入時用來比對的關鍵詞。 */
-  keywords: z.array(z.string()).default([]),
   when: ConditionZ.optional(),
   /** 條件不足時 NPC 的推託（例如信任不夠）。 */
   require: ConditionZ.optional(),
@@ -457,7 +458,7 @@ export const TopicZ = z.object({
   text: TextZ,
   effects: z.array(EffectZ).optional(),
   once: z.boolean().optional(),
-  /** 選了之後從話題選單隱藏，但自由輸入問起時仍會回答。 */
+  /** 選了之後從話題選單隱藏。 */
   hideAfter: z.boolean().optional(),
   choices: z.array(ChoiceZ).optional(),
 }).strict();
@@ -465,11 +466,21 @@ export type Topic = z.infer<typeof TopicZ>;
 
 export const AxesZ = z.record(RelAxis, z.number());
 
+/** 立繪參數：全部是調色盤鍵或數值，由向量立繪元件繪製。 */
+export const LookZ = z.object({
+  skin: z.string(), hair: z.string(), hairStyle: z.enum(['short', 'long', 'bun', 'braid', 'bald', 'ponytail', 'messy', 'cap']), eyes: z.string(),
+  ears: z.enum(['round', 'pointed', 'fox', 'wolf', 'hare', 'cat']).default('round'),
+  beard: z.enum(['none', 'short', 'long']).default('none'),
+  outfit: z.string(), accent: z.string(),
+  extra: z.enum(['none', 'glasses', 'scar', 'freckles', 'headband']).default('none'),
+  tall: z.number().min(0.7).max(1.1).default(1),
+}).strict();
+export type Look = z.infer<typeof LookZ>;
+
 export const NpcDefZ = z.object({
   id: Id,
   name: z.string(),
   fullName: z.string(),
-  aliases: z.array(z.string()).default([]),
   /** 尚未互相介紹前，玩家看到的稱呼。 */
   unknownName: z.string(),
   age: z.number().int().min(0),
@@ -491,8 +502,6 @@ export const NpcDefZ = z.object({
   greetings: TextZ,
   smalltalk: TextZ,
   topics: z.array(TopicZ),
-  /** 自由輸入問到沒有對應話題時的回答。 */
-  unknownTopic: TextZ,
   observe: TextZ,
   playerRel: AxesZ.default({}),
   npcRels: z.array(z.object({ npc: Id, axes: AxesZ, label: z.string() }).strict()).default([]),
@@ -500,6 +509,17 @@ export const NpcDefZ = z.object({
   shop: Id.optional(),
   /** 社交傾向 0–1：決定 NPC 主動社交與關係成長速度。 */
   sociability: z.number().min(0).max(1),
+  look: LookZ,
+  companion: z.object({
+    role: z.string(),
+    hp: z.number().int().positive(), ac: z.number().int(), toHit: z.number().int(),
+    damage: Dice, damageType: DamageType, attackName: z.string(),
+    /** 夥伴的支援能力：生命低於比例時治療玩家（每 N 回合一次）。 */
+    support: z.object({ name: z.string(), dice: Dice, below: z.number().min(0).max(1), every: z.number().int().positive(), text: z.string() }).strict().optional(),
+    joinText: z.string(), leaveText: z.string(),
+  }).strict().optional(),
+  /** 同行時進入地點會說的話。 */
+  banter: z.array(z.object({ id: Key, location: Id.optional(), when: ConditionZ.optional(), text: TextZ, cooldownHours: z.number().min(0).default(24) }).strict()).default([]),
 }).strict().superRefine((n, ctx) => {
   if (n.romanceable && n.age < 18) ctx.addIssue({ code: 'custom', message: `${n.id}：未成年角色不得設為可戀愛` });
 });

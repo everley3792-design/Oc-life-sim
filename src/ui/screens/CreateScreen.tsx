@@ -4,6 +4,9 @@ import { ABILITIES, type AbilityId } from '../../engine/content/schema';
 import { ABILITY_LABEL } from '../../engine/rules/checks';
 import { ABILITY_MAX, ABILITY_MIN, POINT_BUDGET, newGame, pointCost, pointsSpent, validateCreation, type CreationInput } from '../../engine/rules/character';
 import { abilityMod, signed } from '../../engine/core/util';
+import { EYES, HAIR, SKIN, STYLES, playerLook } from '../art/palette';
+import { Portrait } from '../art/Portrait';
+import type { PlayerState } from '../../engine/state';
 
 const STEPS = ['身分', '種族', '職業', '背景', '能力', '個性', '外觀', '確認'] as const;
 const BUILDS = ['纖細', '勻稱', '結實', '壯碩', '豐腴', '嬌小'];
@@ -15,7 +18,7 @@ export function CreateScreen({ session, onCancel, onDone }: { session: GameSessi
   const [c, setC] = useState<CreationInput>({
     name: '', surname: '', nickname: '', age: 22, birthday: { month: 3, day: 1 }, gender: '', pronoun: 'TA',
     race: 'race.human', subrace: null, cls: 'class.warrior', background: 'bg.farmhand', traits: [],
-    appearance: { height: 170, build: '勻稱', skin: '', eyes: '', hair: '', hairStyle: '', features: {}, marks: '' },
+    appearance: { height: 170, build: '勻稱', skin: '小麥', eyes: '棕', hair: '深棕', hairStyle: '短髮', features: {}, marks: '' },
     baseAbilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }, perspective: 'second', adult: false,
   });
   const set = (p: Partial<CreationInput>) => setC((x) => ({ ...x, ...p }));
@@ -103,9 +106,11 @@ export function CreateScreen({ session, onCancel, onDone }: { session: GameSessi
         {step === 6 && <>
           <label className="field"><span>身高（{race.heightRange[0]}–{race.heightRange[1]} 公分）</span><input type="number" inputMode="numeric" value={c.appearance.height} onChange={(e) => set({ appearance: { ...c.appearance, height: Number(e.target.value) } })} /></label>
           <div className="field"><span>體型</span><div className="chips">{BUILDS.map((b) => <button key={b} className={`chip ${c.appearance.build === b ? 'primary' : ''}`} onClick={() => set({ appearance: { ...c.appearance, build: b } })}>{b}</button>)}</div></div>
-          <div className="grid2">
-            {(['skin', 'eyes', 'hair', 'hairStyle'] as const).map((k) => <label key={k} className="field"><span>{{ skin: '膚色', eyes: '眼睛', hair: '髮色', hairStyle: '髮型' }[k]}</span><input value={c.appearance[k]} maxLength={16} onChange={(e) => set({ appearance: { ...c.appearance, [k]: e.target.value } })} /></label>)}
-          </div>
+          <div className="preview"><Portrait look={playerLook({ race: c.race, subrace: c.subrace, cls: c.cls, appearance: c.appearance } as unknown as PlayerState)} size={120} /></div>
+          {([['skin', '膚色', SKIN], ['hair', '髮色', HAIR], ['eyes', '眼睛', EYES]] as const).map(([k, label, pal]) => (
+            <div key={k} className="field"><span>{label}：{c.appearance[k]}</span><div className="swatches">{Object.entries(pal).map(([name, col]) => <button key={name} className="swatch" aria-label={name} aria-pressed={c.appearance[k] === name} style={{ background: col }} onClick={() => set({ appearance: { ...c.appearance, [k]: name } })} />)}</div></div>
+          ))}
+          <div className="field"><span>髮型</span><div className="chips">{Object.keys(STYLES).map((n) => <button key={n} className={`chip ${c.appearance.hairStyle === n ? 'primary' : ''}`} onClick={() => set({ appearance: { ...c.appearance, hairStyle: n } })}>{n}</button>)}</div></div>
           {race.features.map((f) => <div key={f.id} className="field"><span>{f.label}</span><div className="chips">{f.options.map((o) => <button key={o} className={`chip ${c.appearance.features[f.id] === o ? 'primary' : ''}`} onClick={() => set({ appearance: { ...c.appearance, features: { ...c.appearance.features, [f.id]: o } } })}>{o}</button>)}</div></div>)}
           <label className="field"><span>疤痕、刺青、其他特徵</span><textarea rows={2} maxLength={80} value={c.appearance.marks} onChange={(e) => set({ appearance: { ...c.appearance, marks: e.target.value } })} /></label>
         </>}

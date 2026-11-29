@@ -2,13 +2,6 @@
  {
   "id": "loc.tavern",
   "name": "醉鷺酒館",
-  "aliases": [
-   "酒館",
-   "醉鷺",
-   "旅店",
-   "旅館",
-   "客棧"
-  ],
   "region": "region.reedvale",
   "kind": "building",
   "indoor": true,
@@ -91,11 +84,6 @@
    {
     "id": "obj.notice_board",
     "name": "布告欄",
-    "aliases": [
-     "布告",
-     "告示",
-     "委託"
-    ],
     "description": "門邊的軟木板上釘滿了紙條：尋人、尋狗、收購毛皮、招募搬運工。有幾張已經被雨水暈開，字跡模糊。",
     "interactions": [
      {
@@ -144,10 +132,6 @@
    {
     "id": "obj.tavern_hearth",
     "name": "壁爐",
-    "aliases": [
-     "火爐",
-     "爐火"
-    ],
     "description": "石砌的大壁爐，壁爐架上刻著一隻張開翅膀的鷺鳥，旁邊還有一行很小的古文字。",
     "interactions": [
      {
@@ -189,11 +173,6 @@
    {
     "id": "obj.dice_table",
     "name": "骰子桌",
-    "aliases": [
-     "骰子",
-     "賭桌",
-     "擲骰"
-    ],
     "description": "角落一張被刻得坑坑疤疤的圓桌。玩法很簡單：兩人各擲三顆骰子，比點數；賭注最多十銅，老闆規定的。",
     "interactions": [
      {
@@ -309,10 +288,6 @@
    {
     "id": "obj.old_map",
     "name": "牆上的舊地圖",
-    "aliases": [
-     "地圖",
-     "舊地圖"
-    ],
     "description": "吧檯旁掛著一張發黃的蘆風谷地圖。緹恩河像一條藍色的緞帶穿過谷地，北邊的森林用墨點了上百個小圓圈。",
     "interactions": [
      {
@@ -362,12 +337,6 @@
  {
   "id": "loc.tavern_room",
   "name": "醉鷺客房",
-  "aliases": [
-   "房間",
-   "客房",
-   "我的房間",
-   "樓上"
-  ],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -416,10 +385,6 @@
    {
     "id": "obj.room_window",
     "name": "窗戶",
-    "aliases": [
-     "窗",
-     "窗外"
-    ],
     "description": "小小的木窗，推開就能看見渡口和整條緹恩河。",
     "interactions": [
      {
@@ -485,10 +450,6 @@
    {
     "id": "obj.room_chest",
     "name": "木箱",
-    "aliases": [
-     "箱子",
-     "木箱"
-    ],
     "description": "床尾一口上了漆的木箱，鉸鏈有點鏽。",
     "interactions": [
      {
@@ -516,10 +477,6 @@
    {
     "id": "obj.room_mirror",
     "name": "鏡子",
-    "aliases": [
-     "鏡",
-     "鏡子"
-    ],
     "description": "臉盆架上掛著一面巴掌大的銅鏡。",
     "interactions": [
      {
@@ -550,13 +507,6 @@
  {
   "id": "loc.market",
   "name": "蘆渡市集",
-  "aliases": [
-   "市集",
-   "市場",
-   "廣場",
-   "鎮中心",
-   "鎮上"
-  ],
   "region": "region.reedvale",
   "kind": "street",
   "indoor": false,
@@ -647,10 +597,6 @@
    {
     "id": "obj.market_well",
     "name": "老井",
-    "aliases": [
-     "井",
-     "水井"
-    ],
     "description": "石砌的井口被磨得光滑，井水清涼。井底隱約可以看到幾枚錢幣在閃光。",
     "interactions": [
      {
@@ -702,10 +648,6 @@
    {
     "id": "obj.bell_post",
     "name": "鈴柱",
-    "aliases": [
-     "柱子",
-     "鈴柱"
-    ],
     "description": "一根兩人高的木柱，表面刻滿了名字。每個名字旁邊都釘著一個小鈴。",
     "interactions": [
      {
@@ -748,11 +690,6 @@
    {
     "id": "obj.town_notice",
     "name": "鎮公所告示",
-    "aliases": [
-     "告示",
-     "公告",
-     "鎮公告"
-    ],
     "description": "廣場邊的石牆上貼著鎮公所的告示，蓋著衛兵隊的鈴形印章。",
     "interactions": [
      {
@@ -778,12 +715,6 @@
  {
   "id": "loc.smithy",
   "name": "灰砧鍛鐵坊",
-  "aliases": [
-   "鐵匠鋪",
-   "打鐵鋪",
-   "鍛鐵坊",
-   "鐵匠"
-  ],
   "region": "region.reedvale",
   "kind": "building",
   "indoor": true,
@@ -827,11 +758,6 @@
    {
     "id": "obj.forge",
     "name": "鍛爐",
-    "aliases": [
-     "爐子",
-     "鍛爐",
-     "火爐"
-    ],
     "description": "磚砌的鍛爐，風箱的皮革補過好幾次。爐火的顏色有點不穩，一會兒橘一會兒紅。",
     "interactions": [
      {
@@ -898,11 +824,6 @@
    {
     "id": "obj.weapon_rack",
     "name": "兵器架",
-    "aliases": [
-     "武器",
-     "兵器架",
-     "架子"
-    ],
     "description": "牆邊的架子上擺著待售的武器：長劍、錘矛、幾把獵刀。最底層放著一把劍身有點歪的短劍。",
     "interactions": [
      {
@@ -943,10 +864,6 @@
    {
     "id": "obj.whetstone",
     "name": "磨刀石",
-    "aliases": [
-     "磨刀",
-     "磨刀石"
-    ],
     "description": "一塊泡在水盆裡的長條磨刀石，旁邊用粉筆寫著：「自己磨，一次兩銅。」",
     "interactions": [
      {
@@ -994,12 +911,6 @@
  {
   "id": "loc.temple",
   "name": "靜鐘神殿",
-  "aliases": [
-   "神殿",
-   "教堂",
-   "靜鐘",
-   "廟"
-  ],
   "region": "region.reedvale",
   "kind": "building",
   "indoor": true,
@@ -1043,11 +954,6 @@
    {
     "id": "obj.silent_bell",
     "name": "靜鐘",
-    "aliases": [
-     "大鐘",
-     "鐘",
-     "靜鐘"
-    ],
     "description": "直徑比人還高的青銅鐘，鐘身刻著一圈環狀的經文。它沒有鐘舌，鐘口朝下，像一張閉著的嘴。",
     "interactions": [
      {
@@ -1115,10 +1021,6 @@
    {
     "id": "obj.mural",
     "name": "古壁畫",
-    "aliases": [
-     "壁畫",
-     "牆畫"
-    ],
     "description": "兩側牆上的壁畫已經褪色剝落。左牆畫著一群穿長袍的人仰頭張口；右牆畫著同樣的人，嘴巴卻被畫成一道黑線。",
     "interactions": [
      {
@@ -1203,12 +1105,6 @@
    {
     "id": "obj.prayer_altar",
     "name": "祈禱台",
-    "aliases": [
-     "祭壇",
-     "祈禱",
-     "禱告",
-     "祈禱台"
-    ],
     "description": "大鐘下的低矮石台，上面放著一圈小鈴，鈴口都用布包著。",
     "interactions": [
      {
@@ -1256,11 +1152,6 @@
    {
     "id": "obj.donation_box",
     "name": "捐獻箱",
-    "aliases": [
-     "捐款",
-     "奉獻",
-     "捐獻箱"
-    ],
     "description": "門邊的木箱，箱口刻著：「為守鈴與無家者」。",
     "interactions": [
      {
@@ -1307,18 +1198,184 @@
       }
      }
     ]
+   },
+   {
+    "id": "obj.temple_collection",
+    "name": "收藏架",
+    "description": "艾蓮諾在後殿的牆邊擺了一排玻璃櫃，上面貼著手寫的標籤：「靜默之年前後，留在這個山谷的聲音。」目前大半是空的。",
+    "interactions": [
+     {
+      "id": "pearl",
+      "label": "陳列：河蚌珍珠",
+      "require": {
+       "type": "item",
+       "id": "item.river_pearl",
+       "gte": 1
+      },
+      "lockedHint": "需要這樣東西。",
+      "once": true,
+      "timeMinutes": 3,
+      "stay": true,
+      "result": {
+       "text": "艾蓮諾小心地把珍珠放進櫃裡，貼上標籤：「緹恩河的耳語」。",
+       "effects": [
+        {
+         "type": "item",
+         "id": "item.river_pearl",
+         "delta": -1
+        },
+        {
+         "type": "counter",
+         "id": "museum",
+         "delta": 1
+        },
+        {
+         "type": "rel",
+         "npc": "npc.elenor",
+         "axis": "affinity",
+         "delta": 3
+        }
+       ]
+      }
+     },
+     {
+      "id": "coin",
+      "label": "陳列：歌律帝國古幣",
+      "require": {
+       "type": "item",
+       "id": "item.old_coin",
+       "gte": 1
+      },
+      "lockedHint": "需要這樣東西。",
+      "once": true,
+      "timeMinutes": 3,
+      "stay": true,
+      "result": {
+       "text": "「歌律帝國的銀幣。」艾蓮諾輕輕地說，「那時候，它們是會『唱歌』的。」",
+       "effects": [
+        {
+         "type": "item",
+         "id": "item.old_coin",
+         "delta": -1
+        },
+        {
+         "type": "counter",
+         "id": "museum",
+         "delta": 1
+        },
+        {
+         "type": "rel",
+         "npc": "npc.elenor",
+         "axis": "affinity",
+         "delta": 3
+        }
+       ]
+      }
+     },
+     {
+      "id": "dust",
+      "label": "陳列：鈴蛾鱗粉",
+      "require": {
+       "type": "item",
+       "id": "item.moth_dust",
+       "gte": 1
+      },
+      "lockedHint": "需要這樣東西。",
+      "once": true,
+      "timeMinutes": 3,
+      "stay": true,
+      "result": {
+       "text": "瓶子在玻璃櫃裡輕輕晃了一下，發出幾乎聽不見的叮鈴聲。",
+       "effects": [
+        {
+         "type": "item",
+         "id": "item.moth_dust",
+         "delta": -1
+        },
+        {
+         "type": "counter",
+         "id": "museum",
+         "delta": 1
+        },
+        {
+         "type": "rel",
+         "npc": "npc.elenor",
+         "axis": "affinity",
+         "delta": 3
+        }
+       ]
+      }
+     },
+     {
+      "id": "eel",
+      "label": "陳列：霧鰻",
+      "require": {
+       "type": "item",
+       "id": "item.mist_eel",
+       "gte": 1
+      },
+      "lockedHint": "需要這樣東西。",
+      "once": true,
+      "timeMinutes": 3,
+      "stay": true,
+      "result": {
+       "text": "艾蓮諾愣了好一會兒。「霧鰻……我活了兩百年，第一次看到完整的。」",
+       "effects": [
+        {
+         "type": "item",
+         "id": "item.mist_eel",
+         "delta": -1
+        },
+        {
+         "type": "counter",
+         "id": "museum",
+         "delta": 1
+        },
+        {
+         "type": "rel",
+         "npc": "npc.elenor",
+         "axis": "affinity",
+         "delta": 3
+        }
+       ]
+      }
+     },
+     {
+      "id": "reward1",
+      "label": "（收藏累積）看看艾蓮諾的回禮",
+      "when": {
+       "type": "counter",
+       "id": "museum",
+       "gte": 3
+      },
+      "result": {
+       "text": "艾蓮諾遞給你一個用軟布包著的小鈴。「這是我母親留下的。它不響——但你可以握著它。」",
+       "effects": [
+        {
+         "type": "item",
+         "id": "item.bell_charm",
+         "delta": 1
+        },
+        {
+         "type": "stress",
+         "delta": -10
+        },
+        {
+         "type": "flag",
+         "id": "museum_reward",
+         "value": true
+        }
+       ]
+      },
+      "once": true
+     }
+    ]
    }
   ]
  },
  {
   "id": "loc.dock",
   "name": "白蘆渡口",
-  "aliases": [
-   "渡口",
-   "碼頭",
-   "河邊",
-   "河岸"
-  ],
   "region": "region.reedvale",
   "kind": "street",
   "indoor": false,
@@ -1426,11 +1483,6 @@
    {
     "id": "obj.ferry",
     "name": "渡船",
-    "aliases": [
-     "船",
-     "渡船",
-     "擺渡"
-    ],
     "description": "兩艘平底木船，船頭漆著藍色的鈴鐺。船槳靠在棧道邊。",
     "interactions": [
      {
@@ -1447,11 +1499,6 @@
    {
     "id": "obj.mooring_post",
     "name": "繫船柱",
-    "aliases": [
-     "柱子",
-     "木樁",
-     "繫船柱"
-    ],
     "description": "一根老木樁，上面刻滿了小刀劃出的記號：歪歪扭扭的魚、船，還有一排排計數用的刻痕。",
     "interactions": [
      {
@@ -1468,12 +1515,6 @@
    {
     "id": "obj.river_water",
     "name": "河水",
-    "aliases": [
-     "河",
-     "河水",
-     "水裡",
-     "河底"
-    ],
     "description": "渡口邊的河水大約一人深，河底是軟泥和石頭。",
     "interactions": [
      {
@@ -1591,13 +1632,6 @@
  {
   "id": "loc.herbalist",
   "name": "露根藥草屋",
-  "aliases": [
-   "藥草屋",
-   "藥店",
-   "藥鋪",
-   "煉金屋",
-   "露根"
-  ],
   "region": "region.reedvale",
   "kind": "building",
   "indoor": true,
@@ -1641,10 +1675,6 @@
    {
     "id": "obj.herb_cabinet",
     "name": "藥櫃",
-    "aliases": [
-     "抽屜",
-     "藥櫃"
-    ],
     "description": "上百個小抽屜，每個都貼著手寫的標籤：「鈴草」「苦根」「別開」「真的別開」。",
     "interactions": [
      {
@@ -1718,11 +1748,6 @@
    {
     "id": "obj.alembic",
     "name": "蒸餾器",
-    "aliases": [
-     "蒸餾",
-     "瓶子",
-     "蒸餾器"
-    ],
     "description": "銅管彎彎繞繞地連著三個玻璃球，最上面那個正在冒泡。",
     "interactions": [
      {
@@ -1762,11 +1787,6 @@
    {
     "id": "obj.specimen_shelf",
     "name": "標本架",
-    "aliases": [
-     "標本",
-     "架子",
-     "標本架"
-    ],
     "description": "一整面牆的玻璃罐，泡著各種東西：一隻蟾蜍、一片發光的菇、一根灰色的狼毛……還有一個空罐子，標籤上寫著「啞獸（待捕）」。",
     "interactions": [
      {
@@ -1833,12 +1853,6 @@
  {
   "id": "loc.reedbank",
   "name": "蘆葦灘",
-  "aliases": [
-   "蘆葦灘",
-   "蘆葦",
-   "淺灘",
-   "下游"
-  ],
   "region": "region.reedvale",
   "kind": "wild",
   "indoor": false,
@@ -1935,11 +1949,6 @@
    {
     "id": "obj.reed_clump",
     "name": "茂密的蘆葦叢",
-    "aliases": [
-     "蘆葦叢",
-     "草叢",
-     "蘆葦"
-    ],
     "description": "最密的那片蘆葦糾結在一起，水流在這裡打轉，漂來的東西常常卡在裡面。",
     "interactions": [
      {
@@ -2039,11 +2048,6 @@
    {
     "id": "obj.mussel_bed",
     "name": "河蚌床",
-    "aliases": [
-     "河蚌",
-     "蚌",
-     "蚌床"
-    ],
     "description": "淺水裡密密地躺著一片河蚌，殼上長著青苔。",
     "interactions": [
      {
@@ -2114,13 +2118,6 @@
  {
   "id": "loc.forest_edge",
   "name": "霧鈴林緣",
-  "aliases": [
-   "林緣",
-   "森林",
-   "霧鈴森林",
-   "林子",
-   "樹林"
-  ],
   "region": "region.reedvale",
   "kind": "wild",
   "indoor": false,
@@ -2243,11 +2240,6 @@
    {
     "id": "obj.trail_sign",
     "name": "木牌",
-    "aliases": [
-     "木牌",
-     "路標",
-     "牌子"
-    ],
     "description": "歪斜的木牌，「入林者，聽鈴」幾個字下面，還有人用刀補刻了一行小字。",
     "interactions": [
      {
@@ -2277,12 +2269,6 @@
    {
     "id": "obj.bell_tree",
     "name": "掛鈴古樹",
-    "aliases": [
-     "古樹",
-     "鈴樹",
-     "樹上的鈴",
-     "鈴"
-    ],
     "description": "一棵要三個人才抱得住的老橡樹，枝椏上掛了十幾個鈴，大多已經鏽成了綠色。",
     "interactions": [
      {
@@ -2329,11 +2315,6 @@
    {
     "id": "obj.hunter_trap",
     "name": "獸夾",
-    "aliases": [
-     "陷阱",
-     "夾子",
-     "獸夾"
-    ],
     "description": "獸徑旁一個被扯壞的鐵夾，彈簧歪了，夾口上還勾著一撮灰白色的毛。",
     "interactions": [
      {
@@ -2383,12 +2364,6 @@
  {
   "id": "loc.hunter_cabin",
   "name": "卡爾的小屋",
-  "aliases": [
-   "小屋",
-   "獵人小屋",
-   "卡爾家",
-   "木屋"
-  ],
   "region": "region.reedvale",
   "kind": "building",
   "indoor": true,
@@ -2412,10 +2387,6 @@
    {
     "id": "obj.pelt_rack",
     "name": "毛皮架",
-    "aliases": [
-     "毛皮",
-     "皮架"
-    ],
     "description": "屋外的木架上撐著幾張正在風乾的毛皮，有鹿、狐狸，還有一張很大的灰白狼皮。",
     "interactions": [
      {
@@ -2442,12 +2413,6 @@
  {
   "id": "loc.bell_grove",
   "name": "鈴木深處",
-  "aliases": [
-   "鈴木深處",
-   "森林深處",
-   "深處",
-   "鈴木"
-  ],
   "region": "region.reedvale",
   "kind": "wild",
   "indoor": false,
@@ -2553,12 +2518,6 @@
    {
     "id": "obj.stream",
     "name": "苔下溪流",
-    "aliases": [
-     "溪",
-     "溪流",
-     "小溪",
-     "水"
-    ],
     "description": "一條細細的溪水從苔蘚底下鑽出來，清得能看見底下的小石子。",
     "interactions": [
      {
@@ -2582,11 +2541,6 @@
    {
     "id": "obj.silent_bells",
     "name": "成排的古鈴",
-    "aliases": [
-     "古鈴",
-     "鈴",
-     "成排的鈴"
-    ],
     "description": "樹枝上一整排的古鈴，鈴身刻著同樣的紋路——一隻張開的耳朵。",
     "interactions": [
      {
@@ -2634,11 +2588,6 @@
    {
     "id": "obj.mushroom_ring",
     "name": "菇圈",
-    "aliases": [
-     "菇圈",
-     "蘑菇圈",
-     "仙女環"
-    ],
     "description": "空地上一圈整整齊齊的燈菇，像有人用尺量過。圈子正中央的苔蘚上，有一個小小的凹陷。",
     "interactions": [
      {
@@ -2692,13 +2641,6 @@
  {
   "id": "loc.old_watchtower",
   "name": "舊瞭望塔遺跡",
-  "aliases": [
-   "瞭望塔",
-   "守鈴塔",
-   "塔",
-   "遺跡",
-   "舊塔"
-  ],
   "region": "region.reedvale",
   "kind": "wild",
   "indoor": false,
@@ -2771,12 +2713,6 @@
    {
     "id": "obj.ward_bell",
     "name": "裂開的守鈴",
-    "aliases": [
-     "守鈴",
-     "鐘",
-     "裂鈴",
-     "青銅鐘"
-    ],
     "description": "倒在石台上的青銅鐘，一道裂痕從鐘口一直裂到鐘肩。鐘舌掉在一旁，已經斷成了兩截。",
     "interactions": [
      {
@@ -2853,11 +2789,6 @@
    {
     "id": "obj.tower_inscription",
     "name": "塔門石刻",
-    "aliases": [
-     "石刻",
-     "塔門",
-     "刻字"
-    ],
     "description": "塔門的拱石上刻著一段文字，旁邊是一個耳朵形狀的符號。",
     "interactions": [
      {
@@ -2906,7 +2837,6 @@
  {
   "id": "loc.home_hest",
   "name": "赫斯特家（酒館後屋）",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -2916,7 +2846,6 @@
  {
   "id": "loc.home_garda",
   "name": "鍛鐵坊後屋",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -2926,7 +2855,6 @@
  {
   "id": "loc.home_gren",
   "name": "渡船夫的家",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -2936,7 +2864,6 @@
  {
   "id": "loc.home_freya",
   "name": "芙蕾雅的家",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -2946,7 +2873,6 @@
  {
   "id": "loc.home_victor",
   "name": "衛兵所",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -2956,7 +2882,6 @@
  {
   "id": "loc.home_sima",
   "name": "藥草屋閣樓",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -2966,7 +2891,6 @@
  {
   "id": "loc.temple_quarters",
   "name": "神殿後院",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
@@ -2976,7 +2900,6 @@
  {
   "id": "loc.inn_guest",
   "name": "醉鷺的另一間客房",
-  "aliases": [],
   "region": "region.reedvale",
   "kind": "room",
   "indoor": true,
