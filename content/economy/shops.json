@@ -247,21 +247,21 @@
   ],
   "services": [
    {
-    "id": "repair",
-    "label": "整修裝備（恢復狀態）",
+    "id": "maintenance",
+    "label": "請嘉妲指點武器保養（磨刃、上油）",
     "price": 20,
     "minutes": 30,
-    "text": "嘉妲接過你的裝備，看了一眼就皺起眉頭。「你拿這個砍石頭？」她叮叮噹噹地敲了半小時，還回來的時候像新的一樣。",
+    "text": "嘉妲接過你的武器，看了一眼就皺起眉頭。「你拿這個砍石頭？」她一邊示範怎麼磨刃、怎麼上油，一邊罵了你半小時。你學到了不少。",
     "effects": [
+     {
+      "type": "xp",
+      "skill": "skill.smithing",
+      "amount": 8
+     },
      {
       "type": "status",
       "id": "inspired",
       "hours": 2
-     },
-     {
-      "type": "xp",
-      "skill": "skill.smithing",
-      "amount": 3
      }
     ]
    }

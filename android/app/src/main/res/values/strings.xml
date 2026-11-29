@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ELYSIUM</string>
+    <string name="title_activity_main">ELYSIUM</string>
+    <string name="package_name">tw.elysium.textrpg</string>
+    <string name="custom_url_scheme">tw.elysium.textrpg</string>
+</resources>
