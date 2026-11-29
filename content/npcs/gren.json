@@ -1,0 +1,301 @@
+{
+ "id": "npc.gren",
+ "name": "葛倫",
+ "fullName": "葛倫・流水",
+ "aliases": [
+  "葛倫",
+  "渡船夫",
+  "船夫",
+  "船家"
+ ],
+ "unknownName": "渡船夫",
+ "age": 44,
+ "race": "race.human",
+ "gender": "男性",
+ "pronoun": "他",
+ "occupation": "渡船夫",
+ "appearance": "高瘦，皮膚被河上的太陽曬成古銅色。總是穿著同一件褪色的藍外套，脖子上掛著一條空空的鍊子。",
+ "personality": [
+  "沉默",
+  "溫柔",
+  "悲傷",
+  "可靠"
+ ],
+ "voice": "說話時看著河，不看人。句子很少，但每一句都很慢。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "白蘆渡的渡船夫，在緹恩河上撐了二十年的船。"
+  },
+  {
+   "familiarity": 20,
+   "text": "妻子三年前在一場春汛中過世，留下他和兒子米洛。"
+  },
+  {
+   "familiarity": 35,
+   "text": "妻子留下的懷錶在那場春汛裡掉進了渡口的河底。他脖子上的空鍊子，就是原本掛懷錶的地方。"
+  }
+ ],
+ "goals": [
+  "把米洛好好養大",
+  "找回妻子的懷錶"
+ ],
+ "likes": [
+  "fish",
+  "tea",
+  "weather_fog"
+ ],
+ "dislikes": [
+  "weather_storm",
+  "alcohol"
+ ],
+ "loved": [
+  "item.silver_trout",
+  "item.herb_tea"
+ ],
+ "home": "loc.home_gren",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 5,
+   "location": "loc.home_gren",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 5,
+   "to": 18,
+   "location": "loc.dock",
+   "activity": "撐渡船、整理纜繩",
+   "available": true
+  },
+  {
+   "from": 18,
+   "to": 20,
+   "location": "loc.tavern",
+   "activity": "一個人喝茶",
+   "available": true
+  },
+  {
+   "from": 20,
+   "to": 24,
+   "location": "loc.home_gren",
+   "activity": "哄米洛睡覺",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "葛倫朝你點點頭，目光又回到河面上。"
+  },
+  {
+   "text": "「是你啊。」他的聲音像河水一樣平靜。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "葛倫看見你，脖子上的懷錶輕輕晃了一下。他笑了——你第一次看到他笑。",
+   "when": {
+    "type": "quest",
+    "id": "q.gren_watch",
+    "state": "completed"
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「河會變，人也會變。但渡口不會。」"
+  },
+  {
+   "text": "「米洛最近又長高了。他媽媽要是看得到……」葛倫沒有說下去。"
+  },
+  {
+   "text": "「起霧的早晨最安靜。安靜得像整個世界只剩這條河。」"
+  },
+  {
+   "text": "「暴風雨的時候，河是不講道理的。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "storm"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "river",
+   "label": "緹恩河",
+   "keywords": [
+    "河",
+    "緹恩河",
+    "魚",
+    "釣魚",
+    "霧鰻"
+   ],
+   "text": [
+    {
+     "text": "「從霜冠高地流下來，經過白蘆渡，一直流到南方的海。」葛倫望著河面，「春天水大，秋天水清。起霧的早上，運氣好能看到霧鰻。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.gren",
+     "axis": "familiarity",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "id": "wife",
+   "label": "你脖子上的空鍊子",
+   "keywords": [
+    "鍊子",
+    "太太",
+    "妻子",
+    "懷錶",
+    "家人"
+   ],
+   "text": [
+    {
+     "text": "葛倫的手下意識地摸向胸口。沉默了很久，他才開口：「我太太的懷錶。三年前春汛，她在渡口幫我拉船，被浪捲下去……我救回了她，懷錶卻掉進了河裡。她撐了三天，還是走了。」他看著水面，「懷錶應該還在下面。我下去找過很多次。每次……都找不到。」"
+    }
+   ],
+   "require": {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "trust",
+    "gte": 12
+   },
+   "refusal": "葛倫把鍊子塞進外套裡。「沒什麼。」",
+   "once": true,
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.gren_watch",
+     "op": "start"
+    },
+    {
+     "type": "memory",
+     "npc": "npc.gren",
+     "tag": "told_wife",
+     "importance": 4,
+     "valence": 2,
+     "text": "跟你說了妻子的事"
+    }
+   ]
+  },
+  {
+   "id": "return_watch",
+   "label": "把懷錶還給他",
+   "keywords": [
+    "懷錶",
+    "還給",
+    "找到"
+   ],
+   "text": [
+    {
+     "text": "葛倫接過懷錶，打開錶蓋。裡面的小畫像已經褪色了，但還看得出是一個笑著的女人。他看了很久很久，然後把懷錶貼在胸口，閉上眼睛。「……謝謝你。」他的聲音在發抖，「謝謝你把她帶回來。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.gren_watch",
+      "state": "active"
+     },
+     {
+      "type": "item",
+      "id": "item.pocket_watch",
+      "gte": 1
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.pocket_watch",
+     "delta": -1
+    },
+    {
+     "type": "quest",
+     "id": "q.gren_watch",
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "id": "milo",
+   "label": "米洛",
+   "keywords": [
+    "米洛",
+    "兒子",
+    "孩子",
+    "小船"
+   ],
+   "text": [
+    {
+     "text": "「那孩子跟他媽媽一樣，什麼都想知道。」葛倫的表情柔和下來，「最近他在找他的小船，找不到就哭。你如果看到，幫我留意一下。」"
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "label": "渡口需要人手嗎？",
+   "keywords": [
+    "工作",
+    "打工",
+    "幫忙",
+    "搬貨"
+   ],
+   "text": [
+    {
+     "text": "「早上卸貨，搬麻袋、捆纜繩。做四小時，三十銅。力氣活。」"
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "葛倫搖搖頭。「不知道。」"
+  },
+  {
+   "text": "「這得問鎮上的人。我只認識這條河。」"
+  }
+ ],
+ "observe": [
+  {
+   "text": "葛倫每隔一陣子就會摸一下胸口那條空鍊子，像是在確認什麼還在。"
+  }
+ ],
+ "playerRel": {},
+ "npcRels": [
+  {
+   "npc": "npc.milo",
+   "axes": {
+    "affinity": 95,
+    "intimacy": 90,
+    "dependence": 30
+   },
+   "label": "兒子"
+  },
+  {
+   "npc": "npc.victor",
+   "axes": {
+    "trust": 40,
+    "respect": 30
+   },
+   "label": "巡邏的衛兵"
+  }
+ ],
+ "romanceable": false,
+ "sociability": 0.25
+}

@@ -1,0 +1,449 @@
+{
+ "id": "npc.garda",
+ "name": "嘉妲",
+ "fullName": "嘉妲・灰砧",
+ "aliases": [
+  "嘉妲",
+  "鐵匠",
+  "師傅",
+  "灰砧"
+ ],
+ "unknownName": "矮人鐵匠",
+ "age": 146,
+ "race": "race.dwarf",
+ "gender": "女性",
+ "pronoun": "她",
+ "occupation": "灰砧鍛鐵坊鐵匠",
+ "appearance": "矮壯結實，雙臂比很多男人的大腿還粗。深褐色的頭髮編成兩條粗辮子盤在頭頂，用一根鐵釘固定。圍裙上滿是燒焦的小洞。",
+ "personality": [
+  "嚴格",
+  "完美主義",
+  "直率",
+  "重承諾"
+ ],
+ "voice": "說話簡短有力，愛用鍛造比喻。罵人不帶髒字，但比髒字還痛。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "白蘆渡唯一的鐵匠，來自地底的深根國度。"
+  },
+  {
+   "familiarity": 20,
+   "text": "五十年前離開深根國度，理由她不肯說。在白蘆渡打鐵三十年，鎮上一半的鍋子是她打的。"
+  },
+  {
+   "familiarity": 40,
+   "text": "收了芬族少年托比當學徒。對他很嚴，但會在托比不知道的時候，把他打壞的東西偷偷修好。"
+  }
+ ],
+ "goals": [
+  "讓爐火恢復穩定",
+  "把手藝傳給托比"
+ ],
+ "likes": [
+  "metal",
+  "alcohol",
+  "craft"
+ ],
+ "dislikes": [
+  "flower",
+  "sweet"
+ ],
+ "loved": [
+  "item.fire_moss",
+  "item.silver_ring"
+ ],
+ "home": "loc.home_garda",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 6,
+   "location": "loc.home_garda",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "location": "loc.home_garda",
+   "activity": "吃早餐",
+   "available": true
+  },
+  {
+   "from": 7,
+   "to": 12,
+   "location": "loc.smithy",
+   "activity": "鍛打",
+   "available": true
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "location": "loc.tavern",
+   "activity": "吃午飯",
+   "available": true
+  },
+  {
+   "from": 13,
+   "to": 19,
+   "location": "loc.smithy",
+   "activity": "鍛打",
+   "available": true
+  },
+  {
+   "from": 19,
+   "to": 21,
+   "location": "loc.tavern",
+   "activity": "喝麥酒",
+   "available": true,
+   "days": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "from": 19,
+   "to": 24,
+   "location": "loc.home_garda",
+   "activity": "休息",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「別碰任何東西。」"
+  },
+  {
+   "text": "「是你。要買東西還是要幫忙？」",
+   "when": {
+    "type": "rel",
+    "npc": "npc.garda",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "嘉妲放下錘子，對你點了點頭。對她來說，這已經是很熱烈的歡迎了。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.garda",
+    "axis": "respect",
+    "gte": 25
+   }
+  },
+  {
+   "text": "嘉妲用手指在鐵砧上敲了兩下：「噠、噠噠」。那是深根矮人的敲擊語——「同胞，你好」。",
+   "when": {
+    "type": "race",
+    "in": [
+     "race.dwarf"
+    ]
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「鐵不會說謊。燒得不夠熱，它就脆；敲得不夠多，它就軟。人也一樣。」"
+  },
+  {
+   "text": "「托比？他手很巧，腦子太急。急的人打出來的刀，都會歪。」"
+  },
+  {
+   "text": "「地表的人總是問我為什麼離開深根。我問他們為什麼不離開地表，他們就不說話了。」"
+  },
+  {
+   "text": "「今天的火不穩。」嘉妲瞪著爐子，像在瞪一個不聽話的學徒。",
+   "when": {
+    "type": "not",
+    "cond": {
+     "type": "quest",
+     "id": "q.garda_coal",
+     "state": "completed"
+    }
+   }
+  },
+  {
+   "text": "「這爐火，比我年輕時在深根用的還好。」她難得地笑了一下。",
+   "when": {
+    "type": "quest",
+    "id": "q.garda_coal",
+    "state": "completed"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "forge",
+   "label": "你的爐火怎麼了？",
+   "keywords": [
+    "爐火",
+    "火",
+    "煤",
+    "鍛爐",
+    "爐子",
+    "火晶苔"
+   ],
+   "text": [
+    {
+     "text": "嘉妲哼了一聲。「這季的煤是濕的，燒不出穩定的溫度。」她敲了敲爐壁，「要是有火晶苔——森林深處的岩縫裡長的那種紅色苔蘚——扔一把進去，火就會乖了。三份就夠撐一個月。可是我走不開。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.garda_coal",
+     "op": "start"
+    }
+   ]
+  },
+  {
+   "id": "deliver_moss",
+   "label": "把火晶苔交給她",
+   "keywords": [
+    "火晶苔",
+    "交給",
+    "苔蘚"
+   ],
+   "text": [
+    {
+     "text": "嘉妲接過火晶苔，在掌心搓了搓，放到鼻子前聞了聞。「上等貨。」她把苔蘚扔進爐裡，火焰轟地一聲竄起來，變成穩定的金白色。「好。這是酬勞。我嘉妲不欠人情。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.garda_coal",
+      "state": "active"
+     },
+     {
+      "type": "item",
+      "id": "item.fire_moss",
+      "gte": 3
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.fire_moss",
+     "delta": -3
+    },
+    {
+     "type": "quest",
+     "id": "q.garda_coal",
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "id": "tobi",
+   "label": "你的學徒托比",
+   "keywords": [
+    "托比",
+    "學徒",
+    "徒弟"
+   ],
+   "text": [
+    {
+     "text": "「托比？」嘉妲手上的錘子停了一下。「他打了一把劍，藏在兵器架最底下，以為我不知道。」她繼續敲，「我在等他自己拿出來。或者等別人告訴他實話——他不會聽我的，他怕我。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "garda_knows_blade",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "deeproot",
+   "label": "深根國度",
+   "keywords": [
+    "深根",
+    "矮人",
+    "地底",
+    "家鄉",
+    "敲擊語"
+   ],
+   "text": [
+    {
+     "text": "「地底下的國家。很暗，很安靜，大家說話靠敲石頭。」嘉妲頓了一下，「靜默之年的時候，我們關上了石門。外面的人在死，我們在裡面敲著石頭說『還活著』。……我年輕時不懂那是什麼意思。現在懂了。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "discover",
+     "kind": "lore",
+     "id": "lore.deeproot",
+     "level": 1
+    },
+    {
+     "type": "rel",
+     "npc": "npc.garda",
+     "axis": "intimacy",
+     "delta": 3
+    }
+   ]
+  },
+  {
+   "id": "clapper",
+   "label": "守鈴需要新的鈴舌",
+   "keywords": [
+    "鈴舌",
+    "守鈴",
+    "鐘",
+    "碎片",
+    "打造"
+   ],
+   "text": [
+    {
+     "text": "嘉妲接過裂鈴碎片，在手裡翻來覆去地看。「歌律帝國的青銅。好東西。」她瞇起眼睛，「要打一根配得上它的鈴舌，普通的火不行。給我三份火晶苔，我給你打一根能敲上三百年的。」"
+    }
+   ],
+   "when": {
+    "type": "quest",
+    "id": "q.bells",
+    "state": "active",
+    "stage": "clapper"
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "flag",
+     "id": "garda_clapper_asked",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "forge_clapper",
+   "label": "交出火晶苔，請她打鈴舌",
+   "keywords": [
+    "火晶苔",
+    "打",
+    "鈴舌"
+   ],
+   "text": [
+    {
+     "text": "嘉妲把火晶苔扔進爐裡。火焰變成近乎白色。她整整敲了兩個小時，你從沒見過她這麼專注。最後，她把一根暗金色的鈴舌放在你手上，還是燙的。「拿去。敲響它的時候，記得是我打的。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.bells",
+      "state": "active",
+      "stage": "clapper"
+     },
+     {
+      "type": "flag",
+      "id": "garda_clapper_asked"
+     },
+     {
+      "type": "item",
+      "id": "item.fire_moss",
+      "gte": 3
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.fire_moss",
+     "delta": -3
+    },
+    {
+     "type": "item",
+     "id": "item.new_clapper",
+     "delta": 1
+    },
+    {
+     "type": "time",
+     "minutes": 120
+    },
+    {
+     "type": "quest",
+     "id": "q.bells",
+     "op": "stage",
+     "stage": "restore"
+    },
+    {
+     "type": "rel",
+     "npc": "npc.garda",
+     "axis": "respect",
+     "delta": 8
+    },
+    {
+     "type": "memory",
+     "npc": "npc.garda",
+     "tag": "forged_clapper",
+     "importance": 4,
+     "valence": 4,
+     "text": "一起打了守鈴的新鈴舌"
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "label": "需要幫手嗎？",
+   "keywords": [
+    "工作",
+    "打工",
+    "幫忙",
+    "幫手"
+   ],
+   "text": [
+    {
+     "text": "「拉風箱、搬鐵料。白天來，做三小時，二十五銅。拉得好有加。拉得不好，滾。」"
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「不知道。我只懂鐵。」"
+  },
+  {
+   "text": "嘉妲搖頭，錘子沒停。"
+  }
+ ],
+ "observe": [
+  {
+   "text": "嘉妲每敲一錘，都會在心裡數拍子——你看見她的嘴唇在動。"
+  },
+  {
+   "text": "鐵砧旁邊放著一小塊木頭，上面刻滿了細密的凹痕。那是敲擊語寫成的什麼東西。"
+  }
+ ],
+ "playerRel": {},
+ "npcRels": [
+  {
+   "npc": "npc.tobi",
+   "axes": {
+    "affinity": 50,
+    "respect": 20,
+    "trust": 40
+   },
+   "label": "學徒"
+  },
+  {
+   "npc": "npc.orm",
+   "axes": {
+    "respect": 30,
+    "familiarity": 60
+   },
+   "label": "酒館老闆"
+  }
+ ],
+ "romanceable": false,
+ "shop": "shop.smithy",
+ "sociability": 0.2
+}

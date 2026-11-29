@@ -1,0 +1,2986 @@
+[
+ {
+  "id": "loc.tavern",
+  "name": "醉鷺酒館",
+  "aliases": [
+   "酒館",
+   "醉鷺",
+   "旅店",
+   "旅館",
+   "客棧"
+  ],
+  "region": "region.reedvale",
+  "kind": "building",
+  "indoor": true,
+  "description": [
+   {
+    "text": "醉鷺酒館的天花板很低，黑色的橫樑上掛著一排排蒜頭與乾辣椒。壁爐裡的火終年不熄，吧檯後面的酒桶上用粉筆寫著今天的價錢。空氣裡是麥酒、燉菜和濕木頭的味道。"
+   },
+   {
+    "text": "清晨的酒館還沒什麼人。椅子倒扣在桌上，地板剛拖過，壁爐裡只剩一層暗紅的炭。廚房傳來剁菜的聲音。",
+    "when": {
+     "type": "hour",
+     "from": 5,
+     "to": 10
+    }
+   },
+   {
+    "text": "晚上的醉鷺擠滿了人：渡船夫、麥農、趕路的商人。有人在角落擲骰子，有人敲著桌子跟著某段走調的歌哼。壁爐的火光把每張臉都照得紅通通的。",
+    "when": {
+     "type": "hour",
+     "from": 18,
+     "to": 24
+    }
+   },
+   {
+    "text": "雨點不停地打在窗上。酒館裡比平常更擠，濕斗篷掛滿了門邊的釘子，整間屋子都是羊毛受潮的氣味。",
+    "when": {
+     "type": "weather",
+     "in": [
+      "rain",
+      "storm"
+     ]
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.market",
+    "minutes": 3
+   },
+   {
+    "to": "loc.tavern_room",
+    "minutes": 1
+   }
+  ],
+  "amenities": [
+   "toilet",
+   "wash",
+   "seat",
+   "water",
+   "hearth"
+  ],
+  "firstVisit": "推開醉鷺酒館厚重的木門，一股暖氣夾著燉菜的香味撲面而來。壁爐旁的老位子坐滿了人，吧檯後面一個肩膀寬厚的男人抬頭看了你一眼，又低頭繼續擦他的杯子。這裡就是白蘆渡——蘆風谷最熱鬧的渡口小鎮——最熱鬧的地方。",
+  "ambient": [
+   {
+    "text": "吧檯那頭有人為了一條魚有多大吵了起來。"
+   },
+   {
+    "text": "壁爐裡的木柴啪地爆出一串火星。"
+   },
+   {
+    "text": "角落的骰子桌傳來一陣歡呼，接著是更大聲的咒罵。",
+    "when": {
+     "type": "hour",
+     "from": 17,
+     "to": 24
+    }
+   },
+   {
+    "text": "屋頂被雨打得咚咚響。",
+    "when": {
+     "type": "weather",
+     "in": [
+      "rain",
+      "storm"
+     ]
+    }
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.notice_board",
+    "name": "布告欄",
+    "aliases": [
+     "布告",
+     "告示",
+     "委託"
+    ],
+    "description": "門邊的軟木板上釘滿了紙條：尋人、尋狗、收購毛皮、招募搬運工。有幾張已經被雨水暈開，字跡模糊。",
+    "interactions": [
+     {
+      "id": "read",
+      "label": "仔細閱讀",
+      "timeMinutes": 10,
+      "stay": true,
+      "result": {
+       "text": "{我}一張一張看過去。大部分是雞毛蒜皮的小事，但有三張比較特別：一張是神殿貼的「誠徵勇者——調查霧鈴森林異狀」，一張是藥草屋收購鈴草，還有一張用歪歪扭扭的字寫著：「我的小船不見了。米洛。」",
+       "effects": [
+        {
+         "type": "flag",
+         "id": "read_notice_board",
+         "value": true
+        },
+        {
+         "type": "xp",
+         "skill": "skill.scouting",
+         "amount": 3
+        }
+       ]
+      }
+     },
+     {
+      "id": "rumor",
+      "label": "找找有沒有比較新的消息",
+      "timeMinutes": 5,
+      "when": {
+       "type": "flag",
+       "id": "read_notice_board"
+      },
+      "once": true,
+      "result": {
+       "text": "最新的一張紙條墨跡未乾：「林緣的陷阱又被動過了。誰看到灰狼，告訴卡爾。」",
+       "effects": [
+        {
+         "type": "flag",
+         "id": "heard_wolves",
+         "value": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.tavern_hearth",
+    "name": "壁爐",
+    "aliases": [
+     "火爐",
+     "爐火"
+    ],
+    "description": "石砌的大壁爐，壁爐架上刻著一隻張開翅膀的鷺鳥，旁邊還有一行很小的古文字。",
+    "interactions": [
+     {
+      "id": "read_carving",
+      "label": "辨識壁爐架上的古文字",
+      "timeMinutes": 10,
+      "check": {
+       "ability": "int",
+       "dc": 13,
+       "skill": "skill.languages",
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "那是歌律帝國時代的文字，意思是「火不熄，聲不滅」。看來這棟房子比酒館本身老得多。",
+        "effects": [
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.cantor_empire",
+          "level": 1
+         },
+         {
+          "type": "xp",
+          "skill": "skill.history",
+          "amount": 5
+         }
+        ]
+       },
+       "failure": {
+        "text": "字跡太小，又被煙燻得發黑。{我}看了半天，只認出一個像是「聲」的字。"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.dice_table",
+    "name": "骰子桌",
+    "aliases": [
+     "骰子",
+     "賭桌",
+     "擲骰"
+    ],
+    "description": "角落一張被刻得坑坑疤疤的圓桌。玩法很簡單：兩人各擲三顆骰子，比點數；賭注最多十銅，老闆規定的。",
+    "interactions": [
+     {
+      "id": "bet",
+      "label": "下注十銅，跟人比一局",
+      "require": {
+       "type": "all",
+       "of": [
+        {
+         "type": "money",
+         "gte": 10
+        },
+        {
+         "type": "counter",
+         "id": "daily.dice",
+         "lt": 3
+        }
+       ]
+      },
+      "lockedHint": "要有 10 銅，而且今天還沒玩滿三局。",
+      "timeMinutes": 20,
+      "stay": true,
+      "check": {
+       "ability": "wis",
+       "dc": 12,
+       "skill": "skill.insight",
+       "tags": [
+        "social"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "{我}盯著對手的手——他每次搖骰前都會先舔一下嘴唇，搖得特別久的時候，點數都不怎麼樣。{我}抓準時機加注，贏了這一局。",
+        "effects": [
+         {
+          "type": "money",
+          "delta": 10
+         },
+         {
+          "type": "counter",
+          "id": "daily.dice",
+          "delta": 1
+         },
+         {
+          "type": "need",
+          "id": "fun",
+          "delta": 12
+         }
+        ]
+       },
+       "failure": {
+        "text": "骰子在桌上轉了幾圈，停下來的點數比對手少了一點。周圍的人哄堂大笑。",
+        "effects": [
+         {
+          "type": "money",
+          "delta": -10
+         },
+         {
+          "type": "counter",
+          "id": "daily.dice",
+          "delta": 1
+         },
+         {
+          "type": "need",
+          "id": "fun",
+          "delta": 6
+         }
+        ]
+       },
+       "critSuccess": {
+        "text": "三顆骰子全是六！整桌的人都站了起來，有人用力拍{我的}背。對手不甘心地推過他的賭注，外加一杯麥酒。",
+        "effects": [
+         {
+          "type": "money",
+          "delta": 10
+         },
+         {
+          "type": "item",
+          "id": "item.ale",
+          "delta": 1
+         },
+         {
+          "type": "counter",
+          "id": "daily.dice",
+          "delta": 1
+         },
+         {
+          "type": "need",
+          "id": "fun",
+          "delta": 20
+         }
+        ]
+       },
+       "partial": {
+        "text": "平手。雙方都把錢收了回去，對手意猶未盡地要求再來一局。",
+        "effects": [
+         {
+          "type": "counter",
+          "id": "daily.dice",
+          "delta": 1
+         },
+         {
+          "type": "need",
+          "id": "fun",
+          "delta": 8
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.old_map",
+    "name": "牆上的舊地圖",
+    "aliases": [
+     "地圖",
+     "舊地圖"
+    ],
+    "description": "吧檯旁掛著一張發黃的蘆風谷地圖。緹恩河像一條藍色的緞帶穿過谷地，北邊的森林用墨點了上百個小圓圈。",
+    "interactions": [
+     {
+      "id": "study",
+      "label": "研究地圖",
+      "timeMinutes": 10,
+      "check": {
+       "ability": "int",
+       "dc": 11,
+       "skill": "skill.geography",
+       "routine": true,
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "{我}注意到森林最北邊畫著一座小塔，旁邊寫著「守鈴塔」。地圖上的小圓圈從塔向南一路排列，像是在標記什麼路線——那些應該是林中掛鈴的位置。",
+        "effects": [
+         {
+          "type": "flag",
+          "id": "knows_watchtower",
+          "value": true
+         },
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.mistbell_wood",
+          "level": 1
+         },
+         {
+          "type": "xp",
+          "skill": "skill.geography",
+          "amount": 5
+         }
+        ]
+       },
+       "failure": {
+        "text": "地圖畫得很漂亮，但比例尺完全不對。{我}只看得出森林在北邊。"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.tavern_room",
+  "name": "醉鷺客房",
+  "aliases": [
+   "房間",
+   "客房",
+   "我的房間",
+   "樓上"
+  ],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": [
+   {
+    "text": "樓上的小客房。一張窄床、一個臉盆架、一口木箱，窗外看得到渡口的燈。牆壁很薄，隔壁的打呼聲清清楚楚。"
+   },
+   {
+    "text": "晨光從窗簾的縫隙照進來，在地板上切出一條金色的線。樓下傳來奧姆搬酒桶的聲音。",
+    "when": {
+     "type": "hour",
+     "from": 5,
+     "to": 9
+    }
+   },
+   {
+    "text": "房裡很暗，只有窗外渡口的燈火映在天花板上，隨著河水輕輕晃。",
+    "when": {
+     "type": "hour",
+     "from": 21,
+     "to": 5
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.tavern",
+    "minutes": 1
+   }
+  ],
+  "amenities": [
+   "bed",
+   "wash",
+   "seat",
+   "toilet"
+  ],
+  "ambient": [
+   {
+    "text": "隔壁有人翻了個身，床板嘎吱一響。"
+   },
+   {
+    "text": "風從窗縫鑽進來，吹得蠟燭火苗一歪。"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.room_window",
+    "name": "窗戶",
+    "aliases": [
+     "窗",
+     "窗外"
+    ],
+    "description": "小小的木窗，推開就能看見渡口和整條緹恩河。",
+    "interactions": [
+     {
+      "id": "look_out",
+      "label": "往外看",
+      "timeMinutes": 5,
+      "stay": true,
+      "result": {
+       "text": [
+        {
+         "text": "{我}推開窗。河面上的霧還沒散，渡船的燈像浮在半空中。",
+         "when": {
+          "type": "hour",
+          "from": 4,
+          "to": 9
+         }
+        },
+        {
+         "text": "午後的陽光把河面照得像一整片碎玻璃，蘆葦在對岸彎著腰。",
+         "when": {
+          "type": "hour",
+          "from": 9,
+          "to": 17
+         }
+        },
+        {
+         "text": "暮色裡，渡口的燈一盞一盞亮起來。有人在碼頭上唱歌，聲音被風吹得斷斷續續。",
+         "when": {
+          "type": "hour",
+          "from": 17,
+          "to": 21
+         }
+        },
+        {
+         "text": "夜很深了。河水黑得看不見底，只有幾聲蛙鳴。",
+         "when": {
+          "type": "hour",
+          "from": 21,
+          "to": 4
+         }
+        },
+        {
+         "text": "雨水順著屋簷落成一道簾子，渡口的燈在雨裡糊成一團一團的光暈。",
+         "when": {
+          "type": "weather",
+          "in": [
+           "rain",
+           "storm"
+          ]
+         }
+        }
+       ],
+       "effects": [
+        {
+         "type": "stress",
+         "delta": -3
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.room_chest",
+    "name": "木箱",
+    "aliases": [
+     "箱子",
+     "木箱"
+    ],
+    "description": "床尾一口上了漆的木箱，鉸鏈有點鏽。",
+    "interactions": [
+     {
+      "id": "open",
+      "label": "打開看看",
+      "timeMinutes": 5,
+      "once": true,
+      "result": {
+       "text": "箱子裡空空的，只在角落找到一張摺起來的紙條，上面寫著：「前一個住客留：別在無風的夜裡去霧鈴森林。鈴會叫你的名字。」字跡很潦草。",
+       "effects": [
+        {
+         "type": "flag",
+         "id": "read_room_note",
+         "value": true
+        },
+        {
+         "type": "stress",
+         "delta": 3
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.room_mirror",
+    "name": "鏡子",
+    "aliases": [
+     "鏡",
+     "鏡子"
+    ],
+    "description": "臉盆架上掛著一面巴掌大的銅鏡。",
+    "interactions": [
+     {
+      "id": "look",
+      "label": "照照鏡子",
+      "timeMinutes": 2,
+      "stay": true,
+      "result": {
+       "text": [
+        {
+         "text": "{我}看著鏡子裡的自己。旅途的疲憊都寫在臉上了。",
+         "when": {
+          "type": "need",
+          "id": "hygiene",
+          "lt": 40
+         }
+        },
+        {
+         "text": "鏡子裡的人看起來精神不錯。{我}順手整理了一下頭髮。"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.market",
+  "name": "蘆渡市集",
+  "aliases": [
+   "市集",
+   "市場",
+   "廣場",
+   "鎮中心",
+   "鎮上"
+  ],
+  "region": "region.reedvale",
+  "kind": "street",
+  "indoor": false,
+  "description": [
+   {
+    "text": "白蘆渡的中心是一片鋪著碎石的廣場。四周是兩層樓的木屋，屋簷下掛滿了大大小小的鈴，風一吹就叮叮噹噹響成一片。廣場中央有一口老井，井邊立著一根刻滿花紋的鈴柱。"
+   },
+   {
+    "text": "早市正熱鬧。芙蕾雅的攤子前排著隊，賣魚的在吆喝，幾個孩子在攤子之間鑽來鑽去。",
+    "when": {
+     "type": "hour",
+     "from": 6,
+     "to": 11
+    }
+   },
+   {
+    "text": "天黑以後，市集只剩幾盞油燈。攤子都收了，碎石地上散著菜葉和壓扁的蘋果。",
+    "when": {
+     "type": "hour",
+     "from": 20,
+     "to": 5
+    }
+   },
+   {
+    "text": "雨天的市集冷冷清清，攤販們撐起油布，縮在底下等雨停。屋簷的鈴被雨打得啞啞的。",
+    "when": {
+     "type": "weather",
+     "in": [
+      "rain",
+      "storm"
+     ]
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.tavern",
+    "minutes": 3
+   },
+   {
+    "to": "loc.smithy",
+    "minutes": 4
+   },
+   {
+    "to": "loc.temple",
+    "minutes": 5
+   },
+   {
+    "to": "loc.dock",
+    "minutes": 5
+   },
+   {
+    "to": "loc.herbalist",
+    "minutes": 4
+   },
+   {
+    "to": "loc.forest_edge",
+    "minutes": 35
+   }
+  ],
+  "amenities": [
+   "water",
+   "seat"
+  ],
+  "firstVisit": "廣場比你想像得熱鬧。屋簷下掛著成百上千的鈴，大的像南瓜，小的像指甲，風一吹就響成一片細碎的海。有人說白蘆渡是「全洛瑪最吵的小鎮」，你現在知道為什麼了。",
+  "ambient": [
+   {
+    "text": "一陣風吹過，滿街的鈴響成一片。"
+   },
+   {
+    "text": "兩個孩子追著一隻偷了魚的貓跑過廣場。",
+    "when": {
+     "type": "hour",
+     "from": 7,
+     "to": 18
+    }
+   },
+   {
+    "text": "一個推著麥桶的農夫向你點了點頭。",
+    "when": {
+     "type": "hour",
+     "from": 6,
+     "to": 17
+    }
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.market_well",
+    "name": "老井",
+    "aliases": [
+     "井",
+     "水井"
+    ],
+    "description": "石砌的井口被磨得光滑，井水清涼。井底隱約可以看到幾枚錢幣在閃光。",
+    "interactions": [
+     {
+      "id": "drink",
+      "label": "打水喝",
+      "timeMinutes": 5,
+      "stay": true,
+      "result": {
+       "text": "井水冰得讓牙齒發痠。",
+       "effects": [
+        {
+         "type": "need",
+         "id": "thirst",
+         "delta": 40
+        }
+       ]
+      }
+     },
+     {
+      "id": "wish",
+      "label": "投一枚銅幣許願",
+      "require": {
+       "type": "money",
+       "gte": 1
+      },
+      "timeMinutes": 2,
+      "stay": true,
+      "result": {
+       "text": "「叮」——銅幣落進井裡，過了好久才傳來一聲很小的水響。{我}在心裡許了一個願。",
+       "effects": [
+        {
+         "type": "money",
+         "delta": -1
+        },
+        {
+         "type": "need",
+         "id": "fun",
+         "delta": 3
+        },
+        {
+         "type": "stress",
+         "delta": -2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.bell_post",
+    "name": "鈴柱",
+    "aliases": [
+     "柱子",
+     "鈴柱"
+    ],
+    "description": "一根兩人高的木柱，表面刻滿了名字。每個名字旁邊都釘著一個小鈴。",
+    "interactions": [
+     {
+      "id": "read",
+      "label": "看看上面的名字",
+      "timeMinutes": 10,
+      "check": {
+       "ability": "int",
+       "dc": 12,
+       "skill": "skill.history",
+       "routine": true,
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "這是白蘆渡的「名鈴柱」：每個在鎮上出生的孩子，都會在這裡釘上自己的鈴。最底下的名字已經被風雨磨平了——那是靜默之年後第一批回來重建小鎮的人。{我}在柱子中段找到「赫斯特」這個姓，旁邊有兩個鈴，一大一小。",
+        "effects": [
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.white_reed_ford",
+          "level": 1
+         },
+         {
+          "type": "xp",
+          "skill": "skill.history",
+          "amount": 4
+         }
+        ]
+       },
+       "failure": {
+        "text": "密密麻麻的名字，有些是新刻的，有些已經看不清了。{我}看不出什麼門道。"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.town_notice",
+    "name": "鎮公所告示",
+    "aliases": [
+     "告示",
+     "公告",
+     "鎮公告"
+    ],
+    "description": "廣場邊的石牆上貼著鎮公所的告示，蓋著衛兵隊的鈴形印章。",
+    "interactions": [
+     {
+      "id": "read",
+      "label": "閱讀告示",
+      "timeMinutes": 5,
+      "stay": true,
+      "result": {
+       "text": "告示上寫著：「一、夜間十點後禁止在渡口逗留。二、吟遊詩人須持靜鐘會執照方可演唱，違者沒收樂器。三、鈴花祭將於鈴花月十四日舉行，請各戶檢查門鈴。——白蘆渡衛兵隊長　維克多・朗恩」",
+       "effects": [
+        {
+         "type": "flag",
+         "id": "read_town_notice",
+         "value": true
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.smithy",
+  "name": "灰砧鍛鐵坊",
+  "aliases": [
+   "鐵匠鋪",
+   "打鐵鋪",
+   "鍛鐵坊",
+   "鐵匠"
+  ],
+  "region": "region.reedvale",
+  "kind": "building",
+  "indoor": true,
+  "description": [
+   {
+    "text": "熱氣從門口就撲過來。鍛爐像一隻張大嘴的野獸，鐵砧上的火星四濺。牆上整整齊齊地掛著鉗子、錘子和半成品的刀刃，每一件都擦得發亮。"
+   },
+   {
+    "text": "爐火燒得正旺。嘉妲的錘子落下的節奏規律得像心跳：噹、噹、噹——停頓——噹。",
+    "when": {
+     "type": "hour",
+     "from": 8,
+     "to": 17
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.market",
+    "minutes": 4
+   }
+  ],
+  "amenities": [
+   "water",
+   "hearth"
+  ],
+  "openHours": [
+   7,
+   19
+  ],
+  "firstVisit": "鍛鐵坊的門楣上掛著一塊鐵牌，上面只刻著兩個字：「灰砧」。屋裡熱得像夏天，一個矮壯的身影站在鐵砧前，辮子盤在頭頂，手裡的錘子一下比一下準。她看都沒看你，只說了一句：「別碰任何東西。」",
+  "ambient": [
+   {
+    "text": "錘子敲在鐵上，火星濺到你腳邊。"
+   },
+   {
+    "text": "淬火的水槽發出刺耳的嘶嘶聲，白霧騰起來又散掉。"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.forge",
+    "name": "鍛爐",
+    "aliases": [
+     "爐子",
+     "鍛爐",
+     "火爐"
+    ],
+    "description": "磚砌的鍛爐，風箱的皮革補過好幾次。爐火的顏色有點不穩，一會兒橘一會兒紅。",
+    "interactions": [
+     {
+      "id": "watch",
+      "label": "看嘉妲打鐵",
+      "timeMinutes": 20,
+      "stay": true,
+      "when": {
+       "type": "npcHere",
+       "npc": "npc.garda"
+      },
+      "result": {
+       "text": "{我}站在一旁看了一會兒。嘉妲每一錘都落在同一個位置，鐵條在她手下慢慢變長、變薄。她打完一段，抬頭瞪了{我}一眼：「看夠了？要嘛幫忙，要嘛出去。」",
+       "effects": [
+        {
+         "type": "xp",
+         "skill": "skill.smithing",
+         "amount": 5
+        },
+        {
+         "type": "rel",
+         "npc": "npc.garda",
+         "axis": "familiarity",
+         "delta": 1
+        }
+       ]
+      }
+     },
+     {
+      "id": "check_fire",
+      "label": "研究爐火為什麼不穩",
+      "timeMinutes": 15,
+      "check": {
+       "ability": "int",
+       "dc": 13,
+       "skill": "skill.engineering",
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "{我}觀察了一陣子：問題不在風箱，而在燃料。煤塊裡混了太多濕料，燒不出穩定的高溫。如果有什麼能讓火「定」下來的東西就好了。",
+        "effects": [
+         {
+          "type": "flag",
+          "id": "knows_forge_problem",
+          "value": true
+         },
+         {
+          "type": "xp",
+          "skill": "skill.engineering",
+          "amount": 6
+         }
+        ]
+       },
+       "failure": {
+        "text": "爐火忽明忽暗，但{我}看不出原因。"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.weapon_rack",
+    "name": "兵器架",
+    "aliases": [
+     "武器",
+     "兵器架",
+     "架子"
+    ],
+    "description": "牆邊的架子上擺著待售的武器：長劍、錘矛、幾把獵刀。最底層放著一把劍身有點歪的短劍。",
+    "interactions": [
+     {
+      "id": "examine",
+      "label": "仔細檢查最底層那把短劍",
+      "timeMinutes": 5,
+      "check": {
+       "ability": "wis",
+       "dc": 12,
+       "skill": "skill.smithing",
+       "tags": [
+        "craft"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "劍身確實歪了一點點，大概是淬火時受熱不均。但刃口研磨得非常仔細，看得出打這把劍的人很用心——只是還不夠熟練。柄上刻著一個小小的「托」字。",
+        "effects": [
+         {
+          "type": "flag",
+          "id": "examined_tobi_blade",
+          "value": true
+         },
+         {
+          "type": "xp",
+          "skill": "skill.smithing",
+          "amount": 4
+         }
+        ]
+       },
+       "failure": {
+        "text": "看起來就是一把普通的短劍。"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.whetstone",
+    "name": "磨刀石",
+    "aliases": [
+     "磨刀",
+     "磨刀石"
+    ],
+    "description": "一塊泡在水盆裡的長條磨刀石，旁邊用粉筆寫著：「自己磨，一次兩銅。」",
+    "interactions": [
+     {
+      "id": "sharpen",
+      "label": "付兩銅，把武器磨利",
+      "require": {
+       "type": "all",
+       "of": [
+        {
+         "type": "money",
+         "gte": 2
+        },
+        {
+         "type": "equipped",
+         "id": "item.longsword"
+        }
+       ]
+      },
+      "lockedHint": "需要 2 銅，並裝備著需要研磨的刃器（長劍）。",
+      "timeMinutes": 15,
+      "result": {
+       "text": "{我}蹲在磨刀石前，學著嘉妲的手勢一下一下推刀。刀刃漸漸亮了起來。",
+       "effects": [
+        {
+         "type": "money",
+         "delta": -2
+        },
+        {
+         "type": "xp",
+         "skill": "skill.smithing",
+         "amount": 3
+        },
+        {
+         "type": "status",
+         "id": "inspired",
+         "hours": 2
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.temple",
+  "name": "靜鐘神殿",
+  "aliases": [
+   "神殿",
+   "教堂",
+   "靜鐘",
+   "廟"
+  ],
+  "region": "region.reedvale",
+  "kind": "building",
+  "indoor": true,
+  "description": [
+   {
+    "text": "神殿裡安靜得幾乎聽得見灰塵落下的聲音。高高的穹頂下懸著一口青銅大鐘，鐘身沒有鐘舌。兩側的牆上畫滿了褪色的壁畫，燭台上的蠟燭燒得很慢。"
+   },
+   {
+    "text": "清晨的神殿裡只有艾蓮諾一個人。她跪在大鐘下，雙手交疊，動也不動，像一尊雕像。",
+    "when": {
+     "type": "hour",
+     "from": 5,
+     "to": 7
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.market",
+    "minutes": 5
+   }
+  ],
+  "amenities": [
+   "seat",
+   "wash"
+  ],
+  "openHours": [
+   5,
+   22
+  ],
+  "firstVisit": "推開神殿的門，外面的鈴聲忽然全都聽不見了。那種安靜不是空洞的，而是厚實的、像棉被一樣把人包起來。大廳正中懸著一口巨大的青銅鐘——沒有鐘舌。這就是靜鐘：一口永遠不會被敲響的鐘。",
+  "ambient": [
+   {
+    "text": "一陣風從門縫鑽進來，燭火齊齊彎了一下腰。"
+   },
+   {
+    "text": "某處傳來很輕的翻書聲。"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.silent_bell",
+    "name": "靜鐘",
+    "aliases": [
+     "大鐘",
+     "鐘",
+     "靜鐘"
+    ],
+    "description": "直徑比人還高的青銅鐘，鐘身刻著一圈環狀的經文。它沒有鐘舌，鐘口朝下，像一張閉著的嘴。",
+    "interactions": [
+     {
+      "id": "study",
+      "label": "研究鐘身上的經文",
+      "timeMinutes": 10,
+      "check": {
+       "ability": "int",
+       "dc": 12,
+       "skill": "skill.religion",
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "經文是靜鐘會的「緘默誓詞」：「願我們記得無聲之苦，故不敢輕言；願我們記得復聲之喜，故不忘歌唱。」{我}忽然明白，這口鐘不敲，是一種承諾。",
+        "effects": [
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.bell_order",
+          "level": 1
+         },
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.hush",
+          "level": 1
+         },
+         {
+          "type": "xp",
+          "skill": "skill.religion",
+          "amount": 6
+         }
+        ]
+       },
+       "failure": {
+        "text": "經文用的是古體字，{我}只看懂了「無聲」兩個字。"
+       }
+      }
+     },
+     {
+      "id": "touch",
+      "label": "伸手碰碰鐘身",
+      "timeMinutes": 2,
+      "once": true,
+      "result": {
+       "text": "鐘身冰涼。指尖貼上去的那一刻，{我}好像聽見很遠很遠的地方，有什麼東西嗡地顫了一下——但仔細聽，又什麼都沒有。",
+       "effects": [
+        {
+         "type": "stress",
+         "delta": 2
+        },
+        {
+         "type": "flag",
+         "id": "touched_silent_bell",
+         "value": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.mural",
+    "name": "古壁畫",
+    "aliases": [
+     "壁畫",
+     "牆畫"
+    ],
+    "description": "兩側牆上的壁畫已經褪色剝落。左牆畫著一群穿長袍的人仰頭張口；右牆畫著同樣的人，嘴巴卻被畫成一道黑線。",
+    "interactions": [
+     {
+      "id": "study",
+      "label": "細看壁畫",
+      "timeMinutes": 15,
+      "check": {
+       "ability": "int",
+       "dc": 13,
+       "skill": "skill.history",
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "左牆是歌律帝國的唱詠師團，右牆是靜默降臨的那一夜。{我}注意到一個細節：在右牆角落，有一個小小的人影站在一座塔上，手裡拿著錘子，正在敲一口鐘。塔的形狀，和北邊森林裡那座舊瞭望塔一模一樣。",
+        "effects": [
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.cantor_empire",
+          "level": 1
+         },
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.ward_bells",
+          "level": 1
+         },
+         {
+          "type": "flag",
+          "id": "mural_tower_clue",
+          "value": true
+         },
+         {
+          "type": "xp",
+          "skill": "skill.history",
+          "amount": 8
+         }
+        ]
+       },
+       "failure": {
+        "text": "壁畫很美，但剝落得太嚴重，{我}只能看出大概的輪廓。"
+       },
+       "critSuccess": {
+        "text": "{我}幾乎是貼著牆在看。唱詠師團的長袍上畫著細細的音符，但那些音符不是隨便畫的——是真正的旋律。{我}輕聲哼了兩個音，耳朵忽然一陣刺痛。右牆角落，一個小人影在塔上敲鐘；那座塔，就是北邊的守鈴塔。",
+        "effects": [
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.cantor_empire",
+          "level": 1
+         },
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.ward_bells",
+          "level": 1
+         },
+         {
+          "type": "flag",
+          "id": "mural_tower_clue",
+          "value": true
+         },
+         {
+          "type": "flag",
+          "id": "knows_melody_fragment",
+          "value": true
+         },
+         {
+          "type": "xp",
+          "skill": "skill.history",
+          "amount": 12
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.prayer_altar",
+    "name": "祈禱台",
+    "aliases": [
+     "祭壇",
+     "祈禱",
+     "禱告",
+     "祈禱台"
+    ],
+    "description": "大鐘下的低矮石台，上面放著一圈小鈴，鈴口都用布包著。",
+    "interactions": [
+     {
+      "id": "pray",
+      "label": "靜靜祈禱一會兒",
+      "require": {
+       "type": "counter",
+       "id": "daily.prayer",
+       "lt": 1
+      },
+      "lockedHint": "今天已經祈禱過了。",
+      "timeMinutes": 20,
+      "result": {
+       "text": "{我}跪下來，學著艾蓮諾的樣子閉上眼睛。四周靜得連自己的心跳都聽得見。慢慢地，那些亂七八糟的念頭沉了下去。",
+       "effects": [
+        {
+         "type": "stress",
+         "delta": -15
+        },
+        {
+         "type": "need",
+         "id": "fun",
+         "delta": -2
+        },
+        {
+         "type": "status",
+         "id": "blessed",
+         "hours": 6
+        },
+        {
+         "type": "counter",
+         "id": "daily.prayer",
+         "delta": 1
+        },
+        {
+         "type": "xp",
+         "skill": "skill.religion",
+         "amount": 3
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.donation_box",
+    "name": "捐獻箱",
+    "aliases": [
+     "捐款",
+     "奉獻",
+     "捐獻箱"
+    ],
+    "description": "門邊的木箱，箱口刻著：「為守鈴與無家者」。",
+    "interactions": [
+     {
+      "id": "donate",
+      "label": "捐十銅",
+      "require": {
+       "type": "money",
+       "gte": 10
+      },
+      "timeMinutes": 2,
+      "stay": true,
+      "result": {
+       "text": "銅幣落進箱底。{我}聽見身後有人輕輕道了聲謝。",
+       "effects": [
+        {
+         "type": "money",
+         "delta": -10
+        },
+        {
+         "type": "rel",
+         "npc": "npc.elenor",
+         "axis": "affinity",
+         "delta": 2
+        },
+        {
+         "type": "rel",
+         "npc": "npc.elenor",
+         "axis": "respect",
+         "delta": 2
+        },
+        {
+         "type": "memory",
+         "npc": "npc.elenor",
+         "tag": "donated",
+         "importance": 1,
+         "valence": 2,
+         "text": "在神殿捐過錢"
+        },
+        {
+         "type": "stress",
+         "delta": -3
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.dock",
+  "name": "白蘆渡口",
+  "aliases": [
+   "渡口",
+   "碼頭",
+   "河邊",
+   "河岸"
+  ],
+  "region": "region.reedvale",
+  "kind": "street",
+  "indoor": false,
+  "description": [
+   {
+    "text": "木棧道伸進河裡，兩艘平底渡船繫在柱子上隨水晃動。緹恩河在這裡又寬又緩，對岸的蘆葦叢在風裡起伏。空氣中有河泥和魚腥的味道。"
+   },
+   {
+    "text": "霧從河面升起來，對岸整個不見了。渡船的燈在霧裡只剩一團模糊的黃。",
+    "when": {
+     "type": "weather",
+     "in": [
+      "fog"
+     ]
+    }
+   },
+   {
+    "text": "夕陽把河面染成一片橘紅。歸來的漁船一艘一艘靠岸，船家互相吆喝著收網。",
+    "when": {
+     "type": "hour",
+     "from": 17,
+     "to": 19.5
+    }
+   },
+   {
+    "text": "夜裡的渡口空無一人，只有河水拍打木樁的聲音。",
+    "when": {
+     "type": "hour",
+     "from": 22,
+     "to": 5
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.market",
+    "minutes": 5
+   },
+   {
+    "to": "loc.reedbank",
+    "minutes": 10
+   }
+  ],
+  "amenities": [
+   "seat",
+   "water"
+  ],
+  "firstVisit": "渡口比市集安靜得多。緹恩河寬得像一面躺平的鏡子，倒映著天空和遠處的山。一個高瘦的男人正在檢查渡船的纜繩，旁邊一個小男孩蹲在棧道邊，盯著水面看得入神。",
+  "ambient": [
+   {
+    "text": "一條魚躍出水面，又啪地落回去。"
+   },
+   {
+    "text": "渡船的纜繩繃緊又鬆開，發出吱呀聲。"
+   },
+   {
+    "text": "一隻白色的鷺鳥從蘆葦裡飛起來。",
+    "when": {
+     "type": "hour",
+     "from": 5,
+     "to": 19
+    }
+   }
+  ],
+  "fishing": [
+   {
+    "item": "item.reed_carp",
+    "weight": 5,
+    "dc": 8
+   },
+   {
+    "item": "item.mud_catfish",
+    "weight": 3,
+    "dc": 11,
+    "hours": [
+     16,
+     23
+    ]
+   },
+   {
+    "item": "item.silver_trout",
+    "weight": 2,
+    "dc": 13,
+    "seasons": [
+     "spring",
+     "autumn"
+    ],
+    "creature": "cr.silver_trout"
+   },
+   {
+    "item": "item.mist_eel",
+    "weight": 1,
+    "dc": 16,
+    "weather": [
+     "fog"
+    ],
+    "hours": [
+     4,
+     9
+    ],
+    "creature": "cr.mist_eel"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.ferry",
+    "name": "渡船",
+    "aliases": [
+     "船",
+     "渡船",
+     "擺渡"
+    ],
+    "description": "兩艘平底木船，船頭漆著藍色的鈴鐺。船槳靠在棧道邊。",
+    "interactions": [
+     {
+      "id": "ask_cross",
+      "label": "問能不能過河",
+      "timeMinutes": 2,
+      "stay": true,
+      "result": {
+       "text": "「春汛還沒退，對岸的路泡在水裡。」渡船夫搖搖頭，「等水退了，我再載你去對岸的驛站。」（河對岸的地區尚未開放。）"
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.mooring_post",
+    "name": "繫船柱",
+    "aliases": [
+     "柱子",
+     "木樁",
+     "繫船柱"
+    ],
+    "description": "一根老木樁，上面刻滿了小刀劃出的記號：歪歪扭扭的魚、船，還有一排排計數用的刻痕。",
+    "interactions": [
+     {
+      "id": "look",
+      "label": "看看刻痕",
+      "timeMinutes": 2,
+      "stay": true,
+      "result": {
+       "text": "最新的刻痕還很新鮮：一條魚，下面刻著「米洛　七」。看來有人在記自己釣到幾條魚。"
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.river_water",
+    "name": "河水",
+    "aliases": [
+     "河",
+     "河水",
+     "水裡",
+     "河底"
+    ],
+    "description": "渡口邊的河水大約一人深，河底是軟泥和石頭。",
+    "interactions": [
+     {
+      "id": "dive",
+      "label": "脫掉外衣，潛下去找東西",
+      "when": {
+       "type": "quest",
+       "id": "q.gren_watch",
+       "state": "active",
+       "stage": "search"
+      },
+      "timeMinutes": 30,
+      "check": {
+       "ability": "con",
+       "dc": 13,
+       "skill": "skill.survival",
+       "tags": [
+        "labor"
+       ],
+       "dcMods": [
+        {
+         "when": {
+          "type": "flag",
+          "id": "watch_located"
+         },
+         "mod": -4,
+         "label": "知道位置"
+        }
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "河水冷得刺骨。{我}憋著氣在泥裡摸索，指尖終於碰到一個冰冷的圓形物體——是懷錶！{我}抓著它衝出水面，大口喘氣。",
+        "effects": [
+         {
+          "type": "item",
+          "id": "item.pocket_watch",
+          "delta": 1
+         },
+         {
+          "type": "status",
+          "id": "wet",
+          "hours": 3
+         },
+         {
+          "type": "need",
+          "id": "hygiene",
+          "delta": -15
+         },
+         {
+          "type": "quest",
+          "id": "q.gren_watch",
+          "op": "stage",
+          "stage": "return"
+         }
+        ]
+       },
+       "failure": {
+        "text": "{我}在水底摸了好久，只抓到一手爛泥和一隻生氣的螃蟹。凍得發抖地爬上岸。",
+        "effects": [
+         {
+          "type": "status",
+          "id": "wet",
+          "hours": 3
+         },
+         {
+          "type": "vital",
+          "id": "hp",
+          "delta": -1
+         },
+         {
+          "type": "need",
+          "id": "energy",
+          "delta": -8
+         }
+        ]
+       },
+       "partial": {
+        "text": "{我}摸到了一個硬物，可是憋不住氣，只能先浮上來。至少知道大概在哪裡了——明天再試應該能撈到。",
+        "effects": [
+         {
+          "type": "status",
+          "id": "wet",
+          "hours": 3
+         },
+         {
+          "type": "flag",
+          "id": "watch_located",
+          "value": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "splash",
+      "label": "洗把臉",
+      "timeMinutes": 5,
+      "stay": true,
+      "result": {
+       "text": "{我}蹲在棧道邊，用河水洗了洗臉。",
+       "effects": [
+        {
+         "type": "need",
+         "id": "hygiene",
+         "delta": 12
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.herbalist",
+  "name": "露根藥草屋",
+  "aliases": [
+   "藥草屋",
+   "藥店",
+   "藥鋪",
+   "煉金屋",
+   "露根"
+  ],
+  "region": "region.reedvale",
+  "kind": "building",
+  "indoor": true,
+  "description": [
+   {
+    "text": "屋裡每一寸牆面都是抽屜。天花板吊著一捆捆風乾的草，有的開著花，有的已經枯成褐色。窗台上排著冒泡的玻璃瓶，空氣裡是苦、甜、辛辣混在一起的味道。"
+   },
+   {
+    "text": "某個瓶子在蒸餾器上咕嘟咕嘟冒泡，藍色的煙在天花板下打轉。",
+    "when": {
+     "type": "hour",
+     "from": 9,
+     "to": 18
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.market",
+    "minutes": 4
+   }
+  ],
+  "amenities": [
+   "seat",
+   "water"
+  ],
+  "openHours": [
+   8,
+   20
+  ],
+  "firstVisit": "一推門，門上的鈴鐺還沒響完，一個兔耳朵的身影就從櫃檯後面冒了出來，鼻尖上還沾著綠色的粉末。「歡迎歡迎！小心腳下——那個瓶子不能踩——對，就是那個。好，你可以進來了。」",
+  "ambient": [
+   {
+    "text": "某個抽屜裡傳出窸窸窣窣的聲音。最好不要問那是什麼。"
+   },
+   {
+    "text": "蒸餾器噗地吐出一團白煙。"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.herb_cabinet",
+    "name": "藥櫃",
+    "aliases": [
+     "抽屜",
+     "藥櫃"
+    ],
+    "description": "上百個小抽屜，每個都貼著手寫的標籤：「鈴草」「苦根」「別開」「真的別開」。",
+    "interactions": [
+     {
+      "id": "study",
+      "label": "研究標籤，記下藥草的用途",
+      "timeMinutes": 15,
+      "check": {
+       "ability": "int",
+       "dc": 11,
+       "skill": "skill.herbalism",
+       "routine": true,
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "{我}一個一個讀過去，記下了好幾種藥草的用途：鈴草能鎮靜耳鳴，安神葉泡茶助眠，苦根是解毒劑的底，火晶苔……「拿來燒爐子，或者讓狼打噴嚏」，標籤上這樣寫。",
+        "effects": [
+         {
+          "type": "flag",
+          "id": "knows_herbs",
+          "value": true
+         },
+         {
+          "type": "xp",
+          "skill": "skill.herbalism",
+          "amount": 8
+         }
+        ]
+       },
+       "failure": {
+        "text": "標籤上的字龍飛鳳舞，{我}只看懂一半。"
+       }
+      }
+     },
+     {
+      "id": "open_forbidden",
+      "label": "打開「真的別開」那一格",
+      "timeMinutes": 5,
+      "once": true,
+      "result": {
+       "text": "抽屜一拉開，一團紫色的粉末噗地噴了{我}一臉。{我}連打了七個噴嚏，眼淚直流。櫃檯後面傳來一聲：「……我不是寫了嗎？」",
+       "effects": [
+        {
+         "type": "need",
+         "id": "hygiene",
+         "delta": -15
+        },
+        {
+         "type": "need",
+         "id": "fun",
+         "delta": 8
+        },
+        {
+         "type": "rel",
+         "npc": "npc.sima",
+         "axis": "affinity",
+         "delta": 2
+        },
+        {
+         "type": "flag",
+         "id": "opened_forbidden_drawer",
+         "value": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.alembic",
+    "name": "蒸餾器",
+    "aliases": [
+     "蒸餾",
+     "瓶子",
+     "蒸餾器"
+    ],
+    "description": "銅管彎彎繞繞地連著三個玻璃球，最上面那個正在冒泡。",
+    "interactions": [
+     {
+      "id": "help",
+      "label": "幫忙顧火（希瑪在時）",
+      "when": {
+       "type": "npcHere",
+       "npc": "npc.sima"
+      },
+      "timeMinutes": 30,
+      "stay": true,
+      "result": {
+       "text": "{我}照著希瑪的指示，每隔一會兒就把火調小一點。瓶子裡的液體慢慢從綠色變成金色。「完美！」希瑪拍手，「你很有天分喔。」",
+       "effects": [
+        {
+         "type": "xp",
+         "skill": "skill.herbalism",
+         "amount": 6
+        },
+        {
+         "type": "rel",
+         "npc": "npc.sima",
+         "axis": "affinity",
+         "delta": 2
+        },
+        {
+         "type": "rel",
+         "npc": "npc.sima",
+         "axis": "familiarity",
+         "delta": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.specimen_shelf",
+    "name": "標本架",
+    "aliases": [
+     "標本",
+     "架子",
+     "標本架"
+    ],
+    "description": "一整面牆的玻璃罐，泡著各種東西：一隻蟾蜍、一片發光的菇、一根灰色的狼毛……還有一個空罐子，標籤上寫著「啞獸（待捕）」。",
+    "interactions": [
+     {
+      "id": "study",
+      "label": "仔細看標本與筆記",
+      "timeMinutes": 20,
+      "check": {
+       "ability": "int",
+       "dc": 12,
+       "skill": "skill.biology",
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "每個罐子旁都夾著希瑪的觀察筆記。{我}讀到了霧狼怕火晶苔的氣味、苔背蟾的黏液能止血、燈菇精喜歡被人輕聲說話……最後一張筆記只有一行：「啞獸：會吃掉聲音的東西。森林裡的鈴響，可能是它在附近。」",
+        "effects": [
+         {
+          "type": "discover",
+          "kind": "creature",
+          "id": "cr.mist_wolf",
+          "level": 2
+         },
+         {
+          "type": "discover",
+          "kind": "creature",
+          "id": "cr.moss_toad",
+          "level": 2
+         },
+         {
+          "type": "discover",
+          "kind": "creature",
+          "id": "cr.lantern_sprite",
+          "level": 2
+         },
+         {
+          "type": "discover",
+          "kind": "creature",
+          "id": "cr.hush_beast",
+          "level": 1
+         },
+         {
+          "type": "flag",
+          "id": "knows_hush_beast",
+          "value": true
+         },
+         {
+          "type": "xp",
+          "skill": "skill.biology",
+          "amount": 8
+         }
+        ]
+       },
+       "failure": {
+        "text": "瓶瓶罐罐很有趣，但筆記寫得太潦草了。"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.reedbank",
+  "name": "蘆葦灘",
+  "aliases": [
+   "蘆葦灘",
+   "蘆葦",
+   "淺灘",
+   "下游"
+  ],
+  "region": "region.reedvale",
+  "kind": "wild",
+  "indoor": false,
+  "description": [
+   {
+    "text": "渡口下游的淺灘，蘆葦長得比人還高。踩下去，腳底的泥咕嘰一聲。風吹過時，整片蘆葦像海浪一樣倒向同一邊，沙沙作響。"
+   },
+   {
+    "text": "霧把蘆葦灘變成一片白茫茫的迷宮。不遠處有什麼東西撲通一聲跳進水裡。",
+    "when": {
+     "type": "weather",
+     "in": [
+      "fog"
+     ]
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.dock",
+    "minutes": 10
+   }
+  ],
+  "explorable": true,
+  "danger": 0,
+  "ambient": [
+   {
+    "text": "蘆葦深處傳來鷺鳥沙啞的叫聲。"
+   },
+   {
+    "text": "一隻蜻蜓停在{我}的袖子上，又飛走了。",
+    "when": {
+     "type": "season",
+     "in": [
+      "spring",
+      "summer"
+     ]
+    }
+   },
+   {
+    "text": "泥地上有一串小小的爪印，通往水邊。"
+   }
+  ],
+  "gather": [
+   {
+    "id": "wildflower",
+    "label": "採水邊的野花",
+    "item": "item.wildflower",
+    "qty": [
+     1,
+     3
+    ],
+    "skill": "skill.gathering",
+    "ability": "wis",
+    "dc": 6,
+    "minutes": 15,
+    "dailyLimit": 2,
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ],
+    "text": "水邊開著一叢叢淡紫色的小花。"
+   },
+   {
+    "id": "calmleaf",
+    "label": "採安神葉",
+    "item": "item.calmleaf",
+    "qty": [
+     1,
+     2
+    ],
+    "skill": "skill.herbalism",
+    "ability": "int",
+    "dc": 10,
+    "minutes": 20,
+    "dailyLimit": 2,
+    "text": "{我}在蘆葦根部找葉背帶銀毛的安神葉。"
+   }
+  ],
+  "fishing": [
+   {
+    "item": "item.reed_carp",
+    "weight": 6,
+    "dc": 7
+   },
+   {
+    "item": "item.mud_catfish",
+    "weight": 2,
+    "dc": 11
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.reed_clump",
+    "name": "茂密的蘆葦叢",
+    "aliases": [
+     "蘆葦叢",
+     "草叢",
+     "蘆葦"
+    ],
+    "description": "最密的那片蘆葦糾結在一起，水流在這裡打轉，漂來的東西常常卡在裡面。",
+    "interactions": [
+     {
+      "id": "search",
+      "label": "撥開蘆葦仔細找",
+      "when": {
+       "type": "all",
+       "of": [
+        {
+         "type": "quest",
+         "id": "q.milo_boat",
+         "state": "active"
+        },
+        {
+         "type": "not",
+         "cond": {
+          "type": "flag",
+          "id": "found_toy_boat"
+         }
+        }
+       ]
+      },
+      "timeMinutes": 20,
+      "check": {
+       "ability": "wis",
+       "dc": 11,
+       "skill": "skill.scouting",
+       "tags": [
+        "perception"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "{我}撥開一層又一層的蘆葦，終於在一處小漩渦裡看到一個白色的東西——是一艘小小的木船，帆是一塊舊手帕，卡在兩根蘆葦中間晃啊晃。",
+        "effects": [
+         {
+          "type": "item",
+          "id": "item.toy_boat",
+          "delta": 1
+         },
+         {
+          "type": "flag",
+          "id": "found_toy_boat",
+          "value": true
+         }
+        ]
+       },
+       "failure": {
+        "text": "蘆葦太密了，{我}找了半天，只撈到一隻舊鞋。"
+       }
+      }
+     },
+     {
+      "id": "search_free",
+      "label": "在蘆葦裡翻找",
+      "when": {
+       "type": "not",
+       "cond": {
+        "type": "quest",
+        "id": "q.milo_boat",
+        "state": "active"
+       }
+      },
+      "once": true,
+      "timeMinutes": 20,
+      "check": {
+       "ability": "wis",
+       "dc": 13,
+       "skill": "skill.scouting",
+       "tags": [
+        "perception"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "蘆葦根部卡著一枚邊緣磨損的銀幣，一面刻著張口歌唱的人像。",
+        "effects": [
+         {
+          "type": "item",
+          "id": "item.old_coin",
+          "delta": 1
+         },
+         {
+          "type": "xp",
+          "skill": "skill.scouting",
+          "amount": 4
+         }
+        ]
+       },
+       "failure": {
+        "text": "只找到一些漂流木和泥巴。"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.mussel_bed",
+    "name": "河蚌床",
+    "aliases": [
+     "河蚌",
+     "蚌",
+     "蚌床"
+    ],
+    "description": "淺水裡密密地躺著一片河蚌，殼上長著青苔。",
+    "interactions": [
+     {
+      "id": "pry",
+      "label": "撬開幾個河蚌找珍珠",
+      "require": {
+       "type": "counter",
+       "id": "daily.mussel",
+       "lt": 1
+      },
+      "lockedHint": "今天已經翻過一輪了，河蚌需要時間。",
+      "timeMinutes": 30,
+      "check": {
+       "ability": "wis",
+       "dc": 15,
+       "skill": "skill.gathering",
+       "tags": [
+        "labor"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "撬到第六個的時候，{我}的手指碰到了一顆圓圓的東西——一顆淡粉色的珍珠！",
+        "effects": [
+         {
+          "type": "item",
+          "id": "item.river_pearl",
+          "delta": 1
+         },
+         {
+          "type": "counter",
+          "id": "daily.mussel",
+          "delta": 1
+         },
+         {
+          "type": "need",
+          "id": "hygiene",
+          "delta": -10
+         }
+        ]
+       },
+       "failure": {
+        "text": "撬開了一個又一個，裡面只有滑溜溜的蚌肉。{我}的手指都被殼割破了。",
+        "effects": [
+         {
+          "type": "counter",
+          "id": "daily.mussel",
+          "delta": 1
+         },
+         {
+          "type": "vital",
+          "id": "hp",
+          "delta": -1
+         },
+         {
+          "type": "need",
+          "id": "hygiene",
+          "delta": -10
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.forest_edge",
+  "name": "霧鈴林緣",
+  "aliases": [
+   "林緣",
+   "森林",
+   "霧鈴森林",
+   "林子",
+   "樹林"
+  ],
+  "region": "region.reedvale",
+  "kind": "wild",
+  "indoor": false,
+  "description": [
+   {
+    "text": "麥田在這裡結束，森林從一道低矮的石牆後面開始。最外圍的樹上掛著幾個生鏽的鈴，紅色的布條在風裡飄。一條獸徑蜿蜒著往林子深處去，旁邊立著一塊歪斜的木牌。"
+   },
+   {
+    "text": "林子在暮色裡變成一片黑壓壓的影子。鈴在風裡叮了一聲，很輕，像有人在遠處輕輕喚你。",
+    "when": {
+     "type": "hour",
+     "from": 17,
+     "to": 21
+    }
+   },
+   {
+    "text": "夜裡的林緣伸手不見五指。只有樹梢上偶爾閃過一點幽幽的光。",
+    "when": {
+     "type": "hour",
+     "from": 21,
+     "to": 5
+    }
+   },
+   {
+    "text": "霧氣貼著地面流進林子裡，樹幹一棵接一棵地消失在白色裡。",
+    "when": {
+     "type": "weather",
+     "in": [
+      "fog"
+     ]
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.market",
+    "minutes": 35
+   },
+   {
+    "to": "loc.hunter_cabin",
+    "minutes": 8
+   },
+   {
+    "to": "loc.bell_grove",
+    "minutes": 40
+   }
+  ],
+  "explorable": true,
+  "danger": 1,
+  "firstVisit": "走出麥田的那一刻，風的聲音變了。鎮上的鈴聲遠了，取而代之的是樹葉的沙沙聲和遠處某種鳥的啼叫。森林邊緣的古樹上掛著生鏽的鈴，系著褪色的紅布條。一塊木牌上刻著：「霧鈴森林。入林者，聽鈴。」",
+  "ambient": [
+   {
+    "text": "一隻松鼠從樹上竄下來，看了{我}一眼，又竄回去。"
+   },
+   {
+    "text": "風吹過，掛在樹上的鈴懶洋洋地響了一聲。"
+   },
+   {
+    "text": "遠處傳來啄木鳥篤篤篤的聲音。",
+    "when": {
+     "type": "hour",
+     "from": 6,
+     "to": 18
+    }
+   }
+  ],
+  "gather": [
+   {
+    "id": "wildflower",
+    "label": "採野花",
+    "item": "item.wildflower",
+    "qty": [
+     1,
+     3
+    ],
+    "skill": "skill.gathering",
+    "ability": "wis",
+    "dc": 5,
+    "minutes": 15,
+    "dailyLimit": 2,
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ],
+    "text": "林緣的草地上開滿了小野花。"
+   },
+   {
+    "id": "branch",
+    "label": "撿枯枝",
+    "item": "item.dry_branch",
+    "qty": [
+     2,
+     4
+    ],
+    "skill": "skill.gathering",
+    "ability": "str",
+    "dc": 4,
+    "minutes": 15,
+    "dailyLimit": 2,
+    "text": "{我}沿著石牆撿拾掉落的枯枝。"
+   },
+   {
+    "id": "bitterroot",
+    "label": "挖苦根",
+    "item": "item.bitterroot",
+    "qty": [
+     1,
+     2
+    ],
+    "skill": "skill.herbalism",
+    "ability": "int",
+    "dc": 10,
+    "minutes": 25,
+    "dailyLimit": 2,
+    "text": "{我}在潮濕的樹根旁尋找苦根的葉子。"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.trail_sign",
+    "name": "木牌",
+    "aliases": [
+     "木牌",
+     "路標",
+     "牌子"
+    ],
+    "description": "歪斜的木牌，「入林者，聽鈴」幾個字下面，還有人用刀補刻了一行小字。",
+    "interactions": [
+     {
+      "id": "read",
+      "label": "讀那行小字",
+      "timeMinutes": 3,
+      "stay": true,
+      "result": {
+       "text": "小字寫著：「無風而鈴響，速回。——守鈴人」字跡非常古老，刻痕裡長滿了青苔。",
+       "effects": [
+        {
+         "type": "flag",
+         "id": "read_trail_sign",
+         "value": true
+        },
+        {
+         "type": "discover",
+         "kind": "lore",
+         "id": "lore.mistbell_wood",
+         "level": 1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.bell_tree",
+    "name": "掛鈴古樹",
+    "aliases": [
+     "古樹",
+     "鈴樹",
+     "樹上的鈴",
+     "鈴"
+    ],
+    "description": "一棵要三個人才抱得住的老橡樹，枝椏上掛了十幾個鈴，大多已經鏽成了綠色。",
+    "interactions": [
+     {
+      "id": "listen",
+      "label": "安靜地聽",
+      "timeMinutes": 10,
+      "stay": true,
+      "check": {
+       "ability": "wis",
+       "dc": 12,
+       "skill": "skill.scouting",
+       "tags": [
+        "perception",
+        "magic"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "{我}閉上眼睛。風停了，四周靜了下來——然後，在完全沒有風的那一瞬間，最高的那個鈴，輕輕地，自己響了一聲。",
+        "effects": [
+         {
+          "type": "flag",
+          "id": "heard_windless_bell",
+          "value": true
+         },
+         {
+          "type": "stress",
+          "delta": 5
+         },
+         {
+          "type": "xp",
+          "skill": "skill.scouting",
+          "amount": 5
+         }
+        ]
+       },
+       "failure": {
+        "text": "只聽見風聲和樹葉聲。"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.hunter_trap",
+    "name": "獸夾",
+    "aliases": [
+     "陷阱",
+     "夾子",
+     "獸夾"
+    ],
+    "description": "獸徑旁一個被扯壞的鐵夾，彈簧歪了，夾口上還勾著一撮灰白色的毛。",
+    "interactions": [
+     {
+      "id": "examine",
+      "label": "檢查獸夾",
+      "timeMinutes": 10,
+      "check": {
+       "ability": "wis",
+       "dc": 12,
+       "skill": "skill.tracking",
+       "tags": [
+        "tracking",
+        "wild"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "夾子不是被獵物掙脫的——是被咬開的。齒痕很深，有兩組，大小不同。地上的腳印往東北方去，是狼，而且不只一隻。灰白色的毛摸起來濕濕的，帶著霧的味道。",
+        "effects": [
+         {
+          "type": "flag",
+          "id": "tracked_wolves",
+          "value": true
+         },
+         {
+          "type": "discover",
+          "kind": "creature",
+          "id": "cr.mist_wolf",
+          "level": 1
+         },
+         {
+          "type": "xp",
+          "skill": "skill.tracking",
+          "amount": 8
+         }
+        ]
+       },
+       "failure": {
+        "text": "夾子壞了，地上亂七八糟的腳印，看不出是什麼東西幹的。"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.hunter_cabin",
+  "name": "卡爾的小屋",
+  "aliases": [
+   "小屋",
+   "獵人小屋",
+   "卡爾家",
+   "木屋"
+  ],
+  "region": "region.reedvale",
+  "kind": "building",
+  "indoor": true,
+  "description": [
+   {
+    "text": "林緣的小木屋，屋簷下掛著風乾的肉和成排的毛皮。屋裡只有一張床、一張桌子、一個鐵爐，牆上掛著三把弓。很乾淨，乾淨得不像有人住。"
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.forest_edge",
+    "minutes": 8
+   }
+  ],
+  "amenities": [
+   "seat",
+   "hearth",
+   "water"
+  ],
+  "objects": [
+   {
+    "id": "obj.pelt_rack",
+    "name": "毛皮架",
+    "aliases": [
+     "毛皮",
+     "皮架"
+    ],
+    "description": "屋外的木架上撐著幾張正在風乾的毛皮，有鹿、狐狸，還有一張很大的灰白狼皮。",
+    "interactions": [
+     {
+      "id": "examine",
+      "label": "看看那張狼皮",
+      "timeMinutes": 3,
+      "stay": true,
+      "result": {
+       "text": "那是一張霧狼的皮，比一般的狼大了一圈。毛尖帶著淡淡的銀色，摸起來像潮濕的霧。",
+       "effects": [
+        {
+         "type": "discover",
+         "kind": "creature",
+         "id": "cr.mist_wolf",
+         "level": 1
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.bell_grove",
+  "name": "鈴木深處",
+  "aliases": [
+   "鈴木深處",
+   "森林深處",
+   "深處",
+   "鈴木"
+  ],
+  "region": "region.reedvale",
+  "kind": "wild",
+  "indoor": false,
+  "description": [
+   {
+    "text": "森林深處，樹木越來越高，光越來越少。這裡的每一棵樹上都掛著鈴——上百個、上千個，有的大如酒桶，有的小如指節，全都安安靜靜地垂著。腳下的苔蘚厚得吸走了所有的腳步聲。"
+   },
+   {
+    "text": "夜裡的鈴木深處亮起了點點微光：燈菇從樹根下冒出來，像有人在地上撒了一把星星。",
+    "when": {
+     "type": "hour",
+     "from": 19,
+     "to": 5
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.forest_edge",
+    "minutes": 40
+   },
+   {
+    "to": "loc.old_watchtower",
+    "minutes": 30
+   }
+  ],
+  "explorable": true,
+  "danger": 2,
+  "firstVisit": "越往深處走，聲音就越少。先是鳥聲消失了，然後是風聲。最後，連你自己的腳步聲都被厚厚的苔蘚吞掉了。你抬起頭——頭頂的每一根樹枝上都掛著鈴，成百上千，靜靜地垂著，像一場凝固的雨。",
+  "ambient": [
+   {
+    "text": "某個鈴輕輕晃了一下。沒有風。"
+   },
+   {
+    "text": "一隻銀色的蛾停在鈴口上，翅膀一開一闔。",
+    "when": {
+     "type": "hour",
+     "from": 18,
+     "to": 6
+    }
+   },
+   {
+    "text": "溪水的聲音從苔蘚底下傳來，悶悶的。"
+   }
+  ],
+  "gather": [
+   {
+    "id": "bellweed",
+    "label": "採鈴草",
+    "item": "item.bellweed",
+    "qty": [
+     1,
+     3
+    ],
+    "skill": "skill.herbalism",
+    "ability": "int",
+    "dc": 11,
+    "minutes": 25,
+    "dailyLimit": 2,
+    "seasons": [
+     "spring",
+     "summer",
+     "autumn"
+    ],
+    "text": "鈴草長在掛鈴最多的樹下，花苞像一串小鈴鐺。"
+   },
+   {
+    "id": "lantern_cap",
+    "label": "採燈菇",
+    "item": "item.lantern_cap",
+    "qty": [
+     1,
+     3
+    ],
+    "skill": "skill.gathering",
+    "ability": "wis",
+    "dc": 9,
+    "minutes": 20,
+    "dailyLimit": 2,
+    "hours": [
+     19,
+     5
+    ],
+    "text": "夜裡發光的燈菇很好找，難的是分辨哪些能吃。"
+   },
+   {
+    "id": "fire_moss",
+    "label": "刮火晶苔",
+    "item": "item.fire_moss",
+    "qty": [
+     1,
+     2
+    ],
+    "skill": "skill.gathering",
+    "ability": "wis",
+    "dc": 12,
+    "minutes": 30,
+    "dailyLimit": 2,
+    "text": "背陽的岩縫裡長著暗紅色的苔蘚，手一靠近就感覺得到溫度。"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.stream",
+    "name": "苔下溪流",
+    "aliases": [
+     "溪",
+     "溪流",
+     "小溪",
+     "水"
+    ],
+    "description": "一條細細的溪水從苔蘚底下鑽出來，清得能看見底下的小石子。",
+    "interactions": [
+     {
+      "id": "drink",
+      "label": "捧水喝",
+      "timeMinutes": 5,
+      "stay": true,
+      "result": {
+       "text": "溪水甜甜的，帶著苔蘚的清香。",
+       "effects": [
+        {
+         "type": "need",
+         "id": "thirst",
+         "delta": 35
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.silent_bells",
+    "name": "成排的古鈴",
+    "aliases": [
+     "古鈴",
+     "鈴",
+     "成排的鈴"
+    ],
+    "description": "樹枝上一整排的古鈴，鈴身刻著同樣的紋路——一隻張開的耳朵。",
+    "interactions": [
+     {
+      "id": "study",
+      "label": "研究鈴身上的紋路",
+      "timeMinutes": 15,
+      "check": {
+       "ability": "int",
+       "dc": 13,
+       "skill": "skill.arcana",
+       "tags": [
+        "knowledge",
+        "magic"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "這些鈴是用同一個模子鑄的。耳形紋路是刻印術出現之前的古老符號，意思是「聽」。它們不是裝飾，而是某種警報裝置：每個鈴都朝著同一個方向——北方，舊瞭望塔的方向。",
+        "effects": [
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.ward_bells",
+          "level": 1
+         },
+         {
+          "type": "flag",
+          "id": "bells_point_north",
+          "value": true
+         },
+         {
+          "type": "xp",
+          "skill": "skill.arcana",
+          "amount": 8
+         }
+        ]
+       },
+       "failure": {
+        "text": "紋路很古老，{我}認不出它的意思。"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.mushroom_ring",
+    "name": "菇圈",
+    "aliases": [
+     "菇圈",
+     "蘑菇圈",
+     "仙女環"
+    ],
+    "description": "空地上一圈整整齊齊的燈菇，像有人用尺量過。圈子正中央的苔蘚上，有一個小小的凹陷。",
+    "interactions": [
+     {
+      "id": "sit",
+      "label": "在菇圈中央坐一會兒",
+      "when": {
+       "type": "hour",
+       "from": 19,
+       "to": 5
+      },
+      "timeMinutes": 30,
+      "once": true,
+      "result": {
+       "text": "{我}在圈子中央坐下。燈菇的光把四周染成淡淡的青色。不知過了多久，{我}發現自己的呼吸和燈菇閃爍的節奏一模一樣了。",
+       "effects": [
+        {
+         "type": "stress",
+         "delta": -10
+        },
+        {
+         "type": "need",
+         "id": "fun",
+         "delta": 8
+        },
+        {
+         "type": "status",
+         "id": "inspired",
+         "hours": 3
+        }
+       ]
+      }
+     },
+     {
+      "id": "look",
+      "label": "觀察菇圈",
+      "when": {
+       "type": "hour",
+       "from": 5,
+       "to": 19
+      },
+      "timeMinutes": 3,
+      "stay": true,
+      "result": {
+       "text": "燈菇在白天不發光，只是一圈普通的灰褐色蘑菇。不過那個凹陷看起來像是什麼小東西常常坐在這裡。"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.old_watchtower",
+  "name": "舊瞭望塔遺跡",
+  "aliases": [
+   "瞭望塔",
+   "守鈴塔",
+   "塔",
+   "遺跡",
+   "舊塔"
+  ],
+  "region": "region.reedvale",
+  "kind": "wild",
+  "indoor": false,
+  "description": [
+   {
+    "text": "森林在這裡忽然斷開，一座石塔孤零零地立在小丘上。塔頂已經塌了一半，藤蔓從窗洞裡垂下來。塔下的石台上，倒著一口裂開的青銅鐘——比神殿的靜鐘小，卻有著一樣的紋路。"
+   },
+   {
+    "text": "這裡太安靜了。安靜得耳朵發疼，像是被塞了兩團棉花。",
+    "when": {
+     "type": "flag",
+     "id": "hush_beast_present"
+    }
+   },
+   {
+    "text": "塔頂掛著修好的守鈴，在風裡輕輕擺動。整座小丘的空氣都變得清亮起來，鳥兒回到了塔頂的藤蔓上。",
+    "when": {
+     "type": "quest",
+     "id": "q.bells",
+     "state": "completed"
+    }
+   }
+  ],
+  "exits": [
+   {
+    "to": "loc.bell_grove",
+    "minutes": 30
+   }
+  ],
+  "explorable": true,
+  "danger": 3,
+  "firstVisit": "森林在你眼前忽然斷開。小丘上立著一座半塌的石塔，塔下的石台上倒著一口裂開的青銅鐘。這裡什麼聲音都沒有——不是安靜，是「沒有」。你張開嘴想說什麼，卻發現自己的聲音像是被什麼東西吞掉了一半。",
+  "ambient": [
+   {
+    "text": "{我}拍了一下手。聲音很悶，像隔著一層水。",
+    "when": {
+     "type": "flag",
+     "id": "hush_beast_present"
+    }
+   },
+   {
+    "text": "風吹過塔頂的藤蔓，發出細細的口哨聲。",
+    "when": {
+     "type": "not",
+     "cond": {
+      "type": "flag",
+      "id": "hush_beast_present"
+     }
+    }
+   }
+  ],
+  "gather": [
+   {
+    "id": "fire_moss",
+    "label": "刮塔基的火晶苔",
+    "item": "item.fire_moss",
+    "qty": [
+     1,
+     3
+    ],
+    "skill": "skill.gathering",
+    "ability": "wis",
+    "dc": 10,
+    "minutes": 30,
+    "dailyLimit": 2,
+    "text": "塔基背陰的石縫裡長滿了火晶苔，暗紅色的一片。"
+   }
+  ],
+  "objects": [
+   {
+    "id": "obj.ward_bell",
+    "name": "裂開的守鈴",
+    "aliases": [
+     "守鈴",
+     "鐘",
+     "裂鈴",
+     "青銅鐘"
+    ],
+    "description": "倒在石台上的青銅鐘，一道裂痕從鐘口一直裂到鐘肩。鐘舌掉在一旁，已經斷成了兩截。",
+    "interactions": [
+     {
+      "id": "examine",
+      "label": "檢查守鈴",
+      "timeMinutes": 5,
+      "stay": true,
+      "result": {
+       "text": "裂痕很舊，但邊緣有新的缺口，像是最近才被什麼東西啃過。鐘內側刻著一行字：「鈴在，聲在。」"
+      }
+     },
+     {
+      "id": "install",
+      "label": "裝上嘉妲打的新鈴舌，把鈴掛回塔上",
+      "when": {
+       "type": "quest",
+       "id": "q.bells",
+       "state": "active",
+       "stage": "restore"
+      },
+      "require": {
+       "type": "all",
+       "of": [
+        {
+         "type": "item",
+         "id": "item.new_clapper",
+         "gte": 1
+        },
+        {
+         "type": "item",
+         "id": "item.rope",
+         "gte": 1
+        }
+       ]
+      },
+      "lockedHint": "需要新鈴舌，以及一捆麻繩把鈴吊上去。",
+      "timeMinutes": 40,
+      "result": {
+       "text": "{我}花了好一番力氣，用繩子把鈴吊回塔頂的橫樑，裝上新的鈴舌。然後，{我}拉動繩子——\n\n噹————\n\n聲音乾淨、深遠，像一道光穿過整座森林。遠處，上千個鈴同時輕輕應和了一聲。耳朵裡那層棉花一樣的悶塞感，消失了。",
+       "effects": [
+        {
+         "type": "item",
+         "id": "item.new_clapper",
+         "delta": -1
+        },
+        {
+         "type": "flag",
+         "id": "ward_bell_restored",
+         "value": true
+        },
+        {
+         "type": "flag",
+         "id": "hush_beast_present",
+         "value": false
+        },
+        {
+         "type": "quest",
+         "id": "q.bells",
+         "op": "complete"
+        },
+        {
+         "type": "stress",
+         "delta": -15
+        },
+        {
+         "type": "event",
+         "id": "ev.wt_after"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "obj.tower_inscription",
+    "name": "塔門石刻",
+    "aliases": [
+     "石刻",
+     "塔門",
+     "刻字"
+    ],
+    "description": "塔門的拱石上刻著一段文字，旁邊是一個耳朵形狀的符號。",
+    "interactions": [
+     {
+      "id": "read",
+      "label": "解讀石刻",
+      "timeMinutes": 15,
+      "check": {
+       "ability": "int",
+       "dc": 14,
+       "skill": "skill.languages",
+       "tags": [
+        "knowledge"
+       ]
+      },
+      "outcomes": {
+       "success": {
+        "text": "「此塔守聲。靜默若歸，鈴先知之，鐘後驅之。守鈴人　艾茵・赫斯特　復聲曆十二年立。」——赫斯特？那不是酒館老闆的姓嗎？",
+        "effects": [
+         {
+          "type": "flag",
+          "id": "tower_hest_clue",
+          "value": true
+         },
+         {
+          "type": "discover",
+          "kind": "lore",
+          "id": "lore.ward_bells",
+          "level": 1
+         },
+         {
+          "type": "xp",
+          "skill": "skill.languages",
+          "amount": 8
+         }
+        ]
+       },
+       "failure": {
+        "text": "文字很古老，{我}只認出「鈴」和「鐘」。"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loc.home_hest",
+  "name": "赫斯特家（酒館後屋）",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ },
+ {
+  "id": "loc.home_garda",
+  "name": "鍛鐵坊後屋",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ },
+ {
+  "id": "loc.home_gren",
+  "name": "渡船夫的家",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ },
+ {
+  "id": "loc.home_freya",
+  "name": "芙蕾雅的家",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ },
+ {
+  "id": "loc.home_victor",
+  "name": "衛兵所",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ },
+ {
+  "id": "loc.home_sima",
+  "name": "藥草屋閣樓",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ },
+ {
+  "id": "loc.temple_quarters",
+  "name": "神殿後院",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ },
+ {
+  "id": "loc.inn_guest",
+  "name": "醉鷺的另一間客房",
+  "aliases": [],
+  "region": "region.reedvale",
+  "kind": "room",
+  "indoor": true,
+  "description": "私人住處。",
+  "exits": []
+ }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "race.human", "name": "人類", "playable": true,
+    "summary": "壽命短、適應力強，洛瑪大陸上人數最多的種族。",
+    "lore": "靜默之年之後，人類是最先重建城鎮的種族。他們沒有精靈的長壽，也沒有矮人的手藝，卻總能在廢墟上最快搭起一座市集。洛瑪各王國的王座，如今幾乎都坐著人類。",
+    "lifespan": "約 80 年", "adultAge": 18, "ageRange": [18, 80], "heightRange": [150, 195],
+    "abilityBonus": { "cha": 1, "con": 1 },
+    "skillBonus": { "skill.trade": 1 },
+    "needRates": {},
+    "checkMods": [{ "tags": ["social"], "mod": 1, "label": "人類的親和" }],
+    "perks": [
+      { "id": "adaptable", "name": "適應力", "description": "對社交檢定 +1；經商起始 +1 級。" },
+      { "id": "common_tongue", "name": "通用語母語", "description": "洛瑪各地的人都把你當自己人。" }
+    ],
+    "features": [],
+    "subraces": [],
+    "nightVision": false
+  },
+  {
+    "id": "race.elf", "name": "希爾瑟精靈", "playable": true,
+    "summary": "長壽而敏銳，能聽見古老「律」的殘響；在人類城鎮常被投以懷疑的目光。",
+    "lore": "古代歌律帝國的唱詠師大多是希爾瑟精靈。四百年前帝國以「全域之律」試圖讓整個大陸齊聲歌唱，結果讓世界失去了聲音——那就是靜默之年。直到今天，許多人類仍把那場災難算在精靈頭上，而精靈們也很少替自己辯解。",
+    "lifespan": "約 500 年", "adultAge": 30, "ageRange": [30, 400], "heightRange": [160, 200],
+    "abilityBonus": { "dex": 1, "wis": 1 },
+    "skillBonus": { "skill.arcana": 1, "skill.scouting": 1 },
+    "needRates": { "energy": 0.8 },
+    "checkMods": [
+      { "tags": ["magic", "perception"], "mod": 2, "label": "聽見殘響" },
+      { "tags": ["intimidation"], "mod": -1, "label": "精靈的疏離" }
+    ],
+    "perks": [
+      { "id": "trance", "name": "冥想式睡眠", "description": "精力消耗較慢（×0.8）。" },
+      { "id": "echo_hearing", "name": "殘響之耳", "description": "魔法與感知相關檢定 +2。" },
+      { "id": "old_blame", "name": "舊日之罪", "description": "部分人類居民一開始對你較不信任。" }
+    ],
+    "features": [{ "id": "ears", "label": "耳型", "options": ["修長尖耳", "微尖短耳", "垂葉耳"] }],
+    "subraces": [],
+    "nightVision": false
+  },
+  {
+    "id": "race.dwarf", "name": "深根矮人", "playable": true,
+    "summary": "來自地底的深根國度，手藝與酒量一樣出名。",
+    "lore": "靜默之年時，深根矮人關上了地底的石門，在黑暗中靠敲擊石壁的節奏互相傳話，因此倖免於難。他們至今仍以「敲擊語」作為第二語言，也因此對地表的歌與鐘懷有一種複雜的敬意。",
+    "lifespan": "約 250 年", "adultAge": 40, "ageRange": [40, 220], "heightRange": [120, 150],
+    "abilityBonus": { "con": 2 },
+    "skillBonus": { "skill.smithing": 1, "skill.engineering": 1 },
+    "needRates": { "thirst": 1.1, "comfort": 0.85 },
+    "checkMods": [
+      { "tags": ["poison", "labor"], "mod": 1, "label": "深根體魄" },
+      { "tags": ["stealth"], "mod": -1, "label": "腳步沉重" }
+    ],
+    "perks": [
+      { "id": "darkvision", "name": "暗視", "description": "夜間與地下的探索不受黑暗懲罰。" },
+      { "id": "stout", "name": "石般體魄", "description": "勞動與抗毒相關檢定 +1；不容易覺得不舒服。" },
+      { "id": "knock_tongue", "name": "敲擊語", "description": "能讀懂刻在石頭上的節奏記號。" }
+    ],
+    "features": [{ "id": "beard", "label": "鬍鬚", "options": ["編辮長鬚", "短鬚", "無鬚", "鬢角連鬚"] }],
+    "subraces": [],
+    "nightVision": true
+  },
+  {
+    "id": "race.fenn", "name": "芬族", "playable": true,
+    "summary": "帶有獸耳與尾巴的獸人種族，嗅覺與直覺敏銳，多半生活在鄉間與林地。",
+    "lore": "芬族自稱是「在靜默中仍聽得見心跳的人」。據說靜默之年時，芬族靠氣味與觸碰彼此確認對方還活著。他們重視群體與領域，城裡人常覺得芬族粗野，芬族則覺得城裡人連彼此的味道都記不住。",
+    "lifespan": "約 70 年", "adultAge": 18, "ageRange": [18, 70], "heightRange": [140, 200],
+    "abilityBonus": { "dex": 1, "str": 1 },
+    "skillBonus": { "skill.tracking": 2 },
+    "needRates": { "hunger": 1.2, "social": 1.1 },
+    "checkMods": [
+      { "tags": ["tracking", "perception"], "mod": 1, "label": "敏銳嗅覺" },
+      { "tags": ["etiquette"], "mod": -1, "label": "鄉野習性" }
+    ],
+    "perks": [
+      { "id": "keen_nose", "name": "敏銳嗅覺", "description": "追蹤 +2 級，感知相關檢定 +1。" },
+      { "id": "fast_metabolism", "name": "旺盛代謝", "description": "餓得比較快（×1.2）。" },
+      { "id": "pack_heart", "name": "群居之心", "description": "比較怕寂寞（社交需求 ×1.1）。" }
+    ],
+    "features": [
+      { "id": "ears", "label": "獸耳", "options": ["尖立耳", "垂耳", "圓耳", "長耳"] },
+      { "id": "tail", "label": "尾巴", "options": ["蓬鬆長尾", "細長尾", "短尾", "捲尾"] },
+      { "id": "fur", "label": "毛色", "options": ["灰褐", "赤茶", "雪白", "墨黑", "沙金", "斑紋"] }
+    ],
+    "subraces": [
+      { "id": "race.fenn.wolf", "name": "狼系", "description": "耐力好、重視群體，追蹤本能最強。", "skillBonus": { "skill.survival": 1 } },
+      { "id": "race.fenn.fox", "name": "狐系", "description": "機靈、好奇，擅長察言觀色。", "skillBonus": { "skill.insight": 1 } },
+      { "id": "race.fenn.hare", "name": "兔系", "description": "敏捷、膽小、聽覺極佳。", "skillBonus": { "skill.scouting": 1 } },
+      { "id": "race.fenn.cat", "name": "貓系", "description": "安靜、獨立、步伐無聲。", "skillBonus": { "skill.stealth": 1 } }
+    ],
+    "nightVision": false
+  }
+]

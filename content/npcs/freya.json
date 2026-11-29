@@ -1,0 +1,269 @@
+{
+ "id": "npc.freya",
+ "name": "芙蕾雅",
+ "fullName": "芙蕾雅・金穗",
+ "aliases": [
+  "芙蕾雅",
+  "大嬸",
+  "攤販",
+  "商人",
+  "賣菜的"
+ ],
+ "unknownName": "攤販大嬸",
+ "age": 48,
+ "race": "race.human",
+ "gender": "女性",
+ "pronoun": "她",
+ "occupation": "市集雜貨攤老闆",
+ "appearance": "圓臉、紅頰，袖子捲得高高的。頭上包著一條黃色頭巾，腰上掛著一個鼓鼓的錢袋，走路時會叮噹響。",
+ "personality": [
+  "精明",
+  "熱心",
+  "愛八卦",
+  "大嗓門"
+ ],
+ "voice": "嗓門大、語速快，愛用「哎喲」「我跟你說」開頭。殺價時會突然變得很溫柔。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "市集最大的雜貨攤老闆，什麼都賣一點。"
+  },
+  {
+   "familiarity": 20,
+   "text": "丈夫是上游的麥農，她每個麥曜都會去各村收麥，對整個蘆風谷的消息瞭如指掌。"
+  }
+ ],
+ "goals": [
+  "存夠錢在鎮上開一間真正的店"
+ ],
+ "likes": [
+  "sweet",
+  "flower",
+  "shiny"
+ ],
+ "dislikes": [
+  "pelt",
+  "weather_rain"
+ ],
+ "loved": [
+  "item.honey_jar",
+  "item.silver_ring"
+ ],
+ "home": "loc.home_freya",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 5,
+   "location": "loc.home_freya",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "location": "loc.home_freya",
+   "activity": "整理貨物",
+   "available": true
+  },
+  {
+   "from": 6,
+   "to": 18,
+   "location": "loc.market",
+   "activity": "顧攤",
+   "available": true
+  },
+  {
+   "from": 18,
+   "to": 20,
+   "location": "loc.tavern",
+   "activity": "和奧姆鬥嘴",
+   "available": true,
+   "days": [
+    2,
+    5
+   ]
+  },
+  {
+   "from": 18,
+   "to": 24,
+   "location": "loc.home_freya",
+   "activity": "算帳",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「哎喲，新面孔！來來來，看看我們家的麵包，今天早上剛出爐的！」"
+  },
+  {
+   "text": "「又來啦！今天要什麼？」",
+   "when": {
+    "type": "rel",
+    "npc": "npc.freya",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "「哎喲！這不是上游那家的孩子嗎？長這麼大了！」芙蕾雅一把抱住你。",
+   "when": {
+    "type": "background",
+    "in": [
+     "bg.farmhand"
+    ]
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「我跟你說，今年的蘋果特別酸。不是我的蘋果，是今年。」"
+  },
+  {
+   "text": "「奧姆那個老頑固，每次都嫌我的蜂蜜貴。他自己的麥酒才貴咧！」"
+  },
+  {
+   "text": "「雨天生意最差了。大家都窩在酒館裡，誰要出來買菜？」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "rain",
+     "drizzle"
+    ]
+   }
+  },
+  {
+   "text": "「鈴花祭快到了，我進了一大批小鈴鐺。你要不要一個？保平安的！」",
+   "when": {
+    "type": "season",
+    "in": [
+     "spring"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "news",
+   "label": "最近有什麼消息？",
+   "keywords": [
+    "消息",
+    "八卦",
+    "最近",
+    "傳聞",
+    "新聞"
+   ],
+   "text": [
+    {
+     "text": "芙蕾雅壓低聲音，眼睛閃閃發亮。「我跟你說喔，上游的麥田這陣子晚上都能聽到森林裡的鈴聲。還有人說，看見林緣有好大的灰狼——卡爾那個獵人都說他的陷阱被弄壞了。還有還有，衛兵隊長最近一直盯著那個精靈詩人……」"
+    },
+    {
+     "text": "「我跟你說，」芙蕾雅湊過來，「那個精靈詩人的魯特琴被沒收了！可憐喲，她現在每天坐在渡口發呆。」",
+     "when": {
+      "type": "quest",
+      "id": "q.seren_song",
+      "state": "active",
+      "stage": "reported"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "heard_wolves",
+     "value": true
+    },
+    {
+     "type": "flag",
+     "id": "heard_rumors",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "prices",
+   "label": "東西為什麼這麼貴？",
+   "keywords": [
+    "貴",
+    "價錢",
+    "便宜",
+    "漲價"
+   ],
+   "text": [
+    {
+     "text": "「貴？哎喲，這已經很便宜了！」芙蕾雅雙手叉腰，「今年春汛，南邊的貨進不來，什麼都漲。等水退了就會便宜的。你要是常來，我算你便宜點就是了。」"
+    }
+   ]
+  },
+  {
+   "id": "farm_home",
+   "label": "家鄉的事",
+   "keywords": [
+    "家鄉",
+    "村子",
+    "麥田",
+    "家裡"
+   ],
+   "text": [
+    {
+     "text": "「你家的麥田今年還好嗎？我上個月去收麥的時候，你媽媽還塞了一籃蛋給我。」芙蕾雅拍拍你的手，「出門在外，有事就來找大嬸。」她塞給你一顆蘋果。"
+    }
+   ],
+   "when": {
+    "type": "background",
+    "in": [
+     "bg.farmhand"
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.apple",
+     "delta": 1
+    },
+    {
+     "type": "rel",
+     "npc": "npc.freya",
+     "axis": "affinity",
+     "delta": 5
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「這我倒沒聽說。不過我幫你問問，三天之內全鎮都會知道！」"
+  },
+  {
+   "text": "「哎喲，這個我真不知道。」"
+  }
+ ],
+ "observe": [
+  {
+   "text": "芙蕾雅跟客人說話時笑咪咪的，但找零的時候算得一清二楚。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.orm",
+   "axes": {
+    "affinity": 40,
+    "familiarity": 80
+   },
+   "label": "老朋友兼鬥嘴對象"
+  },
+  {
+   "npc": "npc.milo",
+   "axes": {
+    "affinity": 50
+   },
+   "label": "會來偷蘋果的孩子"
+  }
+ ],
+ "romanceable": false,
+ "shop": "shop.freya",
+ "sociability": 0.9
+}

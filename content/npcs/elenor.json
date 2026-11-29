@@ -1,0 +1,497 @@
+{
+ "id": "npc.elenor",
+ "name": "艾蓮諾",
+ "fullName": "艾蓮諾・緘語",
+ "aliases": [
+  "艾蓮諾",
+  "神官",
+  "祭司",
+  "修女",
+  "神殿的人"
+ ],
+ "unknownName": "精靈神官",
+ "age": 236,
+ "race": "race.elf",
+ "gender": "女性",
+ "pronoun": "她",
+ "occupation": "靜鐘神殿神官",
+ "appearance": "銀白色的長髮垂到腰際，用一根素色緞帶繫著。灰藍色的眼睛總是半垂著，像在聽很遠的聲音。神官袍的袖口磨得發白，手指上有握筆留下的繭。",
+ "personality": [
+  "溫和",
+  "自責",
+  "博學",
+  "有耐心"
+ ],
+ "voice": "說話很輕、很慢，每一句話之間都留著空白。從不打斷別人。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "靜鐘神殿的神官，在白蘆渡已經住了九十年。"
+  },
+  {
+   "familiarity": 20,
+   "text": "她的祖父曾是歌律帝國的唱詠師。她選擇侍奉靜鐘，是一種贖罪。"
+  },
+  {
+   "familiarity": 40,
+   "text": "她天生聽得見律的殘響。最近，那些殘響變得越來越吵——從北邊的森林傳來。"
+  }
+ ],
+ "goals": [
+  "查明森林鈴聲的原因",
+  "讓鎮上的人不再害怕精靈"
+ ],
+ "secret": "祖父是全域之律的唱詠師之一。",
+ "likes": [
+  "book",
+  "tea",
+  "flower",
+  "history",
+  "bell"
+ ],
+ "dislikes": [
+  "alcohol",
+  "weather_storm"
+ ],
+ "loved": [
+  "item.tea_leaves",
+  "item.old_tales",
+  "item.bellweed"
+ ],
+ "home": "loc.temple_quarters",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 5,
+   "location": "loc.temple_quarters",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "location": "loc.temple",
+   "activity": "晨間默禱",
+   "available": false
+  },
+  {
+   "from": 7,
+   "to": 12,
+   "location": "loc.temple",
+   "activity": "打理神殿",
+   "available": true
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "location": "loc.temple_quarters",
+   "activity": "午餐",
+   "available": false
+  },
+  {
+   "from": 13,
+   "to": 21,
+   "location": "loc.temple",
+   "activity": "接待信眾",
+   "available": true
+  },
+  {
+   "from": 21,
+   "to": 24,
+   "location": "loc.temple_quarters",
+   "activity": "抄寫經文",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "艾蓮諾微微頷首。「願你的聲音平安。」"
+  },
+  {
+   "text": "「你來了。」艾蓮諾的嘴角有一點點上揚。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.elenor",
+    "axis": "affinity",
+    "gte": 20
+   }
+  },
+  {
+   "text": "艾蓮諾看見你，眼神閃過一絲複雜的情緒。她用希爾瑟語輕聲說：「同族的旅人，在人類的城鎮裡，辛苦了。」",
+   "when": {
+    "type": "race",
+    "in": [
+     "race.elf"
+    ]
+   }
+  },
+  {
+   "text": "「你的耳朵……還好嗎？」艾蓮諾擔心地看著你，「那座塔的靜默會留在人身上。」",
+   "when": {
+    "type": "flag",
+    "id": "hush_beast_present"
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「靜鐘不敲，是因為我們還記得。只要還記得，就不需要敲。」"
+  },
+  {
+   "text": "「人類的一生很短，所以他們什麼都急。我以前覺得那很可惜，現在覺得那很美。」"
+  },
+  {
+   "text": "「今天早上有隻麻雀飛進來，在靜鐘上停了很久。牠大概也喜歡安靜吧。」"
+  },
+  {
+   "text": "「雨聲是我最喜歡的聲音。它提醒我，世界還在說話。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "rain",
+     "drizzle"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "bells",
+   "label": "森林裡的鈴",
+   "keywords": [
+    "鈴",
+    "鈴聲",
+    "森林",
+    "霧鈴",
+    "異狀",
+    "怪事",
+    "示警"
+   ],
+   "text": [
+    {
+     "text": "艾蓮諾沉默了很久。「……你也聽說了。」她抬頭望著那口沒有鐘舌的大鐘，「這幾個月，我每天晚上都聽見北邊傳來鈴聲。不是風吹的——是古鈴在『示警』。四百年前，人們在霧鈴森林掛上那些鈴，就是為了在靜默接近時提醒守鈴人。可是守鈴人早就不在了。」她看著你，「我走不開神殿。如果你願意……請替我去森林深處看看。」"
+    }
+   ],
+   "choices": [
+    {
+     "id": "accept",
+     "label": "「我去看看。」",
+     "when": {
+      "type": "quest",
+      "id": "q.bells",
+      "state": "inactive"
+     },
+     "result": {
+      "text": "「謝謝你。」艾蓮諾雙手交疊，向你深深一鞠躬，「鈴木深處在林緣再往北。如果聽見鈴在沒有風的時候響，就跟著鈴聲的方向走。……還有，請小心。如果你覺得耳朵開始悶，就立刻回來。」",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.bells",
+        "op": "start"
+       },
+       {
+        "type": "rel",
+        "npc": "npc.elenor",
+        "axis": "trust",
+        "delta": 5
+       },
+       {
+        "type": "memory",
+        "npc": "npc.elenor",
+        "tag": "accepted_bells",
+        "importance": 3,
+        "valence": 3,
+        "text": "答應調查森林的鈴"
+       }
+      ]
+     }
+    },
+    {
+     "id": "later",
+     "label": "「讓我考慮一下。」",
+     "when": {
+      "type": "quest",
+      "id": "q.bells",
+      "state": "inactive"
+     },
+     "result": {
+      "text": "「當然。無論你決定如何，都謝謝你聽我說。」"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shard",
+   "label": "把裂鈴碎片給她看",
+   "keywords": [
+    "碎片",
+    "守鈴",
+    "裂鈴",
+    "鐘"
+   ],
+   "text": [
+    {
+     "text": "艾蓮諾接過碎片的手在發抖。「守鈴……它裂了。」她閉上眼睛，「所以靜默才會回來。不是什麼大災難，只是一口鐘壞了，而這四百年，沒有人記得要修它。」她把碎片還給你，「鎮上的嘉妲是深根矮人，她們的工匠懂古青銅。請她重新打一根鈴舌——然後把鈴掛回塔上。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.bells",
+      "state": "active",
+      "stage": "shard"
+     },
+     {
+      "type": "item",
+      "id": "item.bell_shard",
+      "gte": 1
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.bells",
+     "op": "stage",
+     "stage": "clapper"
+    },
+    {
+     "type": "rel",
+     "npc": "npc.elenor",
+     "axis": "trust",
+     "delta": 6
+    }
+   ]
+  },
+  {
+   "id": "silent_bell",
+   "label": "為什麼靜鐘不敲？",
+   "keywords": [
+    "靜鐘",
+    "大鐘",
+    "不敲",
+    "鐘舌",
+    "靜鐘會",
+    "信仰"
+   ],
+   "text": [
+    {
+     "text": "「靜鐘會的第一條誓言：記得無聲之苦，故不敢輕言。」艾蓮諾輕撫鐘身，「這口鐘不敲，是在提醒我們：聲音是可以失去的。」"
+    },
+    {
+     "text": "「你讀過鐘上的經文了。」艾蓮諾點頭，「那你就明白了。」",
+     "when": {
+      "type": "discovered",
+      "kind": "lore",
+      "id": "lore.bell_order"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "type": "discover",
+     "kind": "lore",
+     "id": "lore.bell_order",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "hush",
+   "label": "靜默之年",
+   "keywords": [
+    "靜默",
+    "靜默之年",
+    "歷史",
+    "歌律帝國",
+    "唱詠師",
+    "過去"
+   ],
+   "text": [
+    {
+     "text": "艾蓮諾的手指收緊了。「我那時還是個孩子。我記得……我記得母親對著我拚命說話，嘴巴一張一闔，可是我什麼都聽不見。整整一年。」她低下頭，「然後我知道了，是我的祖父那一代人做的。所以我在這裡。」"
+    }
+   ],
+   "require": {
+    "type": "rel",
+    "npc": "npc.elenor",
+    "axis": "trust",
+    "gte": 10
+   },
+   "refusal": "「那是很久以前的事了。」艾蓮諾溫和地轉開了話題。",
+   "effects": [
+    {
+     "type": "discover",
+     "kind": "lore",
+     "id": "lore.hush",
+     "level": 1
+    },
+    {
+     "type": "rel",
+     "npc": "npc.elenor",
+     "axis": "intimacy",
+     "delta": 5
+    },
+    {
+     "type": "memory",
+     "npc": "npc.elenor",
+     "tag": "shared_hush",
+     "importance": 3,
+     "valence": 2,
+     "text": "聽她說了靜默之年的事"
+    }
+   ]
+  },
+  {
+   "id": "seren",
+   "label": "關於賽倫的執照",
+   "keywords": [
+    "賽倫",
+    "詩人",
+    "執照",
+    "吟遊詩人"
+   ],
+   "text": [
+    {
+     "text": "「賽倫？」艾蓮諾嘆了口氣，「我認識她很久了。她的執照三年前就過期了，因為她拒絕在續照時發誓『永不唱律』。」她頓了頓，「她不是壞人。她只是……還記得一些不該記得的旋律。」"
+    },
+    {
+     "text": "「你願意替她作保？」艾蓮諾看著你，「靜鐘會的規矩是，需要一位在鎮上有信用的人擔保。如果你願意，我可以重新核發她的執照。」",
+     "when": {
+      "type": "quest",
+      "id": "q.seren_song",
+      "state": "active",
+      "stage": "choice"
+     }
+    }
+   ],
+   "when": {
+    "type": "any",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.seren_song",
+      "state": "active"
+     },
+     {
+      "type": "eventSeen",
+      "id": "ev.tavern_seren_night"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "id": "vouch",
+     "label": "「我替她擔保。」",
+     "when": {
+      "type": "quest",
+      "id": "q.seren_song",
+      "state": "active",
+      "stage": "choice"
+     },
+     "require": {
+      "type": "rel",
+      "npc": "npc.elenor",
+      "axis": "trust",
+      "gte": 15
+     },
+     "lockedHint": "艾蓮諾還不夠信任你（信任 15 以上）。",
+     "result": {
+      "text": "艾蓮諾取出一張新的執照，蓋上鈴形火漆。「我把這份信任交給你，也交給她。」",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.seren_song",
+        "op": "stage",
+        "stage": "licensed"
+       },
+       {
+        "type": "rel",
+        "npc": "npc.elenor",
+        "axis": "trust",
+        "delta": 4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "elf_burden",
+   "label": "身為精靈的重量",
+   "keywords": [
+    "精靈",
+    "希爾瑟",
+    "歧視",
+    "偏見",
+    "同族"
+   ],
+   "text": [
+    {
+     "text": "艾蓮諾看了你很久。「你也感覺到了吧？人類看我們的眼神。」她輕聲說，「我不怪他們。但我希望你知道——你不需要為四百年前的事道歉。你只需要做你自己。」"
+    }
+   ],
+   "when": {
+    "type": "race",
+    "in": [
+     "race.elf"
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.elenor",
+     "axis": "intimacy",
+     "delta": 8
+    },
+    {
+     "type": "stress",
+     "delta": -10
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「這我不清楚。或許神殿的藏書裡有記載。」"
+  },
+  {
+   "text": "艾蓮諾想了想，輕輕搖頭。"
+  }
+ ],
+ "observe": [
+  {
+   "text": "艾蓮諾偶爾會微微側頭，像是在聽什麼別人聽不見的聲音。每次她這樣做，眉頭都會皺一下。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 5,
+  "trust": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.seren",
+   "axes": {
+    "affinity": 35,
+    "trust": 20,
+    "familiarity": 60
+   },
+   "label": "故人"
+  },
+  {
+   "npc": "npc.victor",
+   "axes": {
+    "respect": 30,
+    "trust": 20
+   },
+   "label": "衛兵隊長"
+  }
+ ],
+ "romanceable": false,
+ "shop": "shop.temple",
+ "sociability": 0.35
+}

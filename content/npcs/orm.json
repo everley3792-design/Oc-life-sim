@@ -1,0 +1,481 @@
+{
+ "id": "npc.orm",
+ "name": "奧姆",
+ "fullName": "奧姆・赫斯特",
+ "aliases": [
+  "奧姆",
+  "酒館老闆",
+  "老闆",
+  "赫斯特"
+ ],
+ "unknownName": "酒館老闆",
+ "age": 52,
+ "race": "race.human",
+ "gender": "男性",
+ "pronoun": "他",
+ "occupation": "醉鷺酒館老闆",
+ "appearance": "肩膀寬厚、肚子更寬的中年男人。灰白的鬍子修得很短，前臂上有一道燙傷的舊疤。說話的時候不太看人，手上永遠在擦杯子。",
+ "personality": [
+  "寡言",
+  "務實",
+  "護短",
+  "心軟但嘴硬"
+ ],
+ "voice": "句子短，常用「嗯」「哼」開頭。不說客套話，說出口的話都算數。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "醉鷺酒館的老闆，在白蘆渡開了二十多年的店。"
+  },
+  {
+   "familiarity": 15,
+   "text": "妻子十年前病逝，一個人把女兒莉拉帶大。嘴上嫌她吵，其實什麼都依她。"
+  },
+  {
+   "familiarity": 35,
+   "text": "赫斯特家祖上是守鈴人。奧姆小時候聽過祖母講守鈴塔的故事，但他一直以為那只是故事。"
+  },
+  {
+   "familiarity": 55,
+   "text": "前年冬天酒館差點撐不下去，他向河上的「黑鰻」借了一筆錢。這件事連莉拉都不知道。"
+  }
+ ],
+ "goals": [
+  "還清欠黑鰻的錢",
+  "讓莉拉留在白蘆渡",
+  "讓醉鷺再撐二十年"
+ ],
+ "secret": "向走私販「黑鰻」借了高利貸。",
+ "likes": [
+  "alcohol",
+  "meat",
+  "history",
+  "bell"
+ ],
+ "dislikes": [
+  "weather_storm",
+  "sweet"
+ ],
+ "loved": [
+  "item.old_coin",
+  "item.mead"
+ ],
+ "home": "loc.home_hest",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 6,
+   "location": "loc.home_hest",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "location": "loc.home_hest",
+   "activity": "吃早餐",
+   "available": true
+  },
+  {
+   "from": 7,
+   "to": 24,
+   "location": "loc.tavern",
+   "activity": "顧吧檯",
+   "available": true
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「嗯。」奧姆抬頭看了你一眼，繼續擦杯子。"
+  },
+  {
+   "text": "「來啦。喝什麼？」",
+   "when": {
+    "type": "rel",
+    "npc": "npc.orm",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "「又是你。」語氣裡有一點點像是歡迎的東西。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.orm",
+    "axis": "affinity",
+    "gte": 25
+   }
+  },
+  {
+   "text": "「這麼早？廚房還沒開火，要喝水自己倒。」",
+   "when": {
+    "type": "hour",
+    "from": 6,
+    "to": 9
+   }
+  },
+  {
+   "text": "「外面雨大，進來烤烤火。」奧姆朝壁爐努努嘴。",
+   "when": {
+    "type": "weather",
+    "in": [
+     "rain",
+     "storm"
+    ]
+   }
+  },
+  {
+   "text": "奧姆朝你點點頭，手邊的杯子擦得比平常用力。「……莉拉的事，謝了。」",
+   "when": {
+    "type": "quest",
+    "id": "q.lila_dream",
+    "state": "completed"
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「今年的麥子長得慢。麥子慢，麥酒就貴。麥酒貴，客人就少。」他嘆了口氣，「這就是做生意。」"
+  },
+  {
+   "text": "「我家莉拉？整天想往外跑。外面有什麼好的，外面又不會幫你洗碗。」"
+  },
+  {
+   "text": "「你問壁爐？那東西比我爺爺的爺爺還老。我只負責別讓它熄掉。」"
+  },
+  {
+   "text": "「鈴花祭快到了。到時候整個鎮的人都會擠進來，你最好早點訂位子。」",
+   "when": {
+    "type": "season",
+    "in": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "text": "「下雨天好。下雨天，渡船夫都進來喝酒。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "rain",
+     "drizzle",
+     "storm"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "lodging",
+   "label": "租房間",
+   "keywords": [
+    "房間",
+    "住",
+    "租",
+    "過夜",
+    "住宿",
+    "客房",
+    "睡"
+   ],
+   "text": [
+    {
+     "text": "「樓上的客房，一晚四十銅，含熱水。要住多久？」"
+    }
+   ],
+   "choices": [
+    {
+     "id": "one",
+     "label": "租一晚（40 銅）",
+     "require": {
+      "type": "money",
+      "gte": 40
+     },
+     "lockedHint": "需要 40 銅。",
+     "result": {
+      "text": "奧姆收下錢，把鑰匙推過來。「別在房裡生火。」",
+      "effects": [
+       {
+        "type": "money",
+        "delta": -40
+       },
+       {
+        "type": "lodging",
+        "location": "loc.tavern_room",
+        "nights": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "week",
+     "label": "租七晚（240 銅，打個折）",
+     "require": {
+      "type": "money",
+      "gte": 240
+     },
+     "lockedHint": "需要 240 銅。",
+     "result": {
+      "text": "奧姆數了數錢，難得地點了點頭。「住久一點好。安靜的客人我喜歡。」",
+      "effects": [
+       {
+        "type": "money",
+        "delta": -240
+       },
+       {
+        "type": "lodging",
+        "location": "loc.tavern_room",
+        "nights": 7
+       },
+       {
+        "type": "rel",
+        "npc": "npc.orm",
+        "axis": "affinity",
+        "delta": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "no",
+     "label": "先不用",
+     "result": {
+      "text": "「嗯。想好了再說。」"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rumors",
+   "label": "最近有什麼怪事嗎？",
+   "keywords": [
+    "怪事",
+    "奇怪",
+    "陌生人",
+    "訪客",
+    "最近",
+    "傳聞",
+    "消息",
+    "八卦",
+    "可疑"
+   ],
+   "text": [
+    {
+     "text": "奧姆的手停了一下。「怪事？……最近晚上，渡口那邊常有船沒點燈就靠岸。還有，有個精靈詩人住進來了，每天晚上在這裡唱歌。唱得是好聽，就是衛兵隊長一直盯著她。」他壓低聲音，「還有啊，林子裡的鈴，最近有人說半夜會自己響。我是不信啦。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "heard_rumors",
+     "value": true
+    },
+    {
+     "type": "rel",
+     "npc": "npc.orm",
+     "axis": "familiarity",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "id": "ruins",
+   "label": "古代遺跡",
+   "keywords": [
+    "遺跡",
+    "古代",
+    "塔",
+    "瞭望塔",
+    "守鈴塔",
+    "廢墟",
+    "北邊"
+   ],
+   "text": [
+    {
+     "text": "「遺跡？你說北邊那座破塔？」奧姆皺眉，「我祖母說那是守鈴塔，以前有人住在上面，專門敲鐘的。小孩子別去，大人也別去。那裡安靜得不對勁。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "knows_watchtower",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "hest_legacy",
+   "label": "塔門上的赫斯特",
+   "keywords": [
+    "赫斯特",
+    "祖先",
+    "守鈴人",
+    "艾茵"
+   ],
+   "text": [
+    {
+     "text": "奧姆從吧檯底下拿出一捆麻繩，放在你面前。「我祖母說過，赫斯特家以前是守鈴人。我以為那是老人家編的。如果你要上那座塔，用得著。……替我看看它。」"
+    }
+   ],
+   "when": {
+    "type": "flag",
+    "id": "tower_hest_clue"
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.rope",
+     "delta": 1
+    },
+    {
+     "type": "rel",
+     "npc": "npc.orm",
+     "axis": "trust",
+     "delta": 8
+    },
+    {
+     "type": "memory",
+     "npc": "npc.orm",
+     "tag": "told_hest_legacy",
+     "importance": 3,
+     "valence": 3,
+     "text": "告訴他赫斯特家是守鈴人"
+    }
+   ]
+  },
+  {
+   "id": "lila",
+   "label": "你女兒",
+   "keywords": [
+    "女兒",
+    "莉拉",
+    "家人",
+    "孩子"
+   ],
+   "text": [
+    {
+     "text": "「莉拉？」奧姆哼了一聲，「她想去當冒險者。冒險者！你知道冒險者是什麼嗎？就是沒有房租要付的流浪漢。」他把杯子擦得吱吱響，「……她媽媽以前也這樣。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.orm",
+     "axis": "familiarity",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "id": "debt",
+   "label": "你看起來心事重重",
+   "keywords": [
+    "心事",
+    "煩惱",
+    "擔心",
+    "錢",
+    "債",
+    "黑鰻",
+    "借錢"
+   ],
+   "text": [
+    {
+     "text": "奧姆盯著你看了很久，終於放下杯子。「……前年冬天，酒館的屋頂垮了一半。我沒錢修，就跟河上一個叫『黑鰻』的人借了五銀。利滾利，現在要還十二銀。他這個月底要來收。」他壓低聲音，「別讓莉拉知道。」"
+    }
+   ],
+   "require": {
+    "type": "rel",
+    "npc": "npc.orm",
+    "axis": "trust",
+    "gte": 20
+   },
+   "refusal": "「沒事。做你的事去。」奧姆轉過身去擦酒桶。",
+   "once": true,
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.orm_debt",
+     "op": "start"
+    },
+    {
+     "type": "flag",
+     "id": "knows_orm_debt",
+     "value": true
+    },
+    {
+     "type": "memory",
+     "npc": "npc.orm",
+     "tag": "confided_debt",
+     "importance": 3,
+     "valence": 2,
+     "text": "跟你說了欠債的事"
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "label": "有沒有工作可做？",
+   "keywords": [
+    "工作",
+    "打工",
+    "缺人",
+    "賺錢",
+    "幫忙"
+   ],
+   "text": [
+    {
+     "text": "「廚房缺人洗碗、端盤子。中午或晚上來，做滿四小時，三十銅加一頓飯。手腳不乾淨的別來。」"
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「不知道。我只管賣酒。」"
+  },
+  {
+   "text": "奧姆聳聳肩。「這你得問別人。」"
+  }
+ ],
+ "observe": [
+  {
+   "text": "奧姆擦杯子的動作很規律，但每隔一陣子，他就會往門口看一眼，像是在等什麼人——或者在怕什麼人。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 0,
+  "trust": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.lila",
+   "axes": {
+    "affinity": 85,
+    "trust": 70,
+    "intimacy": 80,
+    "dependence": 40
+   },
+   "label": "女兒"
+  },
+  {
+   "npc": "npc.freya",
+   "axes": {
+    "affinity": 40,
+    "trust": 50,
+    "familiarity": 80
+   },
+   "label": "老朋友"
+  },
+  {
+   "npc": "npc.victor",
+   "axes": {
+    "respect": 40,
+    "trust": 30
+   },
+   "label": "老客人"
+  }
+ ],
+ "romanceable": false,
+ "shop": "shop.tavern",
+ "sociability": 0.3
+}

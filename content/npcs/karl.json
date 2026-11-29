@@ -1,0 +1,372 @@
+{
+ "id": "npc.karl",
+ "name": "卡爾",
+ "fullName": "卡爾・灰鬃",
+ "aliases": [
+  "卡爾",
+  "獵人",
+  "灰鬃",
+  "狼人"
+ ],
+ "unknownName": "狼耳獵人",
+ "age": 41,
+ "race": "race.fenn",
+ "gender": "男性",
+ "pronoun": "他",
+ "occupation": "獵人",
+ "appearance": "狼系芬族，灰色的毛髮夾雜著幾縷白。一隻耳朵上有道深深的缺口。身材高大，穿著自己鞣製的皮衣，身上有松脂和煙燻的味道。",
+ "personality": [
+  "沉默",
+  "警覺",
+  "重視領域",
+  "外冷內熱"
+ ],
+ "voice": "說話簡短，常常只用一兩個字回答。真正在意的事情，他會說兩遍。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "住在林緣小屋的獵人，賣毛皮和獸肉給鎮上。"
+  },
+  {
+   "familiarity": 20,
+   "text": "十年前，他的狼群——芬族的家人——在一次雪崩中全部喪生。他一個人來到霧鈴森林。"
+  },
+  {
+   "familiarity": 40,
+   "text": "他知道希瑪喜歡他。他不知道該怎麼辦，所以每次送貨都假裝沒看見。"
+  }
+ ],
+ "goals": [
+  "趕走搗亂陷阱的霧狼",
+  "不要再失去任何人"
+ ],
+ "likes": [
+  "meat",
+  "pelt",
+  "weather_fog"
+ ],
+ "dislikes": [
+  "alcohol",
+  "weather_clear",
+  "sweet"
+ ],
+ "loved": [
+  "item.dried_rations",
+  "item.wolf_pelt"
+ ],
+ "home": "loc.hunter_cabin",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 5,
+   "location": "loc.hunter_cabin",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 5,
+   "to": 12,
+   "location": "loc.forest_edge",
+   "activity": "巡查陷阱",
+   "available": true
+  },
+  {
+   "from": 9,
+   "to": 13,
+   "location": "loc.market",
+   "activity": "賣毛皮",
+   "available": true,
+   "days": [
+    2
+   ]
+  },
+  {
+   "from": 12,
+   "to": 16,
+   "location": "loc.bell_grove",
+   "activity": "狩獵",
+   "available": true
+  },
+  {
+   "from": 16,
+   "to": 22,
+   "location": "loc.hunter_cabin",
+   "activity": "處理獵物",
+   "available": true
+  },
+  {
+   "from": 22,
+   "to": 24,
+   "location": "loc.hunter_cabin",
+   "activity": "睡覺",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "卡爾抬起頭，鼻子動了動。「……城裡人。」"
+  },
+  {
+   "text": "「你。」卡爾點頭。對他來說，這已經是熱情的招呼了。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.karl",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "卡爾湊近聞了聞你的手腕，喉嚨裡發出一聲低低的、滿意的咕嚕聲。「同族。」",
+   "when": {
+    "type": "race",
+    "in": [
+     "race.fenn"
+    ]
+   }
+  },
+  {
+   "text": "「你身上有弓弦的味道。」卡爾打量你，「獵人？」",
+   "when": {
+    "type": "class",
+    "in": [
+     "class.ranger"
+    ]
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「霧天好。霧天，獵物聞不到我。」"
+  },
+  {
+   "text": "「鎮上太吵。鈴、人、狗。都太吵。」"
+  },
+  {
+   "text": "「……希瑪？她的藥很好。」他別過頭，「就這樣。」"
+  },
+  {
+   "text": "「晴天的林子什麼都看得清楚。獵物看我也看得清楚。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "clear"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "wolves",
+   "label": "陷阱被破壞的事",
+   "keywords": [
+    "陷阱",
+    "狼",
+    "霧狼",
+    "灰狼"
+   ],
+   "text": [
+    {
+     "text": "卡爾的耳朵往後一貼。「霧狼。兩隻，也許三隻。從北邊下來的。以前牠們不會靠這麼近。」他看著北方，「森林深處有什麼東西讓牠們害怕。害怕的狼，最危險。」他頓了頓，「幫我把牠們趕走。殺了也行，趕走更好。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.karl_wolves",
+     "op": "start"
+    }
+   ]
+  },
+  {
+   "id": "wolves_done",
+   "label": "狼的事解決了",
+   "keywords": [
+    "狼",
+    "解決",
+    "趕走"
+   ],
+   "text": [
+    {
+     "text": "卡爾聽完，沉默地點點頭。過了一會兒，他從牆上取下一張鞣好的狐皮，塞到你手裡。「謝禮。」他頓了頓，「……謝謝。」他說了兩遍。"
+    }
+   ],
+   "when": {
+    "type": "quest",
+    "id": "q.karl_wolves",
+    "state": "active",
+    "stage": "report"
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.karl_wolves",
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "id": "hunting",
+   "label": "打獵的技巧",
+   "keywords": [
+    "打獵",
+    "狩獵",
+    "技巧",
+    "追蹤",
+    "弓"
+   ],
+   "text": [
+    {
+     "text": "「風要從獵物那邊吹過來。腳要踩在苔蘚上，不要踩落葉。」卡爾盯著你，「最重要的：不要拿超過你需要的。森林會記得。」"
+    },
+    {
+     "text": "卡爾點點頭，像是認可了什麼。「你知道怎麼拿弓。好。」他從牆上取下一束箭羽給你看，講了很久箭羽的角度。",
+     "when": {
+      "type": "class",
+      "in": [
+       "class.ranger"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "type": "xp",
+     "skill": "skill.tracking",
+     "amount": 10
+    },
+    {
+     "type": "xp",
+     "skill": "skill.survival",
+     "amount": 6
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "forest",
+   "label": "霧鈴森林",
+   "keywords": [
+    "森林",
+    "鈴木",
+    "北邊",
+    "塔",
+    "深處"
+   ],
+   "text": [
+    {
+     "text": "「鈴木深處再往北，有一座塔。」卡爾的聲音低了下來，「最近那邊太安靜了。鳥不叫。我的狗走到那邊就不肯再往前。」他看著你，「那裡有東西。不是動物。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "knows_watchtower",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "label": "你的狼群",
+   "keywords": [
+    "家人",
+    "狼群",
+    "過去",
+    "雪崩"
+   ],
+   "text": [
+    {
+     "text": "卡爾沉默了很久。久到你以為他不會回答。「……雪崩。十年前。七個人。」他看著自己的手，「我在山下打獵。回去的時候，什麼都沒了。」他站起來，背對著你，「不要可憐我。」"
+    }
+   ],
+   "require": {
+    "type": "rel",
+    "npc": "npc.karl",
+    "axis": "trust",
+    "gte": 20
+   },
+   "refusal": "卡爾的耳朵貼平了。他沒有回答。",
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.karl",
+     "axis": "intimacy",
+     "delta": 10
+    },
+    {
+     "type": "memory",
+     "npc": "npc.karl",
+     "tag": "told_pack",
+     "importance": 4,
+     "valence": 2,
+     "text": "跟你說了狼群的事"
+    }
+   ]
+  },
+  {
+   "id": "sima",
+   "label": "希瑪",
+   "keywords": [
+    "希瑪",
+    "藥草師"
+   ],
+   "text": [
+    {
+     "text": "卡爾的尾巴僵了一下。「……她很吵。」停頓。「她的藥很好。」又停頓。「她做的安神茶，我都留著。」他說完就後悔了，耳朵貼得平平的。"
+    }
+   ],
+   "when": {
+    "type": "rel",
+    "npc": "npc.karl",
+    "axis": "familiarity",
+    "gte": 20
+   },
+   "effects": [
+    {
+     "type": "flag",
+     "id": "karl_likes_sima",
+     "value": true
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「不知道。」"
+  },
+  {
+   "text": "卡爾聳聳肩。"
+  }
+ ],
+ "observe": [
+  {
+   "text": "卡爾坐著的時候，耳朵也一直在轉，捕捉著森林裡每一個細微的聲音。"
+  }
+ ],
+ "playerRel": {
+  "trust": -5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.sima",
+   "axes": {
+    "affinity": 50,
+    "romance": 35,
+    "familiarity": 50
+   },
+   "label": "說不出口的人"
+  },
+  {
+   "npc": "npc.victor",
+   "axes": {
+    "trust": -15
+   },
+   "label": "多管閒事的衛兵"
+  }
+ ],
+ "romanceable": true,
+ "shop": "shop.karl",
+ "sociability": 0.15
+}

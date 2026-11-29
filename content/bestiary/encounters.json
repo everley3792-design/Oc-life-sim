@@ -1,0 +1,361 @@
+[
+ {
+  "id": "enc.mist_wolves",
+  "name": "林緣的霧狼",
+  "enemies": [
+   {
+    "creature": "cr.mist_wolf",
+    "count": 2
+   }
+  ],
+  "intro": "兩道灰白色的影子從霧裡走出來，壓低身體、齜著牙，繞著{我}慢慢轉圈。",
+  "environment": [
+   {
+    "id": "torch",
+    "label": "揮動火把逼退牠們",
+    "ability": "wis",
+    "skill": "skill.survival",
+    "dc": 11,
+    "success": "火光在霧裡劃出一道弧線，兩頭狼同時往後一縮，夾起了尾巴！",
+    "failure": "火把在潮濕的空氣裡只冒煙不起火。",
+    "enemyStatus": {
+     "id": "slowed",
+     "turns": 2
+    },
+    "damage": "1d4",
+    "damageType": "fire"
+   },
+   {
+    "id": "tree",
+    "label": "退到大樹邊，背靠樹幹",
+    "ability": "dex",
+    "skill": "skill.tactics",
+    "dc": 10,
+    "success": "背後有了樹幹，狼群無法再繞到身後。牠們煩躁地低吼。",
+    "failure": "{我}被樹根絆了一下，差點摔倒。",
+    "enemyStatus": {
+     "id": "marked",
+     "turns": 2
+    }
+   }
+  ],
+  "fleeDc": 13,
+  "negotiate": {
+   "ability": "wis",
+   "skill": "skill.animals",
+   "dc": 15,
+   "success": "{我}慢慢蹲低，避開牠們的眼睛，發出低沉平穩的聲音。領頭的狼豎起耳朵，猶豫了一下——然後轉身走進了霧裡。",
+   "failure": "狼群對{我}的聲音毫無反應，反而更緊張了。"
+  },
+  "victory": {
+   "text": "最後一頭狼夾著尾巴逃進霧裡。林緣安靜了下來。",
+   "effects": [
+    {
+     "type": "flag",
+     "id": "wolves_driven",
+     "value": true
+    }
+   ]
+  },
+  "defeat": {
+   "text": "狼的牙齒咬進{我的}手臂，眼前一黑……醒來時，{我}躺在卡爾的小屋裡，傷口已經包紮好了。「笨蛋。」卡爾說，「下次帶火。」",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.hunter_cabin"
+    },
+    {
+     "type": "vital",
+     "id": "hp",
+     "delta": 5
+    },
+    {
+     "type": "stress",
+     "delta": 15
+    },
+    {
+     "type": "rel",
+     "npc": "npc.karl",
+     "axis": "familiarity",
+     "delta": 5
+    }
+   ]
+  },
+  "fled": {
+   "text": "{我}轉身就跑，一路跑出林子才敢回頭。霧裡沒有東西追來。",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.forest_edge"
+    },
+    {
+     "type": "stress",
+     "delta": 8
+    }
+   ]
+  },
+  "negotiated": {
+   "text": "狼群走了。{我}的心臟還在狂跳，但林緣的霧慢慢散開了。",
+   "effects": [
+    {
+     "type": "flag",
+     "id": "wolves_driven",
+     "value": true
+    },
+    {
+     "type": "xp",
+     "skill": "skill.animals",
+     "amount": 15
+    }
+   ]
+  }
+ },
+ {
+  "id": "enc.thorn_rats",
+  "name": "刺尾鼠群",
+  "enemies": [
+   {
+    "creature": "cr.thorntail_rat",
+    "count": 3
+   }
+  ],
+  "intro": "草叢裡響起一陣窸窸窣窣——三隻貓那麼大的老鼠竄了出來，尾巴上的倒刺豎得筆直。",
+  "environment": [
+   {
+    "id": "stomp",
+    "label": "大吼一聲、用力跺腳",
+    "ability": "cha",
+    "skill": "skill.intimidation",
+    "dc": 10,
+    "success": "鼠群被嚇得一哄而散，有一隻撞到了另一隻身上。",
+    "failure": "牠們只是愣了一下。",
+    "enemyStatus": {
+     "id": "stunned",
+     "turns": 1
+    }
+   }
+  ],
+  "fleeDc": 9,
+  "victory": {
+   "text": "鼠群四散奔逃，草叢裡又恢復了安靜。"
+  },
+  "defeat": {
+   "text": "{我}被咬得遍體鱗傷，只好狼狽地逃回林緣。",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.forest_edge"
+    },
+    {
+     "type": "vital",
+     "id": "hp",
+     "delta": 3
+    }
+   ]
+  },
+  "fled": {
+   "text": "{我}跳過一根倒木，把鼠群甩在了後面。"
+  }
+ },
+ {
+  "id": "enc.hush_beast",
+  "name": "守鈴塔的啞獸",
+  "enemies": [
+   {
+    "creature": "cr.hush_beast",
+    "count": 1
+   }
+  ],
+  "intro": "石台上的影子動了。一團沒有形狀的黑暗從裂開的守鈴下浮起來，四周的聲音一下子全部消失了。{我}聽不見自己的心跳。",
+  "environment": [
+   {
+    "id": "ring_bell",
+    "label": "用力敲打裂開的守鈴",
+    "ability": "str",
+    "dc": 12,
+    "success": "噹——！破裂的鐘聲沙啞而刺耳，但啞獸猛地一縮，像被燙到了。",
+    "failure": "{我}的手打在鐘上，卻一點聲音也沒有發出來。",
+    "damage": "2d6",
+    "damageType": "holy",
+    "enemyStatus": {
+     "id": "stunned",
+     "turns": 1
+    }
+   },
+   {
+    "id": "burn_moss",
+    "label": "點燃塔基的火晶苔",
+    "ability": "int",
+    "skill": "skill.survival",
+    "dc": 12,
+    "success": "火晶苔轟地燒了起來，熾熱的紅光把黑暗逼退了一大片！",
+    "failure": "苔蘚太潮濕，點不著。",
+    "damage": "2d4",
+    "damageType": "fire",
+    "enemyStatus": {
+     "id": "burning",
+     "turns": 2
+    }
+   }
+  ],
+  "fleeDc": 14,
+  "victory": {
+   "text": "黑暗像一團被吹散的煙，在空氣裡慢慢淡去。聲音一點一點回來了：風聲、樹葉聲、遠處的鳥叫。石台上留下了一顆灰色的結晶，還有守鈴旁邊一塊剝落的碎片。",
+   "effects": [
+    {
+     "type": "flag",
+     "id": "hush_beast_defeated",
+     "value": true
+    },
+    {
+     "type": "flag",
+     "id": "hush_beast_present",
+     "value": false
+    },
+    {
+     "type": "item",
+     "id": "item.bell_shard",
+     "delta": 1
+    },
+    {
+     "type": "quest",
+     "id": "q.bells",
+     "op": "stage",
+     "stage": "shard"
+    }
+   ]
+  },
+  "defeat": {
+   "text": "黑暗包住了{我}。什麼都聽不見，什麼都看不見……醒來時，{我}躺在鈴木深處的苔蘚上，耳朵裡嗡嗡作響。",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.bell_grove"
+    },
+    {
+     "type": "status",
+     "id": "hush_touched",
+     "hours": 24
+    },
+    {
+     "type": "stress",
+     "delta": 20
+    }
+   ]
+  },
+  "fled": {
+   "text": "{我}頭也不回地衝下小丘。直到重新聽見自己的腳步聲，才敢停下來喘氣。",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.bell_grove"
+    },
+    {
+     "type": "status",
+     "id": "hush_touched",
+     "hours": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "enc.smugglers",
+  "name": "渡口的打手",
+  "enemies": [
+   {
+    "creature": "cr.smuggler",
+    "count": 2
+   }
+  ],
+  "intro": "兩個穿黑衣的男人從貨箱後面走出來，手裡拎著短棍。「看到不該看的東西了吧？」",
+  "environment": [
+   {
+    "id": "crates",
+    "label": "推倒貨箱",
+    "ability": "str",
+    "skill": "skill.tactics",
+    "dc": 12,
+    "success": "貨箱轟隆倒下，把其中一個人壓在了底下。",
+    "failure": "貨箱太重了，紋風不動。",
+    "damage": "1d8",
+    "damageType": "blunt",
+    "enemyStatus": {
+     "id": "stunned",
+     "turns": 1
+    }
+   },
+   {
+    "id": "shout",
+    "label": "大喊叫衛兵",
+    "ability": "cha",
+    "dc": 10,
+    "success": "「衛兵！渡口有人鬧事！」遠處傳來哨音，兩個打手明顯慌了。",
+    "failure": "風把{我的}聲音吹散了。",
+    "enemyStatus": {
+     "id": "slowed",
+     "turns": 3
+    }
+   }
+  ],
+  "fleeDc": 11,
+  "negotiate": {
+   "ability": "cha",
+   "skill": "skill.intimidation",
+   "dc": 14,
+   "success": "「衛兵隊長已經知道你們的事了。現在走，還來得及。」兩個人對看一眼，扔下東西就跑了——連帳本都忘了拿。",
+   "failure": "「少唬人了。」他們冷笑著逼近。"
+  },
+  "victory": {
+   "text": "兩個打手一瘸一拐地逃進夜色裡。地上掉著一本油皮小本子。",
+   "effects": [
+    {
+     "type": "flag",
+     "id": "smugglers_beaten",
+     "value": true
+    },
+    {
+     "type": "item",
+     "id": "item.smuggler_ledger",
+     "delta": 1
+    }
+   ]
+  },
+  "defeat": {
+   "text": "短棍打在{我的}後腦。醒來時，{我}躺在渡口的木棧道上，錢袋輕了一些。",
+   "effects": [
+    {
+     "type": "money",
+     "delta": -20
+    },
+    {
+     "type": "vital",
+     "id": "hp",
+     "delta": 3
+    },
+    {
+     "type": "stress",
+     "delta": 15
+    }
+   ]
+  },
+  "fled": {
+   "text": "{我}跳下棧道，沿著河岸跑回了鎮上。",
+   "effects": [
+    {
+     "type": "move",
+     "location": "loc.market"
+    }
+   ]
+  },
+  "negotiated": {
+   "text": "渡口恢復了寂靜。打手們留下的貨箱旁，躺著一本油皮小本子。",
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.smuggler_ledger",
+     "delta": 1
+    }
+   ]
+  }
+ }
+]

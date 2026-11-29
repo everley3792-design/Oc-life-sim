@@ -1,0 +1,1348 @@
+[
+ {
+  "id": "item.bread",
+  "name": "麵包",
+  "aliases": [
+   "黑麥麵包",
+   "麵包"
+  ],
+  "category": "food",
+  "description": "芙蕾雅攤上的黑麥麵包，外皮硬、裡面軟，越嚼越香。",
+  "value": 4,
+  "tags": [
+   "bread",
+   "food"
+  ],
+  "use": {
+   "verb": "吃了",
+   "text": "{我}撕下一大塊麵包，慢慢嚼著。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "hunger",
+     "delta": 22
+    }
+   ],
+   "minutes": 10,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.apple",
+  "name": "蘋果",
+  "aliases": [
+   "蘋果"
+  ],
+  "category": "food",
+  "description": "上游果園的紅蘋果，有點酸。",
+  "value": 3,
+  "tags": [
+   "fruit",
+   "sweet",
+   "food"
+  ],
+  "use": {
+   "verb": "吃了",
+   "text": "清脆的一口，酸甜的汁水在嘴裡散開。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "hunger",
+     "delta": 8
+    },
+    {
+     "type": "need",
+     "id": "thirst",
+     "delta": 8
+    }
+   ],
+   "minutes": 5,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.stew",
+  "name": "鷺鍋燉菜",
+  "aliases": [
+   "燉菜",
+   "燉肉",
+   "熱食"
+  ],
+  "category": "food",
+  "description": "醉鷺酒館的招牌，根莖、豆子和一點燻肉燉到入口即化。",
+  "value": 12,
+  "tags": [
+   "meat",
+   "food",
+   "hot"
+  ],
+  "use": {
+   "verb": "吃了",
+   "text": "熱騰騰的燉菜下肚，從胃暖到指尖。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "hunger",
+     "delta": 45
+    },
+    {
+     "type": "need",
+     "id": "comfort",
+     "delta": 10
+    },
+    {
+     "type": "status",
+     "id": "well_fed",
+     "hours": 4
+    }
+   ],
+   "minutes": 20,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.meat_pie",
+  "name": "肉派",
+  "aliases": [
+   "派",
+   "肉派"
+  ],
+  "category": "food",
+  "description": "酥皮裡包著胡椒調味的碎肉，可以帶著走。",
+  "value": 14,
+  "tags": [
+   "meat",
+   "food"
+  ],
+  "use": {
+   "verb": "吃了",
+   "text": "{我}咬開酥皮，肉汁差點滴到衣服上。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "hunger",
+     "delta": 38
+    }
+   ],
+   "minutes": 10,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.grilled_fish",
+  "name": "烤魚",
+  "aliases": [
+   "烤魚"
+  ],
+  "category": "food",
+  "description": "撒了粗鹽烤得焦香的河魚。",
+  "value": 10,
+  "tags": [
+   "fish",
+   "food",
+   "hot"
+  ],
+  "use": {
+   "verb": "吃了",
+   "text": "魚皮焦脆，魚肉雪白。{我}連骨頭邊的肉都啃得乾乾淨淨。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "hunger",
+     "delta": 30
+    }
+   ],
+   "minutes": 15,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.honey_cake",
+  "name": "蜂蜜蛋糕",
+  "aliases": [
+   "蛋糕",
+   "蜂蜜糕"
+  ],
+  "category": "food",
+  "description": "厚實的蛋糕淋上蘆谷蜂蜜。甜得讓人想瞇起眼睛。",
+  "value": 15,
+  "tags": [
+   "sweet",
+   "food"
+  ],
+  "use": {
+   "verb": "吃了",
+   "text": "蜂蜜的甜味在舌尖化開，{我}整個人都放鬆了下來。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "hunger",
+     "delta": 18
+    },
+    {
+     "type": "need",
+     "id": "fun",
+     "delta": 10
+    },
+    {
+     "type": "stress",
+     "delta": -6
+    }
+   ],
+   "minutes": 10,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.dried_rations",
+  "name": "旅行乾糧",
+  "aliases": [
+   "乾糧",
+   "肉乾"
+  ],
+  "category": "food",
+  "description": "硬邦邦的肉乾與烤麥餅，不好吃，但放一個月也不會壞。",
+  "value": 8,
+  "tags": [
+   "food"
+  ],
+  "use": {
+   "verb": "吃了",
+   "text": "{我}啃著乾糧，嚼到下巴發痠。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "hunger",
+     "delta": 28
+    },
+    {
+     "type": "need",
+     "id": "thirst",
+     "delta": -5
+    }
+   ],
+   "minutes": 10,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.ale",
+  "name": "麥酒",
+  "aliases": [
+   "啤酒",
+   "麥酒",
+   "一杯酒"
+  ],
+  "category": "drink",
+  "description": "醉鷺酒館自釀的淡麥酒。",
+  "value": 6,
+  "tags": [
+   "alcohol",
+   "drink"
+  ],
+  "use": {
+   "verb": "喝了",
+   "text": "冰涼的麥酒滑下喉嚨。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "thirst",
+     "delta": 25
+    },
+    {
+     "type": "need",
+     "id": "fun",
+     "delta": 8
+    },
+    {
+     "type": "status",
+     "id": "tipsy",
+     "hours": 2
+    }
+   ],
+   "minutes": 15,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.mead",
+  "name": "蜂蜜酒",
+  "aliases": [
+   "蜜酒"
+  ],
+  "category": "drink",
+  "description": "琥珀色的蜂蜜酒，入口甜，後勁不小。",
+  "value": 14,
+  "tags": [
+   "alcohol",
+   "sweet",
+   "drink"
+  ],
+  "use": {
+   "verb": "喝了",
+   "text": "甜而烈的蜂蜜酒在胸口燒出一團暖意。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "thirst",
+     "delta": 18
+    },
+    {
+     "type": "need",
+     "id": "fun",
+     "delta": 14
+    },
+    {
+     "type": "need",
+     "id": "comfort",
+     "delta": 8
+    },
+    {
+     "type": "status",
+     "id": "tipsy",
+     "hours": 3
+    }
+   ],
+   "minutes": 15,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.herb_tea",
+  "name": "安神茶",
+  "aliases": [
+   "茶",
+   "花草茶",
+   "安神茶"
+  ],
+  "category": "drink",
+  "description": "希瑪調配的花草茶，有安神葉和一點薄荷。",
+  "value": 10,
+  "tags": [
+   "tea",
+   "drink",
+   "herb"
+  ],
+  "use": {
+   "verb": "喝了",
+   "text": "溫熱的茶香讓緊繃的肩膀一點一點鬆開。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "thirst",
+     "delta": 25
+    },
+    {
+     "type": "stress",
+     "delta": -12
+    }
+   ],
+   "minutes": 10,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.tea_leaves",
+  "name": "王都茶葉",
+  "aliases": [
+   "茶葉"
+  ],
+  "category": "ingredient",
+  "description": "從王都帶來的烘焙茶葉，在鄉下可是稀罕東西。",
+  "value": 12,
+  "tags": [
+   "tea"
+  ]
+ },
+ {
+  "id": "item.reed_carp",
+  "name": "蘆影鯽",
+  "aliases": [
+   "鯽魚",
+   "小魚"
+  ],
+  "category": "fish",
+  "description": "躲在蘆葦根部的小魚，刺多，但煮湯很鮮。",
+  "value": 5,
+  "tags": [
+   "fish"
+  ]
+ },
+ {
+  "id": "item.mud_catfish",
+  "name": "泥鬚鯰",
+  "aliases": [
+   "鯰魚"
+  ],
+  "category": "fish",
+  "description": "長著四根長鬚的鯰魚，傍晚最愛咬鉤。",
+  "value": 12,
+  "tags": [
+   "fish"
+  ]
+ },
+ {
+  "id": "item.silver_trout",
+  "name": "銀鱗鱒",
+  "aliases": [
+   "鱒魚",
+   "銀鱒"
+  ],
+  "category": "fish",
+  "description": "緹恩河上游的鱒魚，鱗片在陽光下像碎銀。",
+  "value": 18,
+  "tags": [
+   "fish"
+  ]
+ },
+ {
+  "id": "item.mist_eel",
+  "name": "霧鰻",
+  "aliases": [
+   "鰻魚",
+   "霧鰻"
+  ],
+  "category": "fish",
+  "description": "只在起霧的清晨出現的半透明鰻魚。據說吃了能在夢裡聽見很遠的聲音。",
+  "value": 60,
+  "tags": [
+   "fish",
+   "rare"
+  ]
+ },
+ {
+  "id": "item.bellweed",
+  "name": "鈴草",
+  "aliases": [
+   "鈴草",
+   "鈴鐺草"
+  ],
+  "category": "herb",
+  "description": "花苞形狀像小鈴鐺的藥草。風吹過時，會發出極細的沙沙聲。",
+  "value": 8,
+  "tags": [
+   "herb",
+   "flower"
+  ]
+ },
+ {
+  "id": "item.fire_moss",
+  "name": "火晶苔",
+  "aliases": [
+   "火苔",
+   "火晶苔"
+  ],
+  "category": "material",
+  "description": "長在背陽岩縫裡的苔蘚，摸起來是溫的。鐵匠拿它來讓爐火燒得更穩。",
+  "value": 15,
+  "tags": [
+   "herb",
+   "metal"
+  ]
+ },
+ {
+  "id": "item.calmleaf",
+  "name": "安神葉",
+  "aliases": [
+   "安神葉"
+  ],
+  "category": "herb",
+  "description": "葉背有銀色細毛的草，揉碎了有淡淡的清香。",
+  "value": 6,
+  "tags": [
+   "herb"
+  ]
+ },
+ {
+  "id": "item.bitterroot",
+  "name": "苦根",
+  "aliases": [
+   "苦根"
+  ],
+  "category": "herb",
+  "description": "又苦又澀的根，是很多藥的底。",
+  "value": 5,
+  "tags": [
+   "herb"
+  ]
+ },
+ {
+  "id": "item.lantern_cap",
+  "name": "燈菇",
+  "aliases": [
+   "燈菇",
+   "蘑菇",
+   "菇"
+  ],
+  "category": "ingredient",
+  "description": "傘蓋會在夜裡微微發光的菇。可以吃，烤過之後有堅果味。",
+  "value": 9,
+  "tags": [
+   "mushroom",
+   "food"
+  ]
+ },
+ {
+  "id": "item.dry_branch",
+  "name": "枯枝",
+  "aliases": [
+   "樹枝",
+   "柴",
+   "枯枝"
+  ],
+  "category": "material",
+  "description": "一捆乾燥的枯枝。",
+  "value": 2,
+  "tags": [
+   "wood"
+  ]
+ },
+ {
+  "id": "item.wildflower",
+  "name": "野花",
+  "aliases": [
+   "花",
+   "野花",
+   "花束"
+  ],
+  "category": "gift",
+  "description": "林緣隨手可摘的小花，淡紫與鵝黃。",
+  "value": 3,
+  "tags": [
+   "flower"
+  ]
+ },
+ {
+  "id": "item.wolf_pelt",
+  "name": "霧狼皮",
+  "aliases": [
+   "狼皮",
+   "毛皮"
+  ],
+  "category": "material",
+  "description": "灰白色的厚毛皮，摸起來帶著潮氣。",
+  "value": 30,
+  "tags": [
+   "pelt"
+  ]
+ },
+ {
+  "id": "item.moth_dust",
+  "name": "鈴蛾鱗粉",
+  "aliases": [
+   "鱗粉"
+  ],
+  "category": "material",
+  "description": "收在小瓶裡的銀色粉末，搖一搖會發出幾乎聽不見的叮鈴聲。",
+  "value": 14,
+  "tags": [
+   "shiny",
+   "bell"
+  ]
+ },
+ {
+  "id": "item.hush_essence",
+  "name": "靜默結晶",
+  "aliases": [
+   "結晶",
+   "靜默結晶"
+  ],
+  "category": "material",
+  "description": "一顆握在手裡就讓周圍變得太過安靜的灰色結晶。",
+  "value": 0,
+  "tags": [
+   "rare"
+  ]
+ },
+ {
+  "id": "item.fishing_rod",
+  "name": "釣竿",
+  "aliases": [
+   "釣竿",
+   "魚竿"
+  ],
+  "category": "tool",
+  "description": "竹製釣竿，線輪有點鬆，但還能用。",
+  "value": 40,
+  "tags": [
+   "tool"
+  ]
+ },
+ {
+  "id": "item.bait",
+  "name": "魚餌",
+  "aliases": [
+   "魚餌",
+   "蚯蚓",
+   "餌"
+  ],
+  "category": "tool",
+  "description": "一小罐活蚯蚓。用了魚比較容易上鉤。",
+  "value": 1,
+  "tags": [
+   "tool"
+  ]
+ },
+ {
+  "id": "item.gathering_knife",
+  "name": "採集刀",
+  "aliases": [
+   "採集刀",
+   "小刀"
+  ],
+  "category": "tool",
+  "description": "刀刃彎曲的小刀，割藥草不會傷到根。",
+  "value": 25,
+  "tags": [
+   "tool"
+  ],
+  "equip": {
+   "slot": "accessory",
+   "checkBonus": {
+    "skill.gathering": 1,
+    "skill.herbalism": 1
+   }
+  }
+ },
+ {
+  "id": "item.torch",
+  "name": "火把",
+  "aliases": [
+   "火把"
+  ],
+  "category": "tool",
+  "description": "浸過油的火把。在黑暗與野獸面前都很有用。",
+  "value": 5,
+  "tags": [
+   "tool",
+   "fire"
+  ]
+ },
+ {
+  "id": "item.rope",
+  "name": "麻繩",
+  "aliases": [
+   "繩子",
+   "麻繩"
+  ],
+  "category": "tool",
+  "description": "二十步長的結實麻繩。",
+  "value": 10,
+  "tags": [
+   "tool"
+  ]
+ },
+ {
+  "id": "item.longsword",
+  "name": "長劍",
+  "aliases": [
+   "劍",
+   "長劍"
+  ],
+  "category": "weapon",
+  "description": "北境樣式的單手長劍，護手有些刮痕。",
+  "value": 320,
+  "tags": [
+   "martial",
+   "blade",
+   "metal"
+  ],
+  "equip": {
+   "slot": "weapon",
+   "damage": "1d8",
+   "damageType": "slash",
+   "attackAbility": "str",
+   "skill": "skill.blades"
+  }
+ },
+ {
+  "id": "item.rapier",
+  "name": "細劍",
+  "aliases": [
+   "細劍",
+   "刺劍"
+  ],
+  "category": "weapon",
+  "description": "劍身細長的刺劍，適合靈巧的手。",
+  "value": 260,
+  "tags": [
+   "martial",
+   "finesse",
+   "blade",
+   "metal"
+  ],
+  "equip": {
+   "slot": "weapon",
+   "damage": "1d6",
+   "damageType": "pierce",
+   "attackAbility": "finesse",
+   "skill": "skill.blades"
+  }
+ },
+ {
+  "id": "item.hunting_bow",
+  "name": "獵弓",
+  "aliases": [
+   "弓",
+   "獵弓"
+  ],
+  "category": "weapon",
+  "description": "榆木獵弓，弓弦換過不久。",
+  "value": 240,
+  "tags": [
+   "martial",
+   "bow"
+  ],
+  "equip": {
+   "slot": "weapon",
+   "damage": "1d8",
+   "damageType": "pierce",
+   "attackAbility": "dex",
+   "skill": "skill.archery"
+  }
+ },
+ {
+  "id": "item.hunting_knife",
+  "name": "獵刀",
+  "aliases": [
+   "獵刀",
+   "刀"
+  ],
+  "category": "weapon",
+  "description": "剝皮與防身兩用的獵刀。",
+  "value": 60,
+  "tags": [
+   "simple",
+   "finesse",
+   "blade",
+   "metal"
+  ],
+  "equip": {
+   "slot": "weapon",
+   "damage": "1d4",
+   "damageType": "slash",
+   "attackAbility": "finesse",
+   "skill": "skill.blades"
+  }
+ },
+ {
+  "id": "item.inscribed_staff",
+  "name": "刻印杖",
+  "aliases": [
+   "法杖",
+   "杖",
+   "刻印杖"
+  ],
+  "category": "weapon",
+  "description": "橡木杖身刻滿細密的符文，握把處被磨得發亮。",
+  "value": 200,
+  "tags": [
+   "staff",
+   "simple"
+  ],
+  "equip": {
+   "slot": "weapon",
+   "damage": "1d6",
+   "damageType": "blunt",
+   "attackAbility": "int",
+   "skill": "skill.brawl",
+   "checkBonus": {
+    "skill.arcana": 1
+   }
+  }
+ },
+ {
+  "id": "item.iron_mace",
+  "name": "鐵錘矛",
+  "aliases": [
+   "錘",
+   "鐵錘"
+  ],
+  "category": "weapon",
+  "description": "嘉妲打的鐵錘矛，頭部有六道稜。",
+  "value": 280,
+  "tags": [
+   "martial",
+   "simple",
+   "metal"
+  ],
+  "equip": {
+   "slot": "weapon",
+   "damage": "1d8",
+   "damageType": "blunt",
+   "attackAbility": "str",
+   "skill": "skill.brawl"
+  }
+ },
+ {
+  "id": "item.chainmail",
+  "name": "鎖子甲",
+  "aliases": [
+   "鎖甲",
+   "鎖子甲"
+  ],
+  "category": "armor",
+  "description": "細密的鐵環編成的甲衣，走起路來沙沙作響。",
+  "value": 450,
+  "tags": [
+   "medium",
+   "metal"
+  ],
+  "equip": {
+   "slot": "body",
+   "ac": 4,
+   "stealthPenalty": 2
+  }
+ },
+ {
+  "id": "item.leather_armor",
+  "name": "皮甲",
+  "aliases": [
+   "皮甲"
+  ],
+  "category": "armor",
+  "description": "上過油的硬皮甲，貼身又安靜。",
+  "value": 160,
+  "tags": [
+   "light"
+  ],
+  "equip": {
+   "slot": "body",
+   "ac": 2
+  }
+ },
+ {
+  "id": "item.wooden_shield",
+  "name": "木盾",
+  "aliases": [
+   "盾",
+   "盾牌",
+   "木盾"
+  ],
+  "category": "armor",
+  "description": "包鐵邊的圓木盾。",
+  "value": 80,
+  "tags": [
+   "shield"
+  ],
+  "equip": {
+   "slot": "offhand",
+   "ac": 2
+  }
+ },
+ {
+  "id": "item.scholar_robe",
+  "name": "學者長袍",
+  "aliases": [
+   "長袍",
+   "袍子"
+  ],
+  "category": "clothing",
+  "description": "深藍色的書院長袍，袖口縫著刻印用的小口袋。",
+  "value": 60,
+  "tags": [
+   "cloth"
+  ],
+  "equip": {
+   "slot": "body",
+   "ac": 0,
+   "checkBonus": {
+    "skill.etiquette": 1
+   }
+  }
+ },
+ {
+  "id": "item.travel_cloak",
+  "name": "旅行斗篷",
+  "aliases": [
+   "斗篷"
+  ],
+  "category": "clothing",
+  "description": "防水的羊毛斗篷，下擺沾著各地的泥。",
+  "value": 50,
+  "tags": [
+   "cloth"
+  ],
+  "equip": {
+   "slot": "body",
+   "ac": 1
+  }
+ },
+ {
+  "id": "item.lute",
+  "name": "魯特琴",
+  "aliases": [
+   "琴",
+   "魯特琴",
+   "樂器"
+  ],
+  "category": "tool",
+  "description": "琴身有一道修補過的裂痕。音色仍然溫潤。",
+  "value": 200,
+  "tags": [
+   "music",
+   "craft"
+  ],
+  "equip": {
+   "slot": "accessory",
+   "checkBonus": {
+    "skill.performance": 2
+   }
+  }
+ },
+ {
+  "id": "item.healing_potion",
+  "name": "治療藥水",
+  "aliases": [
+   "藥水",
+   "治療藥水",
+   "紅藥水"
+  ],
+  "category": "potion",
+  "description": "希瑪調製的紅色藥水，聞起來像鐵和蜂蜜。",
+  "value": 60,
+  "tags": [
+   "potion"
+  ],
+  "use": {
+   "verb": "喝下",
+   "text": "藥水帶著鐵味滑下喉嚨，傷口傳來一陣發癢的暖意。",
+   "effects": [
+    {
+     "type": "vital",
+     "id": "hp",
+     "delta": 14
+    }
+   ],
+   "minutes": 1,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.stamina_tonic",
+  "name": "精力藥劑",
+  "aliases": [
+   "精力藥",
+   "提神藥"
+  ],
+  "category": "potion",
+  "description": "苦得驚人的綠色藥劑，喝完會想跑三圈。",
+  "value": 45,
+  "tags": [
+   "potion"
+  ],
+  "use": {
+   "verb": "喝下",
+   "text": "苦味從舌根炸開，接著是一股讓人想跑起來的勁。",
+   "effects": [
+    {
+     "type": "vital",
+     "id": "stamina",
+     "delta": 15
+    },
+    {
+     "type": "need",
+     "id": "energy",
+     "delta": 18
+    }
+   ],
+   "minutes": 1,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.bandage",
+  "name": "繃帶",
+  "aliases": [
+   "繃帶",
+   "布條"
+  ],
+  "category": "potion",
+  "description": "煮過的乾淨布條。",
+  "value": 8,
+  "tags": [
+   "medical"
+  ],
+  "use": {
+   "verb": "用了",
+   "text": "{我}熟練地把傷口纏好。",
+   "effects": [
+    {
+     "type": "vital",
+     "id": "hp",
+     "delta": 5
+    },
+    {
+     "type": "xp",
+     "skill": "skill.firstaid",
+     "amount": 6
+    }
+   ],
+   "minutes": 5,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.bellweed_salve",
+  "name": "鈴草膏",
+  "aliases": [
+   "藥膏",
+   "鈴草膏"
+  ],
+  "category": "potion",
+  "description": "鈴草熬成的綠色藥膏，能讓耳鳴與頭痛安靜下來。",
+  "value": 30,
+  "tags": [
+   "potion",
+   "herb"
+  ],
+  "use": {
+   "verb": "塗了",
+   "text": "清涼的藥膏抹在太陽穴上，耳朵裡的嗡嗡聲退去了。",
+   "effects": [
+    {
+     "type": "vital",
+     "id": "hp",
+     "delta": 6
+    },
+    {
+     "type": "stress",
+     "delta": -8
+    }
+   ],
+   "minutes": 5,
+   "consume": true
+  }
+ },
+ {
+  "id": "item.rune_notebook",
+  "name": "刻印筆記",
+  "aliases": [
+   "筆記",
+   "刻印筆記"
+  ],
+  "category": "book",
+  "description": "你親手整理的刻印術筆記，夾滿了草稿。",
+  "value": 30,
+  "tags": [
+   "book"
+  ],
+  "use": {
+   "verb": "翻閱了",
+   "text": "{我}翻開筆記，複習了幾個基礎符文的筆順。",
+   "effects": [
+    {
+     "type": "xp",
+     "skill": "skill.arcana",
+     "amount": 10
+    },
+    {
+     "type": "need",
+     "id": "fun",
+     "delta": -3
+    }
+   ],
+   "minutes": 30,
+   "consume": false
+  }
+ },
+ {
+  "id": "item.journal_book",
+  "name": "空白日記本",
+  "aliases": [
+   "日記本",
+   "筆記本"
+  ],
+  "category": "book",
+  "description": "牛皮封面的空白本子。",
+  "value": 20,
+  "tags": [
+   "book"
+  ],
+  "use": {
+   "verb": "寫了",
+   "text": "{我}把這幾天的見聞寫進本子裡。字跡比想像中工整。",
+   "effects": [
+    {
+     "type": "need",
+     "id": "fun",
+     "delta": 8
+    },
+    {
+     "type": "stress",
+     "delta": -5
+    },
+    {
+     "type": "xp",
+     "skill": "skill.history",
+     "amount": 4
+    }
+   ],
+   "minutes": 30,
+   "consume": false
+  }
+ },
+ {
+  "id": "item.ink_set",
+  "name": "墨水與筆",
+  "aliases": [
+   "墨水",
+   "筆"
+  ],
+  "category": "tool",
+  "description": "一瓶黑墨與兩支鵝毛筆。",
+  "value": 15,
+  "tags": [
+   "book",
+   "craft"
+  ]
+ },
+ {
+  "id": "item.old_tales",
+  "name": "《蘆谷舊聞》",
+  "aliases": [
+   "蘆谷舊聞",
+   "舊聞",
+   "書"
+  ],
+  "category": "book",
+  "description": "神殿抄寫的地方誌，記載了白蘆渡兩百年來的大小事。",
+  "value": 45,
+  "tags": [
+   "book",
+   "history"
+  ],
+  "use": {
+   "verb": "讀了",
+   "text": "{我}翻到記載霧鈴森林的章節，讀得入迷。",
+   "effects": [
+    {
+     "type": "xp",
+     "skill": "skill.history",
+     "amount": 12
+    },
+    {
+     "type": "discover",
+     "kind": "lore",
+     "id": "lore.mistbell_wood"
+    },
+    {
+     "type": "need",
+     "id": "fun",
+     "delta": 6
+    }
+   ],
+   "minutes": 45,
+   "consume": false
+  }
+ },
+ {
+  "id": "item.bell_charm",
+  "name": "小鈴鐺",
+  "aliases": [
+   "鈴鐺",
+   "小鈴鐺"
+  ],
+  "category": "gift",
+  "description": "鈴花祭用的黃銅小鈴，掛在門上能保平安。",
+  "value": 20,
+  "tags": [
+   "bell",
+   "shiny"
+  ]
+ },
+ {
+  "id": "item.carved_bird",
+  "name": "木雕小鳥",
+  "aliases": [
+   "木雕",
+   "小鳥",
+   "木雕小鳥"
+  ],
+  "category": "gift",
+  "description": "巴掌大的木雕蘆鷺，翅膀的紋路刻得很細。",
+  "value": 22,
+  "tags": [
+   "toy",
+   "craft"
+  ]
+ },
+ {
+  "id": "item.honey_jar",
+  "name": "蘆谷蜂蜜",
+  "aliases": [
+   "蜂蜜",
+   "蜜"
+  ],
+  "category": "ingredient",
+  "description": "一小罐金黃的蜂蜜。",
+  "value": 12,
+  "tags": [
+   "sweet"
+  ]
+ },
+ {
+  "id": "item.river_pearl",
+  "name": "河蚌珍珠",
+  "aliases": [
+   "珍珠"
+  ],
+  "category": "valuable",
+  "description": "淡粉色的不規則珍珠，從蘆葦叢裡的河蚌取出。",
+  "value": 80,
+  "tags": [
+   "shiny"
+  ]
+ },
+ {
+  "id": "item.old_coin",
+  "name": "歌律帝國古幣",
+  "aliases": [
+   "古幣",
+   "硬幣",
+   "古錢"
+  ],
+  "category": "valuable",
+  "description": "邊緣磨損的銀幣，一面刻著張口歌唱的人像。",
+  "value": 40,
+  "tags": [
+   "shiny",
+   "history"
+  ]
+ },
+ {
+  "id": "item.silver_ring",
+  "name": "銀戒指",
+  "aliases": [
+   "戒指"
+  ],
+  "category": "valuable",
+  "description": "樸素的銀戒，內側刻著兩個字母。",
+  "value": 90,
+  "tags": [
+   "shiny",
+   "metal"
+  ]
+ },
+ {
+  "id": "item.toy_boat",
+  "name": "米洛的小船",
+  "aliases": [
+   "小船",
+   "玩具船"
+  ],
+  "category": "quest",
+  "description": "用樹皮和木片做的小船，帆是一塊舊手帕。",
+  "value": 0,
+  "tags": [
+   "toy"
+  ]
+ },
+ {
+  "id": "item.pocket_watch",
+  "name": "舊懷錶",
+  "aliases": [
+   "懷錶",
+   "錶"
+  ],
+  "category": "quest",
+  "description": "泡過水的黃銅懷錶，錶蓋內側嵌著一張褪色的小畫像。",
+  "value": 0,
+  "tags": []
+ },
+ {
+  "id": "item.bell_shard",
+  "name": "裂鈴碎片",
+  "aliases": [
+   "碎片",
+   "鈴片",
+   "裂鈴碎片"
+  ],
+  "category": "quest",
+  "description": "古老守鈴的碎片，邊緣刻著歌律帝國的文字。",
+  "value": 0,
+  "tags": [
+   "bell",
+   "history"
+  ]
+ },
+ {
+  "id": "item.new_clapper",
+  "name": "新鈴舌",
+  "aliases": [
+   "鈴舌"
+  ],
+  "category": "quest",
+  "description": "嘉妲用火晶苔重新鍛造的鈴舌，敲起來聲音乾淨得驚人。",
+  "value": 0,
+  "tags": [
+   "bell",
+   "metal"
+  ]
+ },
+ {
+  "id": "item.tobi_blade",
+  "name": "托比的第一把劍",
+  "aliases": [
+   "托比的劍"
+  ],
+  "category": "quest",
+  "description": "托比獨立打造的第一把短劍。劍身有點歪，但淬火很漂亮。",
+  "value": 0,
+  "tags": [
+   "metal",
+   "blade"
+  ]
+ },
+ {
+  "id": "item.smuggler_ledger",
+  "name": "黑鰻的帳本",
+  "aliases": [
+   "帳本"
+  ],
+  "category": "quest",
+  "description": "記滿暗號與數字的油皮小本子。",
+  "value": 0,
+  "tags": []
+ },
+ {
+  "id": "item.bard_license",
+  "name": "吟遊詩人執照",
+  "aliases": [
+   "執照",
+   "詩人執照"
+  ],
+  "category": "quest",
+  "description": "靜鐘會核發的演唱許可，蓋著鈴形的火漆印。",
+  "value": 0,
+  "tags": []
+ },
+ {
+  "id": "item.dog_tag",
+  "name": "北境軍牌",
+  "aliases": [
+   "軍牌",
+   "鐵牌"
+  ],
+  "category": "quest",
+  "description": "刻著部隊與編號的鐵牌。邊角被你摸得圓滑。",
+  "value": 0,
+  "tags": [
+   "metal"
+  ]
+ },
+ {
+  "id": "item.wolf_deterrent",
+  "name": "驅狼香囊",
+  "aliases": [
+   "香囊",
+   "驅狼香囊"
+  ],
+  "category": "tool",
+  "description": "苦根與火晶苔做成的香囊，狼聞到會打噴嚏然後走開。",
+  "value": 20,
+  "tags": [
+   "herb"
+  ]
+ }
+]

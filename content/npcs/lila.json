@@ -1,0 +1,592 @@
+{
+ "id": "npc.lila",
+ "name": "莉拉",
+ "fullName": "莉拉・赫斯特",
+ "aliases": [
+  "莉拉",
+  "女服務生",
+  "服務生",
+  "店員",
+  "老闆的女兒"
+ ],
+ "unknownName": "端盤子的女孩",
+ "age": 22,
+ "race": "race.human",
+ "gender": "女性",
+ "pronoun": "她",
+ "occupation": "醉鷺酒館女侍",
+ "appearance": "紅棕色的捲髮綁成一束，鼻樑上有一片雀斑。圍裙口袋裡永遠塞著一本翻爛了的《北境探險記》。走路很快，端著四個盤子也不會灑。",
+ "personality": [
+  "開朗",
+  "衝動",
+  "好奇",
+  "嘴硬心軟"
+ ],
+ "voice": "說話快、語尾上揚，常說「欸」「對吧」，興奮時會連珠炮一樣問問題。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "醉鷺酒館老闆的女兒，在店裡幫忙。"
+  },
+  {
+   "familiarity": 15,
+   "text": "夢想是成為冒險者，去看霜冠高地的雪和東方群島的海。"
+  },
+  {
+   "familiarity": 35,
+   "text": "母親過世後，她一直覺得自己有責任留下來陪父親。但每次聽到旅人講外面的故事，她的眼睛都會發亮。"
+  }
+ ],
+ "goals": [
+  "去看看白蘆渡以外的世界",
+  "讓父親不再那麼累"
+ ],
+ "likes": [
+  "book",
+  "sweet",
+  "flower",
+  "shiny"
+ ],
+ "dislikes": [
+  "weather_drizzle",
+  "pelt"
+ ],
+ "loved": [
+  "item.honey_cake",
+  "item.river_pearl"
+ ],
+ "home": "loc.home_hest",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 7,
+   "location": "loc.home_hest",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 7,
+   "to": 15,
+   "location": "loc.tavern",
+   "activity": "端盤子",
+   "available": true
+  },
+  {
+   "from": 14,
+   "to": 17,
+   "location": "loc.dock",
+   "activity": "坐在棧道邊看書",
+   "available": true,
+   "days": [
+    6
+   ]
+  },
+  {
+   "from": 15,
+   "to": 17,
+   "location": "loc.market",
+   "activity": "幫店裡買菜",
+   "available": true,
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "from": 17,
+   "to": 23,
+   "location": "loc.tavern",
+   "activity": "招呼客人",
+   "available": true
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "location": "loc.home_hest",
+   "activity": "收拾",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「歡迎光臨醉鷺！要坐哪裡都可以，不要坐那張會晃的就好。」"
+  },
+  {
+   "text": "「欸，是你！」莉拉眼睛一亮。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.lila",
+    "axis": "affinity",
+    "gte": 20
+   }
+  },
+  {
+   "text": "「你又跑去森林了對吧？身上都是苔蘚的味道。快說，你看到什麼了？」",
+   "when": {
+    "type": "discovered",
+    "kind": "location",
+    "id": "loc.bell_grove"
+   }
+  },
+  {
+   "text": "「早安——呃，我還沒醒。等我喝完這杯茶。」",
+   "when": {
+    "type": "hour",
+    "from": 7,
+    "to": 9
+   }
+  },
+  {
+   "text": "莉拉看到你，臉一下子紅了，又假裝在擦桌子。「……嗨。」",
+   "when": {
+    "type": "rel",
+    "npc": "npc.lila",
+    "axis": "romance",
+    "gte": 30
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「你知道嗎，北境的雪原上有一種狐狸，毛是藍色的！書上寫的。我一定要親眼看一次。」"
+  },
+  {
+   "text": "「我爸總是說外面很危險。可是白蘆渡也有危險啊——上個月才有人在渡口滑倒摔斷腿。」"
+  },
+  {
+   "text": "「今天有個商人點了三份燉菜，吃完說不好吃。三份耶！不好吃為什麼要吃三份？」"
+  },
+  {
+   "text": "「你去過王都嗎？那邊的人真的每天都穿絲綢嗎？」"
+  },
+  {
+   "text": "「下雨天客人好多，我的腳都快斷了。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "rain",
+     "storm"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "dream",
+   "label": "你的夢想是什麼？",
+   "keywords": [
+    "夢想",
+    "冒險",
+    "冒險者",
+    "以後",
+    "想做什麼",
+    "北境"
+   ],
+   "text": [
+    {
+     "text": "莉拉放下托盤，左右看了看，壓低聲音：「我想當冒險者。真的！我連裝備都存好錢買了——呃，買了一半。可是我爸……」她嘆氣，「我連霧鈴森林都沒去過。你能想像嗎？就在鎮外三十分鐘的地方！」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.lila",
+     "axis": "intimacy",
+     "delta": 3
+    },
+    {
+     "type": "rel",
+     "npc": "npc.lila",
+     "axis": "familiarity",
+     "delta": 3
+    }
+   ],
+   "choices": [
+    {
+     "id": "offer",
+     "label": "「我帶你去林緣看看。」",
+     "require": {
+      "type": "hour",
+      "from": 10,
+      "to": 16
+     },
+     "lockedHint": "她現在還要顧店。白天（10–16 點）再約。",
+     "result": {
+      "text": "莉拉的眼睛整個亮了起來。「真的？！今天下午我會溜出去——在林緣的石牆那邊等你。不要跟我爸說！」",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.lila_dream",
+        "op": "start"
+       },
+       {
+        "type": "npcOverride",
+        "npc": "npc.lila",
+        "location": "loc.forest_edge",
+        "activity": "在石牆邊東張西望",
+        "hours": 4
+       },
+       {
+        "type": "memory",
+        "npc": "npc.lila",
+        "tag": "promised_forest",
+        "importance": 3,
+        "valence": 3,
+        "text": "答應帶她去森林"
+       }
+      ]
+     }
+    },
+    {
+     "id": "warn",
+     "label": "「外面確實很危險。」",
+     "result": {
+      "text": "「……你也這樣說。」莉拉低下頭，把托盤抱得緊緊的。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "affinity",
+        "delta": -2
+       }
+      ]
+     }
+    },
+    {
+     "id": "encourage",
+     "label": "「總有一天你會去的。」",
+     "result": {
+      "text": "「嗯！總有一天。」她笑了，笑得有點勉強，但還是笑了。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "affinity",
+        "delta": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "father",
+   "label": "你爸爸",
+   "keywords": [
+    "爸爸",
+    "父親",
+    "奧姆",
+    "老闆"
+   ],
+   "text": [
+    {
+     "text": "「我爸？他啊，看起來很兇對吧？其實他每天晚上都會偷偷幫我把書籤夾回去，因為我老是看到睡著。」她笑了笑，「他最近不太對勁。半夜會一個人坐在吧檯，對著帳本發呆。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "lila_worried_father",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "gossip",
+   "label": "鎮上的八卦",
+   "keywords": [
+    "八卦",
+    "鎮上",
+    "消息",
+    "傳聞",
+    "托比",
+    "賽倫"
+   ],
+   "text": [
+    {
+     "text": "「八卦？你問對人了。」莉拉神祕兮兮地湊過來，「托比——就是鐵匠鋪的學徒——他偷偷打了一把劍，不敢給嘉妲看。還有，那個精靈詩人賽倫，衛兵隊長已經盤問她三次了。然後……希瑪每次卡爾來的時候，耳朵都會變成粉紅色。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "heard_gossip",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "compliment",
+   "label": "稱讚她",
+   "keywords": [
+    "稱讚",
+    "喜歡",
+    "可愛",
+    "漂亮"
+   ],
+   "text": [
+    {
+     "text": "莉拉歪著頭看你。「嗯？你有話要說？」"
+    }
+   ],
+   "when": {
+    "type": "rel",
+    "npc": "npc.lila",
+    "axis": "affinity",
+    "gte": 25
+   },
+   "choices": [
+    {
+     "id": "praise",
+     "label": "「你笑起來很好看。」",
+     "require": {
+      "type": "counter",
+      "id": "daily.lila_flirt",
+      "lt": 1
+     },
+     "lockedHint": "今天已經說過了，說太多會變得不真誠。",
+     "check": {
+      "ability": "cha",
+      "dc": 12,
+      "skill": "skill.persuasion",
+      "tags": [
+       "social"
+      ]
+     },
+     "outcomes": {
+      "success": {
+       "text": "莉拉愣了一下，然後整張臉紅到耳根。「你、你在說什麼啦！」她拿托盤擋住臉，但沒有走開。",
+       "effects": [
+        {
+         "type": "rel",
+         "npc": "npc.lila",
+         "axis": "romance",
+         "delta": 6
+        },
+        {
+         "type": "rel",
+         "npc": "npc.lila",
+         "axis": "affinity",
+         "delta": 2
+        },
+        {
+         "type": "counter",
+         "id": "daily.lila_flirt",
+         "delta": 1
+        }
+       ]
+      },
+      "failure": {
+       "text": "「噗——你從哪本書上學來的？」莉拉笑得前俯後仰。至少她很開心。",
+       "effects": [
+        {
+         "type": "rel",
+         "npc": "npc.lila",
+         "axis": "affinity",
+         "delta": 1
+        },
+        {
+         "type": "counter",
+         "id": "daily.lila_flirt",
+         "delta": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "book",
+     "label": "「你在看的那本書，下次借我？」",
+     "require": {
+      "type": "counter",
+      "id": "daily.lila_flirt",
+      "lt": 1
+     },
+     "timeMinutes": 10,
+     "result": {
+      "text": "「《北境探險記》？當然好！我最喜歡第七章，雪狐那段——」她講了整整十分鐘。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "intimacy",
+        "delta": 3
+       },
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "familiarity",
+        "delta": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "confess_yes",
+   "label": "告訴她你的心意",
+   "keywords": [
+    "告白",
+    "心意",
+    "喜歡你",
+    "在一起"
+   ],
+   "text": [
+    {
+     "text": "莉拉安靜了很久。久到你以為她沒聽見。然後她放下托盤，伸手握住你的手指，握得很輕。「……我也是。」她小聲說，「從你第一次走進醉鷺的時候就是了。可是你不准跟我爸說，至少現在不准。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "rel",
+      "npc": "npc.lila",
+      "axis": "romance",
+      "gte": 25
+     },
+     {
+      "type": "rel",
+      "npc": "npc.lila",
+      "axis": "affinity",
+      "gte": 45
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.lila",
+     "axis": "romance",
+     "delta": 20
+    },
+    {
+     "type": "rel",
+     "npc": "npc.lila",
+     "axis": "intimacy",
+     "delta": 10
+    },
+    {
+     "type": "flag",
+     "id": "lila_partner",
+     "value": true
+    },
+    {
+     "type": "memory",
+     "npc": "npc.lila",
+     "tag": "confession_accepted",
+     "importance": 5,
+     "valence": 5,
+     "text": "向她告白，她答應了"
+    },
+    {
+     "type": "journal",
+     "text": "莉拉接受了你的心意。"
+    }
+   ]
+  },
+  {
+   "id": "confess_no",
+   "label": "告訴她你的心意",
+   "keywords": [
+    "告白",
+    "心意",
+    "喜歡你",
+    "在一起"
+   ],
+   "text": [
+    {
+     "text": "莉拉眨了眨眼，然後很認真地看著你。「謝謝你告訴我。真的。」她咬了咬嘴唇，「可是……我現在只把你當很重要的朋友。我不想騙你。這樣可以嗎？」\n\n她沒有躲開你的目光。那是一個誠實的拒絕。"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "rel",
+      "npc": "npc.lila",
+      "axis": "affinity",
+      "gte": 45
+     },
+     {
+      "type": "rel",
+      "npc": "npc.lila",
+      "axis": "romance",
+      "lt": 25
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.lila",
+     "axis": "trust",
+     "delta": 5
+    },
+    {
+     "type": "memory",
+     "npc": "npc.lila",
+     "tag": "confession_declined",
+     "importance": 4,
+     "valence": 1,
+     "text": "向她告白，她婉拒了"
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「呃……我不知道耶。要不要問問我爸？他什麼都知道，只是不講。」"
+  },
+  {
+   "text": "莉拉想了想，搖搖頭。「沒聽說過。不過聽起來好酷！」"
+  }
+ ],
+ "observe": [
+  {
+   "text": "莉拉端盤子的時候，會在經過門口時放慢一點腳步，往外面的街道看一眼。"
+  },
+  {
+   "text": "莉拉的圍裙口袋裡露出一本書的書角，封面上畫著一座雪山。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.orm",
+   "axes": {
+    "affinity": 70,
+    "trust": 60,
+    "intimacy": 75
+   },
+   "label": "父親"
+  },
+  {
+   "npc": "npc.tobi",
+   "axes": {
+    "affinity": 45,
+    "familiarity": 70
+   },
+   "label": "青梅竹馬"
+  },
+  {
+   "npc": "npc.seren",
+   "axes": {
+    "affinity": 40,
+    "respect": 30
+   },
+   "label": "崇拜的旅人"
+  }
+ ],
+ "romanceable": true,
+ "sociability": 0.85
+}

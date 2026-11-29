@@ -1,0 +1,257 @@
+{
+ "id": "npc.milo",
+ "name": "米洛",
+ "fullName": "米洛・流水",
+ "aliases": [
+  "米洛",
+  "小孩",
+  "男孩",
+  "小男孩"
+ ],
+ "unknownName": "渡口的小男孩",
+ "age": 10,
+ "race": "race.human",
+ "gender": "男性",
+ "pronoun": "他",
+ "occupation": "渡船夫的兒子",
+ "appearance": "瘦小的男孩，頭髮亂得像鳥窩，膝蓋上永遠貼著布條。口袋裡塞滿了撿來的石頭和羽毛。",
+ "personality": [
+  "好奇",
+  "黏人",
+  "膽子大",
+  "愛哭"
+ ],
+ "voice": "說話又急又快，常常一句話還沒說完就問下一個問題。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "渡船夫葛倫的兒子，整天在渡口和市集晃來晃去。"
+  },
+  {
+   "familiarity": 20,
+   "text": "媽媽過世後，他把媽媽的舊手帕做成了小船的帆。那艘小船是他最寶貝的東西。"
+  }
+ ],
+ "goals": [
+  "找回小船",
+  "釣到一條霧鰻"
+ ],
+ "likes": [
+  "toy",
+  "sweet",
+  "fish",
+  "shiny"
+ ],
+ "dislikes": [
+  "weather_storm",
+  "herb"
+ ],
+ "loved": [
+  "item.toy_boat",
+  "item.carved_bird",
+  "item.honey_cake"
+ ],
+ "home": "loc.home_gren",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 7,
+   "location": "loc.home_gren",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 7,
+   "to": 12,
+   "location": "loc.dock",
+   "activity": "在棧道邊玩水",
+   "available": true
+  },
+  {
+   "from": 12,
+   "to": 15,
+   "location": "loc.market",
+   "activity": "在攤子間鑽來鑽去",
+   "available": true
+  },
+  {
+   "from": 15,
+   "to": 18,
+   "location": "loc.dock",
+   "activity": "數魚",
+   "available": true
+  },
+  {
+   "from": 18,
+   "to": 24,
+   "location": "loc.home_gren",
+   "activity": "吃晚飯",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「你是誰？你從哪裡來？你有看過龍嗎？」"
+  },
+  {
+   "text": "「嘿！是你！」米洛跑過來拉你的袖子。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.milo",
+    "axis": "affinity",
+    "gte": 20
+   }
+  },
+  {
+   "text": "米洛把小船抱在懷裡，對你咧嘴一笑。「它今天也很好喔！」",
+   "when": {
+    "type": "quest",
+    "id": "q.milo_boat",
+    "state": "completed"
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「我今天數了十二條魚！不對，十一條，有一條數了兩次。」"
+  },
+  {
+   "text": "「爸爸說森林裡的鈴會叫人的名字。真的嗎？它會叫我的名字嗎？」"
+  },
+  {
+   "text": "「我找到一顆石頭，它是心形的！你看！……好吧，有一點點歪。」"
+  },
+  {
+   "text": "「打雷好可怕。打雷的時候我都躲在爸爸的外套裡。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "storm"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "boat",
+   "label": "你在找什麼？",
+   "keywords": [
+    "小船",
+    "船",
+    "找",
+    "哭",
+    "玩具"
+   ],
+   "text": [
+    {
+     "text": "米洛的嘴角一下子垮了下來。「我的小船……前天放在水上玩，然後一陣風，它就漂走了。往下游漂走了。」他揉揉眼睛，「帆是媽媽的手帕做的。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.milo_boat",
+     "op": "start"
+    }
+   ]
+  },
+  {
+   "id": "give_boat",
+   "label": "把小船還給他",
+   "keywords": [
+    "小船",
+    "還給",
+    "找到了"
+   ],
+   "text": [
+    {
+     "text": "米洛看到小船，整個人愣住了。然後他哇地一聲哭了出來，抱住你的腿。「你找到了！你找到了！」他把小船貼在臉上，「媽媽的手帕還在……」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.milo_boat",
+      "state": "active"
+     },
+     {
+      "type": "item",
+      "id": "item.toy_boat",
+      "gte": 1
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.toy_boat",
+     "delta": -1
+    },
+    {
+     "type": "quest",
+     "id": "q.milo_boat",
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "id": "bells",
+   "label": "森林裡的鈴",
+   "keywords": [
+    "鈴",
+    "森林",
+    "鈴聲"
+   ],
+   "text": [
+    {
+     "text": "米洛湊過來，用很小的聲音說：「我聽過喔。晚上睡不著的時候，從窗戶那邊聽到的。叮——叮——很遠很遠。爸爸說是我在做夢。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "milo_heard_bells",
+     "value": true
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「不知道！你可以問我爸爸！」"
+  },
+  {
+   "text": "「那是什麼？好吃嗎？」"
+  }
+ ],
+ "observe": [
+  {
+   "text": "米洛蹲在棧道邊，用樹枝戳水裡的倒影。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.gren",
+   "axes": {
+    "affinity": 95,
+    "dependence": 80
+   },
+   "label": "爸爸"
+  },
+  {
+   "npc": "npc.lila",
+   "axes": {
+    "affinity": 60
+   },
+   "label": "會給糖的姊姊"
+  }
+ ],
+ "romanceable": false,
+ "sociability": 0.95
+}

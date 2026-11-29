@@ -1,0 +1,12 @@
+[
+  {
+    "id": "region.reedvale", "name": "蘆風谷", "continent": "洛瑪大陸",
+    "description": "洛瑪大陸西部的河谷，緹恩河從霜冠高地流下，在這裡放慢腳步、鋪開成一片蘆葦與麥田。谷地北緣是霧鈴森林，南邊通往王都的大道。",
+    "climate": {
+      "spring": { "clear": 4, "cloudy": 3, "fog": 2, "drizzle": 3, "rain": 2, "storm": 1 },
+      "summer": { "clear": 6, "cloudy": 2, "fog": 1, "drizzle": 1, "rain": 2, "storm": 2 },
+      "autumn": { "clear": 3, "cloudy": 3, "fog": 4, "drizzle": 2, "rain": 2, "storm": 1 },
+      "winter": { "clear": 3, "cloudy": 4, "fog": 2, "drizzle": 1, "rain": 1, "snow": 3 }
+    }
+  }
+]

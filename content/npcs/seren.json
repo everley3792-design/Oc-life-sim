@@ -1,0 +1,547 @@
+{
+ "id": "npc.seren",
+ "name": "賽倫",
+ "fullName": "賽倫・薇恩",
+ "aliases": [
+  "賽倫",
+  "詩人",
+  "吟遊詩人",
+  "精靈詩人",
+  "歌手"
+ ],
+ "unknownName": "精靈詩人",
+ "age": 128,
+ "race": "race.elf",
+ "gender": "女性",
+ "pronoun": "她",
+ "occupation": "吟遊詩人",
+ "appearance": "深棕色的短髮剪得參差不齊，左耳上戴著三個銀環。穿著一件補丁比原布還多的綠色旅行斗篷。笑起來眼角會擠出細紋，像一個經常在笑的人。",
+ "personality": [
+  "隨性",
+  "浪漫",
+  "叛逆",
+  "溫暖"
+ ],
+ "voice": "說話像在唱歌，喜歡用比喻。認真的時候會忽然變得很安靜。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "住在醉鷺酒館的流浪詩人，每天晚上在酒館唱歌。"
+  },
+  {
+   "familiarity": 20,
+   "text": "走遍洛瑪各地收集古老的歌謠。她相信不是所有的律都是危險的。"
+  },
+  {
+   "familiarity": 40,
+   "text": "她知道一段完整的守鈴之律——古代守鈴人用來喚醒守鈴的旋律。她一直在找一座還能響的守鈴。"
+  }
+ ],
+ "goals": [
+  "找到一座還能響的守鈴",
+  "唱一首不會被禁止的律"
+ ],
+ "secret": "記得完整的守鈴之律。",
+ "likes": [
+  "music",
+  "alcohol",
+  "flower",
+  "history"
+ ],
+ "dislikes": [
+  "metal",
+  "weather_clear"
+ ],
+ "loved": [
+  "item.mead",
+  "item.old_coin",
+  "item.wildflower"
+ ],
+ "home": "loc.inn_guest",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 10,
+   "location": "loc.inn_guest",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "location": "loc.forest_edge",
+   "activity": "在古樹下聽鈴",
+   "available": true,
+   "days": [
+    0,
+    3
+   ]
+  },
+  {
+   "from": 10,
+   "to": 14,
+   "location": "loc.tavern",
+   "activity": "寫歌",
+   "available": true
+  },
+  {
+   "from": 14,
+   "to": 17,
+   "location": "loc.dock",
+   "activity": "在棧道上彈琴",
+   "available": true
+  },
+  {
+   "from": 17,
+   "to": 19,
+   "location": "loc.tavern",
+   "activity": "吃晚飯",
+   "available": true
+  },
+  {
+   "from": 19,
+   "to": 23,
+   "location": "loc.tavern",
+   "activity": "彈唱",
+   "available": true
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "location": "loc.inn_guest",
+   "activity": "休息",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「嗨，路過的人。要聽一首歌嗎？」"
+  },
+  {
+   "text": "「是你呀。」賽倫撥了一個和弦，「今天想聽什麼？」",
+   "when": {
+    "type": "rel",
+    "npc": "npc.seren",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "「河谷驛站的那位！」賽倫笑著舉起酒杯，「我就說我們會再見的。」",
+   "when": {
+    "type": "background",
+    "in": [
+     "bg.wanderer"
+    ]
+   }
+  },
+  {
+   "text": "賽倫看見你，別過了臉。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.seren",
+    "axis": "hostility",
+    "gte": 20
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「每座城鎮都有自己的聲音。白蘆渡的聲音是鈴——成千上萬的鈴，一起在說『我們還活著』。」"
+  },
+  {
+   "text": "「衛兵隊長又來盤問我了。他其實人不壞，只是太害怕。害怕的人，都特別需要規矩。」"
+  },
+  {
+   "text": "「晴天太亮了，我寫不出歌。陰天剛好，霧天最好。」"
+  },
+  {
+   "text": "「你知道嗎？靜默之年前，鳥叫聲比現在多了一倍。有些鳥再也沒有回來。」"
+  }
+ ],
+ "topics": [
+  {
+   "id": "songs",
+   "label": "你唱的是什麼歌？",
+   "keywords": [
+    "歌",
+    "唱",
+    "音樂",
+    "舊歌",
+    "律"
+   ],
+   "text": [
+    {
+     "text": "「舊歌。」賽倫撫過琴弦，「靜默之年前的歌謠。我只唱旋律，不唱裡面的『律』——就是那些會牽動魔力的音節。」她笑了笑，「至少，在衛兵隊長聽得到的時候不唱。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.seren",
+     "axis": "familiarity",
+     "delta": 3
+    }
+   ]
+  },
+  {
+   "id": "license",
+   "label": "你的執照",
+   "keywords": [
+    "執照",
+    "過期",
+    "靜鐘會",
+    "衛兵"
+   ],
+   "text": [
+    {
+     "text": "賽倫的笑容淡了下來。「……過期了。三年前續照的時候，靜鐘會要我發誓『永不唱律』。我拒絕了。」她看著自己的手，「律不是只有毀滅的那一種。有些律是用來修補的。我不能發誓忘記它們。」"
+    }
+   ],
+   "require": {
+    "type": "rel",
+    "npc": "npc.seren",
+    "axis": "trust",
+    "gte": 10
+   },
+   "refusal": "「執照？哈，那種東西。」賽倫轉開了話題。",
+   "when": {
+    "type": "quest",
+    "id": "q.seren_song",
+    "state": "active"
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.seren_song",
+     "op": "stage",
+     "stage": "choice"
+    },
+    {
+     "type": "memory",
+     "npc": "npc.seren",
+     "tag": "told_license",
+     "importance": 3,
+     "valence": 2,
+     "text": "跟你說了執照的事"
+    }
+   ]
+  },
+  {
+   "id": "ward_song",
+   "label": "守鈴之律",
+   "keywords": [
+    "守鈴",
+    "守鈴之律",
+    "旋律",
+    "古歌"
+   ],
+   "text": [
+    {
+     "text": "賽倫的手停在琴弦上。「……你從哪裡知道的？」她深吸一口氣，「是的。我知道一段旋律，古代守鈴人用它來喚醒守鈴。如果守鈴裂了，這首歌也沒用。可是如果有人修好了它……」她看著你，「帶我去。讓我在它面前唱一次。」"
+    }
+   ],
+   "when": {
+    "type": "any",
+    "of": [
+     {
+      "type": "flag",
+      "id": "knows_melody_fragment"
+     },
+     {
+      "type": "quest",
+      "id": "q.bells",
+      "state": "active",
+      "stage": "restore"
+     }
+    ]
+   },
+   "require": {
+    "type": "rel",
+    "npc": "npc.seren",
+    "axis": "trust",
+    "gte": 15
+   },
+   "refusal": "「什麼守鈴？」賽倫的眼神閃了一下。",
+   "once": true,
+   "effects": [
+    {
+     "type": "flag",
+     "id": "seren_will_sing",
+     "value": true
+    },
+    {
+     "type": "rel",
+     "npc": "npc.seren",
+     "axis": "intimacy",
+     "delta": 6
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "label": "旅途的故事",
+   "keywords": [
+    "旅行",
+    "旅途",
+    "故事",
+    "外面",
+    "各地"
+   ],
+   "text": [
+    {
+     "text": "「東方群島的漁民會對著海唱歌，他們說鯨魚聽得懂。霜冠高地的山民在雪崩前會敲冰鐘。南方赤沙原的人根本不唱歌——他們說沙子會把聲音吃掉。」賽倫笑了，「每個地方都有自己對聲音的害怕和愛。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.seren",
+     "axis": "familiarity",
+     "delta": 3
+    },
+    {
+     "type": "status",
+     "id": "inspired",
+     "hours": 3
+    }
+   ]
+  },
+  {
+   "id": "flirt",
+   "label": "和她多聊一會兒",
+   "keywords": [
+    "喜歡",
+    "陪你",
+    "聊聊"
+   ],
+   "text": [
+    {
+     "text": "賽倫歪著頭，耳上的銀環輕輕響了一下。「嗯？今天的你看起來有話要說。」"
+    }
+   ],
+   "when": {
+    "type": "rel",
+    "npc": "npc.seren",
+    "axis": "affinity",
+    "gte": 25
+   },
+   "choices": [
+    {
+     "id": "sing",
+     "label": "「可以為我唱一首嗎？只唱給我聽。」",
+     "require": {
+      "type": "counter",
+      "id": "daily.seren_flirt",
+      "lt": 1
+     },
+     "lockedHint": "今天已經聽過了。",
+     "check": {
+      "ability": "cha",
+      "dc": 13,
+      "skill": "skill.persuasion",
+      "tags": [
+       "social"
+      ]
+     },
+     "outcomes": {
+      "success": {
+       "text": "賽倫笑了。她湊近，用只有你聽得到的聲音，哼了一段很短很短的旋律。你的胸口忽然暖了起來，像有什麼東西被輕輕點亮了。「這首歌沒有名字。」她說，「現在它有聽眾了。」",
+       "effects": [
+        {
+         "type": "rel",
+         "npc": "npc.seren",
+         "axis": "romance",
+         "delta": 6
+        },
+        {
+         "type": "rel",
+         "npc": "npc.seren",
+         "axis": "intimacy",
+         "delta": 3
+        },
+        {
+         "type": "counter",
+         "id": "daily.seren_flirt",
+         "delta": 1
+        },
+        {
+         "type": "stress",
+         "delta": -8
+        }
+       ]
+      },
+      "failure": {
+       "text": "「只唱給你聽？」賽倫大笑，「你得先請我喝一杯蜂蜜酒。」",
+       "effects": [
+        {
+         "type": "rel",
+         "npc": "npc.seren",
+         "axis": "affinity",
+         "delta": 1
+        },
+        {
+         "type": "counter",
+         "id": "daily.seren_flirt",
+         "delta": 1
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "confess",
+   "label": "告訴她你的心意",
+   "keywords": [
+    "告白",
+    "心意",
+    "在一起"
+   ],
+   "text": [
+    {
+     "text": "賽倫放下魯特琴，安靜地看著你。過了很久，她伸手把你額前的頭髮撥開。「我是個流浪的人。」她輕聲說，「我不知道我會在白蘆渡待多久。如果你不介意一首歌只唱到一半……那我願意。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "romance",
+      "gte": 30
+     },
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "affinity",
+      "gte": 45
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.seren",
+     "axis": "romance",
+     "delta": 20
+    },
+    {
+     "type": "flag",
+     "id": "seren_partner",
+     "value": true
+    },
+    {
+     "type": "memory",
+     "npc": "npc.seren",
+     "tag": "confession_accepted",
+     "importance": 5,
+     "valence": 5,
+     "text": "向她告白，她答應了"
+    },
+    {
+     "type": "journal",
+     "text": "賽倫接受了你的心意。"
+    }
+   ]
+  },
+  {
+   "id": "confess_no",
+   "label": "告訴她你的心意",
+   "keywords": [
+    "告白",
+    "心意",
+    "在一起"
+   ],
+   "text": [
+    {
+     "text": "賽倫溫柔地笑了，搖搖頭。「你是個好人。可是我的心還在路上，還沒停下來。」她握了握你的手，「我們做朋友吧。最好的那一種。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "affinity",
+      "gte": 45
+     },
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "romance",
+      "lt": 30
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.seren",
+     "axis": "trust",
+     "delta": 5
+    },
+    {
+     "type": "memory",
+     "npc": "npc.seren",
+     "tag": "confession_declined",
+     "importance": 4,
+     "valence": 1,
+     "text": "向她告白，她婉拒了"
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「這個嘛……我可以為它寫一首歌，但我不知道答案。」"
+  },
+  {
+   "text": "賽倫撥了一個疑問的和弦。"
+  }
+ ],
+ "observe": [
+  {
+   "text": "賽倫彈琴的時候，嘴唇在動，但沒有發出聲音——她在默唱什麼。"
+  },
+  {
+   "text": "她的魯特琴琴頸上刻著一個耳朵形狀的符號。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.elenor",
+   "axes": {
+    "affinity": 40,
+    "familiarity": 60
+   },
+   "label": "故人"
+  },
+  {
+   "npc": "npc.victor",
+   "axes": {
+    "trust": -20,
+    "hostility": 10
+   },
+   "label": "麻煩的衛兵"
+  },
+  {
+   "npc": "npc.lila",
+   "axes": {
+    "affinity": 45
+   },
+   "label": "可愛的女侍"
+  }
+ ],
+ "romanceable": true,
+ "sociability": 0.75
+}

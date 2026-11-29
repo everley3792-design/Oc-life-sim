@@ -1,0 +1,616 @@
+{
+ "id": "npc.victor",
+ "name": "維克多",
+ "fullName": "維克多・朗恩",
+ "aliases": [
+  "維克多",
+  "衛兵",
+  "隊長",
+  "衛兵隊長",
+  "朗恩"
+ ],
+ "unknownName": "衛兵隊長",
+ "age": 37,
+ "race": "race.human",
+ "gender": "男性",
+ "pronoun": "他",
+ "occupation": "白蘆渡衛兵隊長",
+ "appearance": "短髮、方下巴，胸甲擦得能照出人影。左耳缺了一角——北境的凍傷。走路時右腿有一點點拖。",
+ "personality": [
+  "守規矩",
+  "多疑",
+  "正直",
+  "孤獨"
+ ],
+ "voice": "說話像在下命令，句子都以句號結尾。偶爾會說北境的軍中俚語。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "白蘆渡的衛兵隊長，管理六名衛兵和全鎮的治安。"
+  },
+  {
+   "familiarity": 20,
+   "text": "曾在北境邊防軍服役十年，右腿的傷讓他退役。他不喜歡談那段日子。"
+  },
+  {
+   "familiarity": 40,
+   "text": "他對精靈的不信任，來自北境一場被精靈嚮導出賣的伏擊。他知道這不公平，但他做不到。"
+  }
+ ],
+ "goals": [
+  "抓到河上的走私販",
+  "讓白蘆渡安全地辦完鈴花祭"
+ ],
+ "likes": [
+  "meat",
+  "alcohol",
+  "metal"
+ ],
+ "dislikes": [
+  "music",
+  "weather_fog"
+ ],
+ "loved": [
+  "item.dog_tag",
+  "item.meat_pie"
+ ],
+ "home": "loc.home_victor",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 7,
+   "location": "loc.home_victor",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "location": "loc.home_victor",
+   "activity": "整理裝備",
+   "available": true
+  },
+  {
+   "from": 8,
+   "to": 12,
+   "location": "loc.market",
+   "activity": "巡邏",
+   "available": true
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "location": "loc.tavern",
+   "activity": "吃午飯",
+   "available": true
+  },
+  {
+   "from": 13,
+   "to": 18,
+   "location": "loc.market",
+   "activity": "值勤",
+   "available": true
+  },
+  {
+   "from": 18,
+   "to": 20,
+   "location": "loc.home_victor",
+   "activity": "寫報告",
+   "available": false
+  },
+  {
+   "from": 20,
+   "to": 23,
+   "location": "loc.dock",
+   "activity": "夜間巡邏",
+   "available": true
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "location": "loc.home_victor",
+   "activity": "睡覺",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「站住。……你是新來的。報上名字。」"
+  },
+  {
+   "text": "「是你。」維克多點了點頭，手從劍柄上移開。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.victor",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "維克多的目光在你的尖耳朵上停了一下，語氣冷了幾分。「精靈。在白蘆渡，守規矩。」",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "race",
+      "in": [
+       "race.elf"
+      ]
+     },
+     {
+      "type": "rel",
+      "npc": "npc.victor",
+      "axis": "trust",
+      "lt": 15
+     }
+    ]
+   }
+  },
+  {
+   "text": "維克多看到你腰間的軍牌，身體不自覺地站直了。「北境的？哪個營？」",
+   "when": {
+    "type": "background",
+    "in": [
+     "bg.veteran"
+    ]
+   }
+  },
+  {
+   "text": "「你帶著樂器。」維克多盯著你的魯特琴，「執照呢？」",
+   "when": {
+    "type": "class",
+    "in": [
+     "class.bard"
+    ]
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「鎮上很平靜。平靜是我的工作。」"
+  },
+  {
+   "text": "「北境的冬天，尿尿都會結冰。你不會想知道的。」"
+  },
+  {
+   "text": "「鈴花祭那天，全鎮的人都會擠到廣場上。我需要更多人手。」",
+   "when": {
+    "type": "season",
+    "in": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "text": "「起霧的時候最麻煩。什麼都看不見，走私的船就是挑這種時候靠岸。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "fog"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "rules",
+   "label": "鎮上的規矩",
+   "keywords": [
+    "規矩",
+    "法律",
+    "規定",
+    "宵禁"
+   ],
+   "text": [
+    {
+     "text": "「三條。晚上十點後不准在渡口逗留。吟遊詩人要有執照。不准打架。」他頓了頓，「第四條：不要給我添麻煩。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "knows_curfew",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "smugglers",
+   "label": "河上的走私販",
+   "keywords": [
+    "走私",
+    "黑鰻",
+    "船",
+    "治安",
+    "犯罪"
+   ],
+   "text": [
+    {
+     "text": "維克多的下巴繃緊了。「有一夥人，晚上從河上運貨進鎮，不繳稅，帶頭的叫『黑鰻』。我盯了半年，每次都晚一步。」他看著你，「如果你聽到什麼，來告訴我。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "victor_smugglers",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "report_debt",
+   "label": "向他舉報黑鰻",
+   "keywords": [
+    "帳本",
+    "舉報",
+    "黑鰻"
+   ],
+   "text": [
+    {
+     "text": "你把帳本遞給維克多。他一頁一頁翻過去，臉色越來越沉。「……日期、貨物、收款人。全都在這裡。」他合上帳本，「明晚我會帶人去渡口。奧姆欠的錢——帳本上寫著利息是非法的高利貸。按律，一枚銅都不用還。」他看著你，「你做得很好。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.orm_debt",
+      "state": "active"
+     },
+     {
+      "type": "item",
+      "id": "item.smuggler_ledger",
+      "gte": 1
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.smuggler_ledger",
+     "delta": -1
+    },
+    {
+     "type": "rel",
+     "npc": "npc.victor",
+     "axis": "respect",
+     "delta": 12
+    },
+    {
+     "type": "rel",
+     "npc": "npc.victor",
+     "axis": "trust",
+     "delta": 10
+    },
+    {
+     "type": "flag",
+     "id": "smuggler_arrested",
+     "value": true
+    },
+    {
+     "type": "quest",
+     "id": "q.orm_debt",
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "id": "seren",
+   "label": "那個精靈詩人",
+   "keywords": [
+    "賽倫",
+    "詩人",
+    "精靈",
+    "唱歌",
+    "執照"
+   ],
+   "text": [
+    {
+     "text": "「賽倫・薇恩。」維克多的眼神變得銳利，「她每天晚上在醉鷺唱歌，可是她的執照三年前就過期了。我懷疑她唱的不只是低律。」他壓低聲音，「你跟她走得近。幫我盯著她。如果她唱了不該唱的東西，告訴我。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.seren_song",
+     "op": "start"
+    }
+   ]
+  },
+  {
+   "id": "seren_verdict",
+   "label": "告訴他你對賽倫的判斷",
+   "keywords": [
+    "賽倫",
+    "判斷",
+    "報告"
+   ],
+   "text": [
+    {
+     "text": "維克多抱著手臂。「說吧。她到底有沒有唱律？」"
+    }
+   ],
+   "when": {
+    "type": "quest",
+    "id": "q.seren_song",
+    "state": "active",
+    "stage": "choice"
+   },
+   "choices": [
+    {
+     "id": "defend",
+     "label": "「她唱的只是舊歌，不是律。」",
+     "check": {
+      "ability": "cha",
+      "dc": 14,
+      "skill": "skill.persuasion",
+      "tags": [
+       "social"
+      ]
+     },
+     "outcomes": {
+      "success": {
+       "text": "維克多盯著你看了很久。「……你確定？」他終於嘆了口氣，「好。我信你一次。但她得去神殿把執照續了。」",
+       "effects": [
+        {
+         "type": "quest",
+         "id": "q.seren_song",
+         "op": "stage",
+         "stage": "cleared"
+        },
+        {
+         "type": "rel",
+         "npc": "npc.victor",
+         "axis": "trust",
+         "delta": 3
+        }
+       ]
+      },
+      "failure": {
+       "text": "「你在替她說話。」維克多搖頭，「我不信。」",
+       "effects": [
+        {
+         "type": "rel",
+         "npc": "npc.victor",
+         "axis": "trust",
+         "delta": -3
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "lie",
+     "label": "「我親眼看過她的新執照。」（說謊）",
+     "check": {
+      "ability": "cha",
+      "dc": 15,
+      "skill": "skill.deception",
+      "tags": [
+       "social"
+      ]
+     },
+     "outcomes": {
+      "success": {
+       "text": "「……是嗎。」維克多點點頭，「那就好。」他似乎沒有起疑。",
+       "effects": [
+        {
+         "type": "quest",
+         "id": "q.seren_song",
+         "op": "stage",
+         "stage": "cleared"
+        },
+        {
+         "type": "flag",
+         "id": "lied_to_victor",
+         "value": true
+        }
+       ]
+      },
+      "failure": {
+       "text": "維克多的眼睛瞇了起來。「你在說謊。我看得出來，我在北境審過一百個逃兵。」",
+       "effects": [
+        {
+         "type": "rel",
+         "npc": "npc.victor",
+         "axis": "trust",
+         "delta": -12
+        },
+        {
+         "type": "memory",
+         "npc": "npc.victor",
+         "tag": "lied",
+         "importance": 4,
+         "valence": -4,
+         "text": "對他說謊"
+        },
+        {
+         "type": "quest",
+         "id": "q.seren_song",
+         "op": "fail"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "report",
+     "label": "「她確實在唱禁忌的旋律。」",
+     "result": {
+      "text": "維克多的表情沒有變，但你看得出他鬆了一口氣——他終於有理由了。「謝謝你的誠實。」那天晚上，賽倫的魯特琴被沒收了。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.victor",
+        "axis": "respect",
+        "delta": 8
+       },
+       {
+        "type": "rel",
+        "npc": "npc.seren",
+        "axis": "trust",
+        "delta": -40
+       },
+       {
+        "type": "rel",
+        "npc": "npc.seren",
+        "axis": "hostility",
+        "delta": 30
+       },
+       {
+        "type": "memory",
+        "npc": "npc.seren",
+        "tag": "betrayed",
+        "importance": 5,
+        "valence": -5,
+        "text": "向衛兵隊長告發了她"
+       },
+       {
+        "type": "quest",
+        "id": "q.seren_song",
+        "op": "stage",
+        "stage": "reported"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "north",
+   "label": "北境的日子",
+   "keywords": [
+    "北境",
+    "軍隊",
+    "邊防",
+    "霜冠",
+    "軍牌",
+    "老兵"
+   ],
+   "text": [
+    {
+     "text": "維克多看著你的軍牌，沉默了很久。「霜冠第三營。我在第七營。」他摸了摸缺了一角的耳朵，「你也活著回來了。很好。」他拍了拍你的肩膀——很輕，但很用力。"
+    }
+   ],
+   "when": {
+    "type": "background",
+    "in": [
+     "bg.veteran"
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.victor",
+     "axis": "trust",
+     "delta": 10
+    },
+    {
+     "type": "rel",
+     "npc": "npc.victor",
+     "axis": "intimacy",
+     "delta": 6
+    },
+    {
+     "type": "memory",
+     "npc": "npc.victor",
+     "tag": "fellow_veteran",
+     "importance": 4,
+     "valence": 4,
+     "text": "同樣是北境老兵"
+    }
+   ]
+  },
+  {
+   "id": "license",
+   "label": "出示詩人執照",
+   "keywords": [
+    "執照"
+   ],
+   "text": [
+    {
+     "text": "維克多仔細檢查了你的執照，確認火漆印是真的。「靜鐘會核發，效期還有兩年。可以。」他把執照還給你，「守規矩。」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "class",
+      "in": [
+       "class.bard"
+      ]
+     },
+     {
+      "type": "item",
+      "id": "item.bard_license",
+      "gte": 1
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "rel",
+     "npc": "npc.victor",
+     "axis": "trust",
+     "delta": 5
+    },
+    {
+     "type": "flag",
+     "id": "victor_checked_license",
+     "value": true
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「不歸我管。」"
+  },
+  {
+   "text": "「去問別人。我在值勤。」"
+  }
+ ],
+ "observe": [
+  {
+   "text": "維克多巡邏時總是走同一條路線，每經過一個巷口都會往裡看一眼。"
+  },
+  {
+   "text": "他的手一直沒離開過劍柄。"
+  }
+ ],
+ "playerRel": {
+  "trust": -5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.seren",
+   "axes": {
+    "trust": -30,
+    "hostility": 20
+   },
+   "label": "懷疑對象"
+  },
+  {
+   "npc": "npc.orm",
+   "axes": {
+    "respect": 30,
+    "familiarity": 50
+   },
+   "label": "常去的酒館"
+  },
+  {
+   "npc": "npc.karl",
+   "axes": {
+    "trust": -10
+   },
+   "label": "不守規矩的獵人"
+  }
+ ],
+ "romanceable": true,
+ "sociability": 0.3
+}

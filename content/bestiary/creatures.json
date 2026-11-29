@@ -1,0 +1,407 @@
+[
+ {
+  "id": "cr.mist_wolf",
+  "name": "霧狼",
+  "category": "beast",
+  "habitat": [
+   "loc.forest_edge",
+   "loc.bell_grove"
+  ],
+  "active": "清晨與黃昏",
+  "diet": "肉食：鹿、野兔，飢餓時會偷獵人的陷阱。",
+  "hostile": true,
+  "description": "灰白色的大型狼，毛尖帶著銀色的濕氣。據說牠們跟著霧移動，霧散了就消失。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "比一般的狼大一圈，成群行動。"
+   },
+   {
+    "level": 2,
+    "text": "嗅覺極度敏銳——苦根與火晶苔的辛辣氣味會讓牠們打噴嚏、遠離。怕火。"
+   },
+   {
+    "level": 3,
+    "text": "霧狼平常不靠近人類聚落。牠們會南下，通常代表北方有讓牠們害怕的東西。"
+   }
+  ],
+  "stats": {
+   "hp": 14,
+   "ac": 12,
+   "toHit": 3,
+   "damage": "1d6+1",
+   "damageType": "pierce",
+   "initiative": 2,
+   "morale": 0.35,
+   "attackName": "撕咬",
+   "resist": [],
+   "weak": [
+    "fire"
+   ],
+   "immune": [],
+   "special": {
+    "name": "撲倒",
+    "every": 3,
+    "text": "壓低身體，猛地撲了過來！",
+    "damage": "1d4",
+    "status": {
+     "id": "stunned",
+     "turns": 1
+    }
+   }
+  },
+  "drops": [
+   {
+    "item": "item.wolf_pelt",
+    "chance": 0.7,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cr.thorntail_rat",
+  "name": "刺尾鼠",
+  "category": "beast",
+  "habitat": [
+   "loc.forest_edge",
+   "loc.reedbank"
+  ],
+  "active": "夜間",
+  "diet": "雜食：種子、菇類、垃圾。",
+  "hostile": true,
+  "description": "貓一樣大的老鼠，尾巴上長著一排倒刺。單隻很膽小，成群時會圍攻。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "成群出沒，會偷吃營地的糧食。"
+   },
+   {
+    "level": 2,
+    "text": "尾刺有輕微的毒，但只要嚇跑一隻，其他的通常也會跟著逃。"
+   }
+  ],
+  "stats": {
+   "hp": 5,
+   "ac": 10,
+   "toHit": 2,
+   "damage": "1d4",
+   "damageType": "pierce",
+   "initiative": 3,
+   "morale": 0.6,
+   "attackName": "尾刺",
+   "resist": [],
+   "weak": [],
+   "immune": [],
+   "special": {
+    "name": "毒刺",
+    "every": 3,
+    "text": "甩動尾巴，倒刺刺進了皮膚。",
+    "status": {
+     "id": "poisoned",
+     "turns": 2
+    }
+   }
+  },
+  "drops": []
+ },
+ {
+  "id": "cr.hush_beast",
+  "name": "啞獸",
+  "category": "aberration",
+  "habitat": [
+   "loc.old_watchtower"
+  ],
+  "active": "不定",
+  "diet": "聲音。",
+  "hostile": true,
+  "description": "像是被剪掉的一塊黑暗，輪廓模糊，沒有臉。它經過的地方，聲音會消失。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "會吃掉周圍聲音的生物。靠近它時，耳朵會像塞了棉花。"
+   },
+   {
+    "level": 2,
+    "text": "對聲音攻擊完全免疫。害怕神聖的鐘聲與熾熱之物（火焰）。"
+   },
+   {
+    "level": 3,
+    "text": "啞獸不是真正的生物，而是靜默之年留下的「洞」。修復守鈴能讓它消散。"
+   }
+  ],
+  "stats": {
+   "hp": 32,
+   "ac": 13,
+   "toHit": 4,
+   "damage": "1d8+1",
+   "damageType": "arcane",
+   "initiative": 1,
+   "morale": 0.2,
+   "attackName": "吞噬",
+   "resist": [
+    "slash",
+    "pierce"
+   ],
+   "weak": [
+    "fire",
+    "holy"
+   ],
+   "immune": [
+    "sound"
+   ],
+   "special": {
+    "name": "靜默之觸",
+    "every": 2,
+    "text": "朝你伸出一片沒有形狀的黑暗。你的耳朵裡什麼都聽不見了。",
+    "damage": "1d6",
+    "status": {
+     "id": "silenced",
+     "turns": 2
+    }
+   }
+  },
+  "drops": [
+   {
+    "item": "item.hush_essence",
+    "chance": 1,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cr.smuggler",
+  "name": "黑鰻的打手",
+  "category": "humanoid",
+  "habitat": [
+   "loc.dock"
+  ],
+  "active": "深夜",
+  "diet": "—",
+  "hostile": true,
+  "description": "河上走私集團的打手，穿著塗了焦油的黑衣服。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "為黑鰻工作的打手，夜裡在渡口出沒。"
+   },
+   {
+    "level": 2,
+    "text": "打不過就跑，從不為黑鰻拚命。"
+   }
+  ],
+  "stats": {
+   "hp": 16,
+   "ac": 12,
+   "toHit": 3,
+   "damage": "1d6+1",
+   "damageType": "blunt",
+   "initiative": 1,
+   "morale": 0.4,
+   "attackName": "短棍",
+   "resist": [],
+   "weak": [],
+   "immune": []
+  },
+  "drops": []
+ },
+ {
+  "id": "cr.bell_moth",
+  "name": "鈴蛾",
+  "category": "insect",
+  "habitat": [
+   "loc.bell_grove"
+  ],
+  "active": "夜間",
+  "diet": "花蜜與鈴草的花粉。",
+  "hostile": false,
+  "description": "翅膀上有銀色鱗粉的大蛾。牠們拍翅時會發出幾乎聽不見的叮鈴聲。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "夜裡聚集在掛鈴附近。"
+   },
+   {
+    "level": 2,
+    "text": "鱗粉輕輕搖晃就會發出微弱的鈴聲，藥草師拿來做鎮靜劑。"
+   },
+   {
+    "level": 3,
+    "text": "鈴蛾只在守鈴附近繁殖。牠們越少，代表守鈴越弱。"
+   }
+  ],
+  "drops": []
+ },
+ {
+  "id": "cr.reed_heron",
+  "name": "蘆鷺",
+  "category": "bird",
+  "habitat": [
+   "loc.reedbank",
+   "loc.dock"
+  ],
+  "active": "白天",
+  "diet": "小魚、青蛙。",
+  "hostile": false,
+  "description": "白蘆渡的象徵，雪白的大型涉禽。站著不動的時候，像一根插在水裡的蘆葦。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "常站在淺灘上捕魚。"
+   },
+   {
+    "level": 2,
+    "text": "蘆鷺聚集的地方，水裡的魚一定多。"
+   }
+  ],
+  "drops": []
+ },
+ {
+  "id": "cr.stoneback_otter",
+  "name": "石背獺",
+  "category": "beast",
+  "habitat": [
+   "loc.reedbank"
+  ],
+  "active": "清晨與傍晚",
+  "diet": "魚、河蚌。",
+  "hostile": false,
+  "description": "背上長著灰色硬甲的水獺。會用肚子上的石頭敲開河蚌，敲完把石頭藏在腋下。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "淘氣，會偷釣客的魚。"
+   },
+   {
+    "level": 2,
+    "text": "石背獺吃剩的河蚌殼堆附近，常常能找到珍珠。"
+   }
+  ],
+  "drops": []
+ },
+ {
+  "id": "cr.silver_trout",
+  "name": "銀鱗鱒",
+  "category": "fish",
+  "habitat": [
+   "loc.dock"
+  ],
+  "active": "白天",
+  "diet": "水生昆蟲。",
+  "hostile": false,
+  "description": "緹恩河上游的鱒魚，春秋兩季游到白蘆渡。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "春天與秋天最容易釣到。"
+   },
+   {
+    "level": 2,
+    "text": "牠們喜歡逆流處，餌要沉得深一點。"
+   }
+  ],
+  "drops": []
+ },
+ {
+  "id": "cr.mist_eel",
+  "name": "霧鰻",
+  "category": "fish",
+  "habitat": [
+   "loc.dock"
+  ],
+  "active": "起霧的清晨",
+  "diet": "未知。",
+  "hostile": false,
+  "description": "身體半透明的鰻魚，只在起霧的清晨浮上水面。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "只在霧天的清晨出現，非常稀有。"
+   },
+   {
+    "level": 2,
+    "text": "漁夫說霧鰻是溺水者的夢變成的。這當然是迷信。大概。"
+   }
+  ],
+  "drops": []
+ },
+ {
+  "id": "cr.moss_toad",
+  "name": "苔背蟾",
+  "category": "amphibian",
+  "habitat": [
+   "loc.bell_grove",
+   "loc.reedbank"
+  ],
+  "active": "雨天",
+  "diet": "昆蟲。",
+  "hostile": false,
+  "description": "背上長滿苔蘚的大蟾蜍，一動也不動的時候根本分不出是石頭還是動物。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "雨天會出來在苔蘚上曬雨。"
+   },
+   {
+    "level": 2,
+    "text": "背上的黏液有止血效果，但聞起來很臭。"
+   }
+  ],
+  "drops": []
+ },
+ {
+  "id": "cr.lantern_sprite",
+  "name": "燈菇精",
+  "category": "spirit",
+  "habitat": [
+   "loc.bell_grove"
+  ],
+  "active": "夜間",
+  "diet": "月光與輕聲細語（希瑪的推測）。",
+  "hostile": false,
+  "description": "巴掌大的小精怪，頭上頂著一朵發光的菇。害羞、好奇，喜歡收集亮晶晶的東西。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "夜裡在鈴木深處出現，一被注意就躲起來。"
+   },
+   {
+    "level": 2,
+    "text": "喜歡被人輕聲說話。如果送牠燈菇，牠可能會帶你去牠藏東西的地方。"
+   },
+   {
+    "level": 3,
+    "text": "燈菇精是森林的記憶。牠們記得守鈴人的歌。"
+   }
+  ],
+  "drops": []
+ },
+ {
+  "id": "cr.whitespot_deer",
+  "name": "白斑角鹿",
+  "category": "beast",
+  "habitat": [
+   "loc.forest_edge"
+  ],
+  "active": "清晨",
+  "diet": "嫩葉與蘑菇。",
+  "hostile": false,
+  "description": "身上有雪花般白斑的鹿，角像兩叢枯枝。非常警覺，一聲腳步就會逃走。",
+  "lore": [
+   {
+    "level": 1,
+    "text": "清晨會到林緣的草地吃草。"
+   },
+   {
+    "level": 2,
+    "text": "牠們吃燈菇，所以糞便在夜裡會微微發光。獵人靠這個追蹤牠們。"
+   }
+  ],
+  "drops": []
+ }
+]

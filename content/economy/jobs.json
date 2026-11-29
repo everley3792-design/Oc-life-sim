@@ -1,0 +1,103 @@
+[
+ {
+  "id": "job.tavern_shift",
+  "name": "酒館幫工",
+  "employer": "npc.orm",
+  "location": "loc.tavern",
+  "hours": [
+   11,
+   21
+  ],
+  "shiftHours": 4,
+  "basePay": 30,
+  "skill": "skill.cooking",
+  "ability": "dex",
+  "dc": 11,
+  "needs": {
+   "hunger": 30,
+   "fun": -8,
+   "hygiene": -10
+  },
+  "description": "洗碗、端盤子、招呼客人。附一頓員工餐。",
+  "text": {
+   "success": "四個小時裡{我}洗了三桶碗、端了上百個盤子。奧姆收工時點了點頭——對他來說這已經是很高的評價了。",
+   "partial": "{我}打破了一個杯子，還把麥酒端錯了桌。奧姆嘆了口氣，扣了一點工錢。",
+   "failure": "這一班簡直是災難。{我}灑了一整盤燉菜在客人身上。奧姆揉著額頭，只付了一半。"
+  }
+ },
+ {
+  "id": "job.dock_haul",
+  "name": "渡口卸貨",
+  "employer": "npc.gren",
+  "location": "loc.dock",
+  "hours": [
+   6,
+   14
+  ],
+  "shiftHours": 4,
+  "basePay": 30,
+  "skill": "skill.defense",
+  "ability": "str",
+  "dc": 12,
+  "needs": {
+   "hygiene": -20,
+   "fun": -10
+  },
+  "description": "搬麻袋、捆纜繩、把貨卸上棧道。",
+  "text": {
+   "success": "一袋又一袋的麥子和鹽從船上搬到棧道。{我}的肩膀痠得要命，但葛倫拍了拍{我的}背：「好手。」",
+   "partial": "{我}搬得有點慢，有一袋麥子還差點掉進河裡。",
+   "failure": "{我}在棧道上滑了一跤，整袋鹽倒進了河裡。葛倫什麼都沒說，但工錢少了一半。"
+  }
+ },
+ {
+  "id": "job.smithy_bellows",
+  "name": "鍛鐵坊拉風箱",
+  "employer": "npc.garda",
+  "location": "loc.smithy",
+  "hours": [
+   8,
+   17
+  ],
+  "shiftHours": 3,
+  "basePay": 25,
+  "skill": "skill.smithing",
+  "ability": "con",
+  "dc": 12,
+  "needs": {
+   "thirst": -25,
+   "hygiene": -15,
+   "fun": -6
+  },
+  "description": "拉風箱、搬鐵料、遞工具。很熱。",
+  "text": {
+   "success": "{我}照著嘉妲的節奏拉風箱，爐火一直維持在漂亮的櫻桃紅。她敲完最後一錘，罕見地說了聲：「不錯。」",
+   "partial": "爐火時大時小，嘉妲瞪了{我}好幾次。",
+   "failure": "風箱拉得太猛，火星濺了一地。嘉妲把{我}趕出去：「去外面冷靜一下。」"
+  }
+ },
+ {
+  "id": "job.herb_sorting",
+  "name": "分揀藥草",
+  "employer": "npc.sima",
+  "location": "loc.herbalist",
+  "hours": [
+   9,
+   19
+  ],
+  "shiftHours": 3,
+  "basePay": 20,
+  "skill": "skill.herbalism",
+  "ability": "int",
+  "dc": 11,
+  "needs": {
+   "fun": -4
+  },
+  "description": "把乾燥的藥草分類、秤重、裝罐。",
+  "text": {
+   "success": "{我}把藥草一罐一罐分好，連希瑪貼錯的三個標籤都改正了。「天啊，你是天才嗎？」",
+   "partial": "大部分都分對了，但苦根和安神葉好像混了一點。希瑪說：「沒關係，喝起來只是會比較苦。」",
+   "failure": "{我}把兩種不該放在一起的粉末放在一起了。噗的一聲，一小團綠煙冒了出來。希瑪的耳朵捲了起來。"
+  }
+ }
+]

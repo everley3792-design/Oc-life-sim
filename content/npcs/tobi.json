@@ -1,0 +1,366 @@
+{
+ "id": "npc.tobi",
+ "name": "托比",
+ "fullName": "托比・赤尾",
+ "aliases": [
+  "托比",
+  "學徒",
+  "狐狸"
+ ],
+ "unknownName": "狐耳學徒",
+ "age": 19,
+ "race": "race.fenn",
+ "gender": "男性",
+ "pronoun": "他",
+ "occupation": "鍛鐵坊學徒",
+ "appearance": "瘦高的狐系芬族青年，赤茶色的耳朵總是轉來轉去。尾巴尖被火星燒禿了一小塊。手上滿是細小的燙傷，指甲縫裡永遠有煤灰。",
+ "personality": [
+  "緊張",
+  "認真",
+  "渴望被認可",
+  "容易臉紅"
+ ],
+ "voice": "說話快，說到一半常常停下來確認對方有沒有生氣。緊張時耳朵會往後貼。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "嘉妲的學徒，三年前從上游的芬族村落來到白蘆渡。"
+  },
+  {
+   "familiarity": 20,
+   "text": "最大的心願是得到嘉妲的一句稱讚。三年來一次都沒有過。"
+  }
+ ],
+ "goals": [
+  "打出一把讓師傅點頭的劍"
+ ],
+ "likes": [
+  "metal",
+  "meat",
+  "toy"
+ ],
+ "dislikes": [
+  "weather_storm",
+  "alcohol"
+ ],
+ "loved": [
+  "item.carved_bird",
+  "item.meat_pie"
+ ],
+ "home": "loc.home_garda",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 6,
+   "location": "loc.home_garda",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "location": "loc.home_garda",
+   "activity": "吃早餐",
+   "available": true
+  },
+  {
+   "from": 7,
+   "to": 18,
+   "location": "loc.smithy",
+   "activity": "打雜、拉風箱",
+   "available": true
+  },
+  {
+   "from": 18,
+   "to": 20,
+   "location": "loc.dock",
+   "activity": "在棧道邊發呆",
+   "available": true
+  },
+  {
+   "from": 20,
+   "to": 24,
+   "location": "loc.home_garda",
+   "activity": "偷偷練習",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「啊、歡、歡迎！師傅在那邊——不是，你是找我嗎？」托比的耳朵豎了起來。"
+  },
+  {
+   "text": "「是你！」托比的尾巴不自覺地搖了一下。",
+   "when": {
+    "type": "rel",
+    "npc": "npc.tobi",
+    "axis": "affinity",
+    "gte": 20
+   }
+  },
+  {
+   "text": "托比看到你，耳朵動了動，下意識地伸出手腕——然後又不好意思地縮回去。「抱、抱歉，芬族的習慣。」",
+   "when": {
+    "type": "race",
+    "in": [
+     "race.fenn"
+    ]
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「師傅今天又說我的刀歪了。可是我量過，只歪了半根頭髮那麼寬……好啦，半根也是歪。」"
+  },
+  {
+   "text": "「莉拉小時候會偷酒館的蜂蜜蛋糕分我吃。現在她都不分了，說我長大了。」"
+  },
+  {
+   "text": "「你知道嗎，鐵燒到這個顏色——」他指著爐火，「就是『櫻桃紅』，這時候淬火最漂亮。」"
+  },
+  {
+   "text": "「打雷的時候我會忍不住躲到桌子底下。不要告訴別人。」",
+   "when": {
+    "type": "weather",
+    "in": [
+     "storm"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "blade",
+   "label": "兵器架底下那把劍",
+   "keywords": [
+    "劍",
+    "短劍",
+    "兵器架",
+    "作品",
+    "你打的"
+   ],
+   "text": [
+    {
+     "text": "托比的耳朵唰地貼平。「你、你看到了？那是……我自己打的。第一把。」他絞著手指，「我不敢給師傅看。她一定會說它是廢鐵。你……你覺得呢？說實話。」"
+    }
+   ],
+   "when": {
+    "type": "flag",
+    "id": "examined_tobi_blade"
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.tobi_blade",
+     "op": "start"
+    }
+   ],
+   "choices": [
+    {
+     "id": "honest",
+     "label": "「劍身歪了，但刃口磨得很好。你很用心。」",
+     "check": {
+      "ability": "wis",
+      "dc": 11,
+      "skill": "skill.insight",
+      "tags": [
+       "social"
+      ]
+     },
+     "outcomes": {
+      "success": {
+       "text": "托比愣住了。然後他的耳朵慢慢豎了起來。「……刃口？你看得出來？」他把劍拿出來，手指撫過刃口，「我磨了七天。」他深吸一口氣，「我、我要拿去給師傅看。」",
+       "effects": [
+        {
+         "type": "quest",
+         "id": "q.tobi_blade",
+         "op": "stage",
+         "stage": "show"
+        },
+        {
+         "type": "rel",
+         "npc": "npc.tobi",
+         "axis": "trust",
+         "delta": 8
+        },
+        {
+         "type": "rel",
+         "npc": "npc.tobi",
+         "axis": "affinity",
+         "delta": 4
+        }
+       ]
+      },
+      "failure": {
+       "text": "「歪了……果然。」托比的耳朵垂了下去。你的話說得太直了，他沒聽見後半句。",
+       "effects": [
+        {
+         "type": "rel",
+         "npc": "npc.tobi",
+         "axis": "affinity",
+         "delta": -2
+        },
+        {
+         "type": "quest",
+         "id": "q.tobi_blade",
+         "op": "stage",
+         "stage": "show"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "flatter",
+     "label": "「很完美，嘉妲一定會喜歡。」",
+     "result": {
+      "text": "「真、真的嗎？！」托比整個人亮了起來，抱著劍就往師傅那邊衝——",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.tobi_blade",
+        "op": "stage",
+        "stage": "show"
+       },
+       {
+        "type": "flag",
+        "id": "tobi_flattered",
+        "value": true
+       },
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "affinity",
+        "delta": 3
+       }
+      ]
+     }
+    },
+    {
+     "id": "blunt",
+     "label": "「是廢鐵。」",
+     "result": {
+      "text": "托比的臉一下子白了。他把劍塞回架子底下，再也沒有看你一眼。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "affinity",
+        "delta": -10
+       },
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "trust",
+        "delta": -5
+       },
+       {
+        "type": "memory",
+        "npc": "npc.tobi",
+        "tag": "called_trash",
+        "importance": 3,
+        "valence": -4,
+        "text": "說他的劍是廢鐵"
+       },
+       {
+        "type": "quest",
+        "id": "q.tobi_blade",
+        "op": "fail"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "garda",
+   "label": "你師傅",
+   "keywords": [
+    "師傅",
+    "嘉妲"
+   ],
+   "text": [
+    {
+     "text": "「師傅很厲害。真的。她可以聽聲音就知道鐵裡面有沒有氣泡。」托比壓低聲音，「可是她從來不誇人。三年了，一次都沒有。」"
+    }
+   ]
+  },
+  {
+   "id": "fenn",
+   "label": "芬族的事",
+   "keywords": [
+    "芬族",
+    "家鄉",
+    "習慣",
+    "手腕"
+   ],
+   "text": [
+    {
+     "text": "「芬族見面要聞手腕，記住對方的味道。」托比撓撓頭，「在鎮上這樣做，大家會嚇一跳。所以我都改成握手了。」"
+    },
+    {
+     "text": "托比伸出手腕，有點害羞地讓你聞。「你是第一個在鎮上跟我這樣打招呼的人。」",
+     "when": {
+      "type": "race",
+      "in": [
+       "race.fenn"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "type": "discover",
+     "kind": "lore",
+     "id": "lore.fenn_custom",
+     "level": 1
+    },
+    {
+     "type": "rel",
+     "npc": "npc.tobi",
+     "axis": "intimacy",
+     "delta": 3
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「我、我不知道……對不起。」"
+  },
+  {
+   "text": "托比的耳朵轉了轉。「師傅可能知道？」"
+  }
+ ],
+ "observe": [
+  {
+   "text": "托比拉風箱的時候，眼睛一直偷偷瞄著兵器架最底層。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.garda",
+   "axes": {
+    "respect": 80,
+    "affinity": 55,
+    "dependence": 50
+   },
+   "label": "師傅"
+  },
+  {
+   "npc": "npc.lila",
+   "axes": {
+    "affinity": 60,
+    "familiarity": 70,
+    "romance": 20
+   },
+   "label": "青梅竹馬"
+  }
+ ],
+ "romanceable": true,
+ "sociability": 0.55
+}

@@ -1,0 +1,371 @@
+[
+ {
+  "id": "trait.introvert",
+  "name": "內向",
+  "description": "獨處時才真正充電。社交消耗較多，但獨處時不容易無聊。",
+  "excludes": [
+   "trait.extrovert"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "knowledge",
+     "perception"
+    ],
+    "mod": 1,
+    "label": "內向的專注"
+   }
+  ],
+  "needRates": {
+   "social": 0.7,
+   "fun": 0.9
+  },
+  "tendency": "喜歡安靜的角落，聊天時話不多，但記得每一個細節。"
+ },
+ {
+  "id": "trait.extrovert",
+  "name": "外向",
+  "description": "在人群裡才覺得活著。",
+  "excludes": [
+   "trait.introvert"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "social"
+    ],
+    "mod": 1,
+    "label": "外向的熱情"
+   }
+  ],
+  "needRates": {
+   "social": 1.35
+  },
+  "tendency": "會主動搭話，獨處太久會坐立難安。"
+ },
+ {
+  "id": "trait.generous",
+  "name": "慷慨",
+  "description": "對朋友和陌生人都大方。",
+  "excludes": [
+   "trait.selfish",
+   "trait.greedy"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "persuasion"
+    ],
+    "mod": 1,
+    "label": "慷慨的誠意"
+   }
+  ],
+  "needRates": {},
+  "tendency": "送禮與請客時，對方的好感成長更穩定。"
+ },
+ {
+  "id": "trait.selfish",
+  "name": "自私",
+  "description": "先顧好自己，其他再說。",
+  "excludes": [
+   "trait.generous"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "haggle"
+    ],
+    "mod": 1,
+    "label": "錙銖必較"
+   }
+  ],
+  "needRates": {},
+  "tendency": "在利益上不太讓步。"
+ },
+ {
+  "id": "trait.brave",
+  "name": "勇敢",
+  "description": "害怕也會往前走。",
+  "excludes": [
+   "trait.timid"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "fear",
+     "combat"
+    ],
+    "mod": 1,
+    "label": "勇氣"
+   }
+  ],
+  "needRates": {},
+  "tendency": "面對危險時不容易退縮。"
+ },
+ {
+  "id": "trait.timid",
+  "name": "膽小",
+  "description": "任何聲響都讓你多看兩眼。",
+  "excludes": [
+   "trait.brave"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "fear"
+    ],
+    "mod": -2,
+    "label": "膽怯"
+   },
+   {
+    "tags": [
+     "perception",
+     "stealth"
+    ],
+    "mod": 1,
+    "label": "小心翼翼"
+   }
+  ],
+  "needRates": {},
+  "tendency": "容易緊張，但也比較早發現危險。"
+ },
+ {
+  "id": "trait.curious",
+  "name": "好奇",
+  "description": "看到門就想推開。",
+  "excludes": [],
+  "checkMods": [
+   {
+    "tags": [
+     "knowledge",
+     "perception"
+    ],
+    "mod": 1,
+    "label": "好奇心"
+   }
+  ],
+  "needRates": {
+   "fun": 1.15
+  },
+  "tendency": "喜歡探索與發問，無聊得比較快。"
+ },
+ {
+  "id": "trait.suspicious",
+  "name": "多疑",
+  "description": "每個人都有所隱瞞。",
+  "excludes": [
+   "trait.idealist"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "insight"
+    ],
+    "mod": 2,
+    "label": "多疑"
+   },
+   {
+    "tags": [
+     "persuasion"
+    ],
+    "mod": -1,
+    "label": "不信任人"
+   }
+  ],
+  "needRates": {},
+  "tendency": "擅長看穿謊言，但不容易讓人敞開心房。"
+ },
+ {
+  "id": "trait.humorous",
+  "name": "幽默",
+  "description": "再糟的處境都能說出一句笑話。",
+  "excludes": [],
+  "checkMods": [
+   {
+    "tags": [
+     "performance",
+     "social"
+    ],
+    "mod": 1,
+    "label": "幽默感"
+   }
+  ],
+  "needRates": {
+   "fun": 0.85
+  },
+  "tendency": "笑話能化解尷尬，有時也會在不該笑的時候笑。"
+ },
+ {
+  "id": "trait.cold",
+  "name": "冷漠",
+  "description": "情緒是別人的事。",
+  "excludes": [
+   "trait.gentle"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "fear"
+    ],
+    "mod": 1,
+    "label": "不為所動"
+   },
+   {
+    "tags": [
+     "persuasion"
+    ],
+    "mod": -1,
+    "label": "冷淡"
+   }
+  ],
+  "needRates": {
+   "social": 0.8
+  },
+  "tendency": "不容易受動搖，也不容易被親近。"
+ },
+ {
+  "id": "trait.gentle",
+  "name": "溫柔",
+  "description": "說話之前，先想對方會不會痛。",
+  "excludes": [
+   "trait.cold",
+   "trait.hot_tempered"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "persuasion",
+     "animals"
+    ],
+    "mod": 1,
+    "label": "溫柔"
+   },
+   {
+    "tags": [
+     "intimidation"
+    ],
+    "mod": -2,
+    "label": "狠不下心"
+   }
+  ],
+  "needRates": {},
+  "tendency": "安撫人與動物都很拿手。"
+ },
+ {
+  "id": "trait.hot_tempered",
+  "name": "暴躁",
+  "description": "火氣來得快，去得也快。",
+  "excludes": [
+   "trait.gentle"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "intimidation"
+    ],
+    "mod": 2,
+    "label": "怒氣"
+   },
+   {
+    "tags": [
+     "etiquette",
+     "insight"
+    ],
+    "mod": -1,
+    "label": "沉不住氣"
+   }
+  ],
+  "needRates": {},
+  "tendency": "容易起衝突，但沒人敢小看你。"
+ },
+ {
+  "id": "trait.perfectionist",
+  "name": "完美主義",
+  "description": "做不好不如不做。",
+  "excludes": [
+   "trait.lazy"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "craft",
+     "labor"
+    ],
+    "mod": 1,
+    "label": "一絲不苟"
+   }
+  ],
+  "needRates": {
+   "fun": 1.1
+  },
+  "tendency": "工作品質高，但壓力也大。"
+ },
+ {
+  "id": "trait.lazy",
+  "name": "懶散",
+  "description": "能明天做的事，何必今天做。",
+  "excludes": [
+   "trait.perfectionist"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "labor"
+    ],
+    "mod": -1,
+    "label": "提不起勁"
+   }
+  ],
+  "needRates": {
+   "energy": 0.85,
+   "comfort": 1.15
+  },
+  "tendency": "精力消耗慢，但工作時常常打混。"
+ },
+ {
+  "id": "trait.greedy",
+  "name": "貪婪",
+  "description": "錢不是萬能，但沒有錢萬萬不能。",
+  "excludes": [
+   "trait.generous"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "haggle",
+     "trade"
+    ],
+    "mod": 2,
+    "label": "對錢敏銳"
+   }
+  ],
+  "needRates": {},
+  "tendency": "對價錢極度敏感。"
+ },
+ {
+  "id": "trait.idealist",
+  "name": "理想主義",
+  "description": "世界可以更好，而你打算證明這一點。",
+  "excludes": [
+   "trait.suspicious"
+  ],
+  "checkMods": [
+   {
+    "tags": [
+     "persuasion"
+    ],
+    "mod": 2,
+    "label": "理想的光"
+   },
+   {
+    "tags": [
+     "insight"
+    ],
+    "mod": -1,
+    "label": "相信人性"
+   }
+  ],
+  "needRates": {},
+  "tendency": "能打動人，但也容易被騙。"
+ }
+]

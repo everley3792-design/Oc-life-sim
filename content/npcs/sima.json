@@ -1,0 +1,323 @@
+{
+ "id": "npc.sima",
+ "name": "希瑪",
+ "fullName": "希瑪・露根",
+ "aliases": [
+  "希瑪",
+  "藥草師",
+  "藥師",
+  "煉金術師",
+  "兔子"
+ ],
+ "unknownName": "兔耳藥草師",
+ "age": 31,
+ "race": "race.fenn",
+ "gender": "女性",
+ "pronoun": "她",
+ "occupation": "露根藥草屋店主",
+ "appearance": "兔系芬族，長長的雪白耳朵一隻豎著、一隻總是垂著。眼鏡架在鼻尖上，鏡片上有乾掉的藥漬。袖子永遠捲到手肘，手臂上用墨水寫著備忘錄。",
+ "personality": [
+  "好奇",
+  "話多",
+  "散漫",
+  "熱情"
+ ],
+ "voice": "說話跳躍，一句話裡可以換三個話題。興奮時耳朵會整個豎起來。",
+ "bio": [
+  {
+   "familiarity": 0,
+   "text": "露根藥草屋的店主，什麼都研究，什麼都賣。"
+  },
+  {
+   "familiarity": 20,
+   "text": "原本是王都藥學院的研究員，因為「把實驗室炸掉三次」而被禮貌地請走。"
+  },
+  {
+   "familiarity": 40,
+   "text": "偷偷喜歡獵人卡爾。每次卡爾來送貨，她都會不小心打翻東西。"
+  }
+ ],
+ "goals": [
+  "寫完《蘆風谷藥草全誌》",
+  "捕捉一隻啞獸做研究"
+ ],
+ "likes": [
+  "herb",
+  "flower",
+  "book",
+  "mushroom",
+  "sweet"
+ ],
+ "dislikes": [
+  "alcohol",
+  "weather_clear"
+ ],
+ "loved": [
+  "item.lantern_cap",
+  "item.moth_dust",
+  "item.honey_cake"
+ ],
+ "home": "loc.home_sima",
+ "schedule": [
+  {
+   "from": 0,
+   "to": 7,
+   "location": "loc.home_sima",
+   "activity": "睡覺",
+   "available": false
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "location": "loc.forest_edge",
+   "activity": "採集藥草",
+   "available": true,
+   "days": [
+    6
+   ]
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "location": "loc.home_sima",
+   "activity": "煮早餐（又燒焦了）",
+   "available": true
+  },
+  {
+   "from": 8,
+   "to": 20,
+   "location": "loc.herbalist",
+   "activity": "調藥",
+   "available": true
+  },
+  {
+   "from": 20,
+   "to": 24,
+   "location": "loc.home_sima",
+   "activity": "寫筆記",
+   "available": false
+  }
+ ],
+ "greetings": [
+  {
+   "text": "「歡迎！要買藥？賣草？還是單純來聊天？都可以！」"
+  },
+  {
+   "text": "「啊，你來得正好！你聞聞看這個——不對，還是不要聞好了。」",
+   "when": {
+    "type": "rel",
+    "npc": "npc.sima",
+    "axis": "familiarity",
+    "gte": 15
+   }
+  },
+  {
+   "text": "希瑪看見你，一隻耳朵豎了起來。「你身上有鈴木深處的味道！苔蘚、燈菇，還有一點點……靜默？」",
+   "when": {
+    "type": "discovered",
+    "kind": "location",
+    "id": "loc.bell_grove"
+   }
+  }
+ ],
+ "smalltalk": [
+  {
+   "text": "「你知道嗎，鈴草的花粉在顯微鏡下看起來就像一個一個小鈴鐺！真的！我還沒有顯微鏡，但我確定！」"
+  },
+  {
+   "text": "「卡爾？卡爾怎麼了？我沒有在等他。我只是剛好站在窗邊。」耳朵變成了粉紅色。"
+  },
+  {
+   "text": "「晴天最討厭了，藥草都曬得軟趴趴的。我喜歡陰天，陰天什麼都剛剛好。」"
+  },
+  {
+   "text": "「我在寫一本書，《蘆風谷藥草全誌》。目前寫到第三頁。前兩頁是目錄。」"
+  }
+ ],
+ "topics": [
+  {
+   "id": "bellweed",
+   "label": "你在研究什麼？",
+   "keywords": [
+    "研究",
+    "鈴草",
+    "實驗",
+    "藥草"
+   ],
+   "text": [
+    {
+     "text": "「鈴草！」希瑪的兩隻耳朵同時豎起來，「它是唯一能讓耳鳴安靜下來的藥草。我懷疑它跟森林裡的鈴有關係——鈴草只長在掛鈴的樹下，你不覺得很奇怪嗎？我需要五份新鮮的鈴草做實驗，可是鈴木深處太遠了……」她期待地看著你。"
+    }
+   ],
+   "effects": [
+    {
+     "type": "quest",
+     "id": "q.sima_bellweed",
+     "op": "start"
+    }
+   ]
+  },
+  {
+   "id": "deliver_bellweed",
+   "label": "交出五份鈴草",
+   "keywords": [
+    "鈴草",
+    "交給",
+    "給你"
+   ],
+   "text": [
+    {
+     "text": "希瑪抱著鈴草轉了一圈。「完美！新鮮的！還帶著露水！」她立刻開始搗藥，「謝禮給你——鈴草膏，我獨家配方。耳朵嗡嗡叫的時候抹一點。還有這個，研究經費！」"
+    }
+   ],
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "quest",
+      "id": "q.sima_bellweed",
+      "state": "active"
+     },
+     {
+      "type": "item",
+      "id": "item.bellweed",
+      "gte": 5
+     }
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "type": "item",
+     "id": "item.bellweed",
+     "delta": -5
+    },
+    {
+     "type": "quest",
+     "id": "q.sima_bellweed",
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "id": "hush_beast",
+   "label": "啞獸是什麼？",
+   "keywords": [
+    "啞獸",
+    "吃聲音",
+    "怪物",
+    "靜默"
+   ],
+   "text": [
+    {
+     "text": "「啞獸！」希瑪壓低聲音，眼睛發亮，「會吃聲音的生物。古書上說，靜默之年之後，世界上留下了一些『洞』——聲音被吃掉之後留下的空缺。有些東西就住在那些洞裡。它們很怕兩種東西：神聖的鐘聲，還有……火？書上寫的是『熾熱之物』，我覺得應該是火。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "discover",
+     "kind": "creature",
+     "id": "cr.hush_beast",
+     "level": 1
+    },
+    {
+     "type": "flag",
+     "id": "knows_hush_beast",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "deterrent",
+   "label": "有什麼能讓狼離開嗎？",
+   "keywords": [
+    "狼",
+    "霧狼",
+    "驅狼",
+    "香囊",
+    "趕走"
+   ],
+   "text": [
+    {
+     "text": "「狼？霧狼嗎？」希瑪眨眨眼，「霧狼的鼻子超級敏感。苦根加火晶苔做成香囊，牠們聞到就會打噴嚏然後跑掉！我可以幫你做，材料自備，手工費十銅。」"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flag",
+     "id": "knows_deterrent",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "karl",
+   "label": "你和卡爾……",
+   "keywords": [
+    "卡爾",
+    "獵人",
+    "喜歡"
+   ],
+   "text": [
+    {
+     "text": "希瑪手上的瓶子差點掉下去。「什、什麼？卡爾？他、他是我的供應商！他賣毛皮和獸骨給我做研究！就這樣！」兩隻耳朵都變成了粉紅色。"
+    }
+   ],
+   "when": {
+    "type": "flag",
+    "id": "heard_gossip"
+   }
+  },
+  {
+   "id": "work",
+   "label": "需要幫忙嗎？",
+   "keywords": [
+    "工作",
+    "打工",
+    "幫忙"
+   ],
+   "text": [
+    {
+     "text": "「需要！超需要！幫我分揀藥草，三小時二十銅。分錯的話……嗯，可能會有一點點小爆炸。」"
+    }
+   ]
+  }
+ ],
+ "unknownTopic": [
+  {
+   "text": "「不知道！但聽起來很值得研究！」"
+  },
+  {
+   "text": "希瑪的耳朵轉了一圈。「我記下來了，等我查到再告訴你。」她在手臂上寫了一行字。"
+  }
+ ],
+ "observe": [
+  {
+   "text": "希瑪一邊搗藥一邊自言自語，偶爾停下來在手臂上記筆記。"
+  }
+ ],
+ "playerRel": {
+  "affinity": 5
+ },
+ "npcRels": [
+  {
+   "npc": "npc.karl",
+   "axes": {
+    "affinity": 60,
+    "romance": 45,
+    "familiarity": 50
+   },
+   "label": "暗戀的人"
+  },
+  {
+   "npc": "npc.elenor",
+   "axes": {
+    "respect": 40
+   },
+   "label": "常客"
+  }
+ ],
+ "romanceable": true,
+ "shop": "shop.herbalist",
+ "sociability": 0.8
+}

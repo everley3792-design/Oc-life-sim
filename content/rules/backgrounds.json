@@ -1,0 +1,46 @@
+[
+  {
+    "id": "bg.farmhand", "name": "農家子弟", "playable": true,
+    "summary": "在蘆風谷的麥田裡長大，熟悉土地、牲口與季節。",
+    "description": "你家在白蘆渡上游的村子，世代種麥。今年收成不好，你決定到鎮上找出路——或者，找一個比麥田更大的世界。",
+    "money": 140,
+    "items": [{ "item": "item.bread", "qty": 3 }, { "item": "item.apple", "qty": 4 }, { "item": "item.gathering_knife", "qty": 1 }],
+    "skillRanks": { "skill.farming": 2, "skill.animals": 1, "skill.gathering": 1, "skill.cooking": 1 },
+    "flags": ["bg_farmhand"],
+    "relationships": [{ "npc": "npc.freya", "axes": { "familiarity": 12, "affinity": 8 } }],
+    "intro": "芙蕾雅大嬸每個麥曜都會到你們村子收麥，她應該還記得你。"
+  },
+  {
+    "id": "bg.scholar", "name": "落魄學者", "playable": true,
+    "summary": "曾在王都的書院讀書，因為研究了不該研究的東西而離開。",
+    "description": "你在王都的灰石書院念到第三年，論文題目是「靜默之年的成因」。指導教授在你提交初稿的隔天把你叫進辦公室，然後你就不再是學生了。",
+    "money": 220,
+    "items": [{ "item": "item.journal_book", "qty": 1 }, { "item": "item.ink_set", "qty": 1 }, { "item": "item.tea_leaves", "qty": 2 }],
+    "skillRanks": { "skill.history": 2, "skill.arcana": 1, "skill.languages": 1, "skill.archaeology": 1 },
+    "flags": ["bg_scholar"],
+    "relationships": [{ "npc": "npc.elenor", "axes": { "respect": 10 } }],
+    "intro": "聽說白蘆渡的靜鐘神殿保存著靜默之年前的壁畫。這也是你選擇這裡的原因之一。"
+  },
+  {
+    "id": "bg.veteran", "name": "退役士兵", "playable": true,
+    "summary": "在北境邊防軍服役六年，帶著一身舊傷和一塊軍牌退伍。",
+    "description": "你在霜冠高地的邊防軍待了六年，見過雪崩，也見過人。退伍那天你把軍刀還了回去，卻還留著那塊刻著編號的鐵牌。",
+    "money": 170,
+    "items": [{ "item": "item.dog_tag", "qty": 1 }, { "item": "item.bandage", "qty": 2 }, { "item": "item.dried_rations", "qty": 2 }],
+    "skillRanks": { "skill.tactics": 2, "skill.firstaid": 1, "skill.intimidation": 1, "skill.defense": 1 },
+    "flags": ["bg_veteran"],
+    "relationships": [{ "npc": "npc.victor", "axes": { "respect": 15, "trust": 10, "familiarity": 6 } }],
+    "intro": "白蘆渡的衛兵隊長維克多也是北境出身。軍牌上的編號，他看得懂。"
+  },
+  {
+    "id": "bg.wanderer", "name": "流浪者", "playable": true,
+    "summary": "沒有家鄉，也沒打算有。路就是你的家。",
+    "description": "你記不清自己是在哪裡出生的。你睡過馬廄、渡船和廢棄的神殿，靠一雙腿、一張嘴和一點運氣活到今天。",
+    "money": 70,
+    "items": [{ "item": "item.dried_rations", "qty": 3 }, { "item": "item.fishing_rod", "qty": 1 }, { "item": "item.bait", "qty": 4 }],
+    "skillRanks": { "skill.survival": 2, "skill.stealth": 1, "skill.deception": 1, "skill.fishing": 1 },
+    "flags": ["bg_wanderer"],
+    "relationships": [{ "npc": "npc.seren", "axes": { "familiarity": 10, "affinity": 6 } }],
+    "intro": "上個月你在河谷驛站和一個精靈詩人分過一壺酒。她說要往白蘆渡去。"
+  }
+]

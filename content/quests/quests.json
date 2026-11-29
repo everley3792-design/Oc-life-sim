@@ -1,0 +1,641 @@
+[
+ {
+  "id": "q.newcomer",
+  "title": "新來的人",
+  "giver": "npc.orm",
+  "category": "town",
+  "summary": "剛到白蘆渡，先讓自己安頓下來，認識這個小鎮。",
+  "stages": [
+   {
+    "id": "settle",
+    "journal": "在醉鷺酒館和老闆打個招呼。",
+    "advanceWhen": {
+     "type": "discovered",
+     "kind": "npc",
+     "id": "npc.orm"
+    },
+    "to": "notice"
+   },
+   {
+    "id": "notice",
+    "journal": "去蘆渡市集看看鎮公所貼的告示。",
+    "advanceWhen": {
+     "type": "flag",
+     "id": "read_town_notice"
+    },
+    "to": "temple"
+   },
+   {
+    "id": "temple",
+    "journal": "拜訪鎮上的靜鐘神殿。",
+    "advanceWhen": {
+     "type": "discovered",
+     "kind": "location",
+     "id": "loc.temple"
+    },
+    "to": "complete"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "money",
+    "delta": 20
+   },
+   {
+    "type": "rel",
+    "npc": "npc.orm",
+    "axis": "familiarity",
+    "delta": 3
+   },
+   {
+    "type": "journal",
+    "text": "在白蘆渡安頓了下來。這裡的鈴聲很吵，但吵得讓人安心。"
+   }
+  ],
+  "solutions": [
+   "exploration"
+  ]
+ },
+ {
+  "id": "q.bells",
+  "title": "霧鈴為何響起",
+  "giver": "npc.elenor",
+  "category": "main",
+  "summary": "艾蓮諾說，霧鈴森林的古鈴在無風時自己響起——那是靜默接近的警報。",
+  "stages": [
+   {
+    "id": "grove",
+    "journal": "前往霧鈴森林的鈴木深處，調查鈴聲的來源。",
+    "advanceWhen": {
+     "type": "location",
+     "in": [
+      "loc.bell_grove"
+     ]
+    },
+    "to": "tower"
+   },
+   {
+    "id": "tower",
+    "journal": "鈴聲指向北方的舊瞭望塔。去看看那裡發生了什麼。"
+   },
+   {
+    "id": "shard",
+    "journal": "取得了裂鈴碎片。把它帶回去給艾蓮諾看。"
+   },
+   {
+    "id": "clapper",
+    "journal": "艾蓮諾說守鈴需要新的鈴舌。去找鐵匠嘉妲，她需要三份火晶苔。"
+   },
+   {
+    "id": "restore",
+    "journal": "帶著新鈴舌和一捆麻繩回到守鈴塔，把守鈴掛回去敲響。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "money",
+    "delta": 150
+   },
+   {
+    "type": "rel",
+    "npc": "npc.elenor",
+    "axis": "trust",
+    "delta": 15
+   },
+   {
+    "type": "rel",
+    "npc": "npc.elenor",
+    "axis": "affinity",
+    "delta": 10
+   },
+   {
+    "type": "rel",
+    "npc": "npc.elenor",
+    "axis": "respect",
+    "delta": 15
+   },
+   {
+    "type": "memory",
+    "npc": "npc.elenor",
+    "tag": "restored_bell",
+    "importance": 5,
+    "valence": 5,
+    "text": "修好了霧鈴森林的守鈴"
+   },
+   {
+    "type": "flag",
+    "id": "bells_saved",
+    "value": true
+   },
+   {
+    "type": "xp",
+    "skill": "skill.arcana",
+    "amount": 30
+   },
+   {
+    "type": "journal",
+    "text": "守鈴再次響起。霧鈴森林的鈴，安靜了下來——這一次，是好的那種安靜。"
+   }
+  ],
+  "solutions": [
+   "combat",
+   "stealth",
+   "knowledge",
+   "performance",
+   "fire"
+  ]
+ },
+ {
+  "id": "q.lila_dream",
+  "title": "莉拉的冒險夢",
+  "giver": "npc.lila",
+  "category": "personal",
+  "summary": "莉拉從沒去過鎮外的森林。你答應帶她去林緣看看。",
+  "stages": [
+   {
+    "id": "meet",
+    "journal": "在霧鈴林緣的石牆邊和莉拉碰面。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "rel",
+    "npc": "npc.lila",
+    "axis": "affinity",
+    "delta": 8
+   },
+   {
+    "type": "rel",
+    "npc": "npc.lila",
+    "axis": "intimacy",
+    "delta": 6
+   },
+   {
+    "type": "memory",
+    "npc": "npc.lila",
+    "tag": "forest_trip",
+    "importance": 4,
+    "valence": 4,
+    "text": "一起去了霧鈴森林"
+   }
+  ],
+  "solutions": [
+   "social",
+   "survival"
+  ]
+ },
+ {
+  "id": "q.garda_coal",
+  "title": "爐火不穩",
+  "giver": "npc.garda",
+  "category": "profession",
+  "summary": "嘉妲的爐火因為潮濕的煤而不穩定，她需要火晶苔。",
+  "stages": [
+   {
+    "id": "gather",
+    "journal": "收集三份火晶苔交給嘉妲（鈴木深處或守鈴塔的岩縫裡長著）。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "money",
+    "delta": 90
+   },
+   {
+    "type": "rel",
+    "npc": "npc.garda",
+    "axis": "respect",
+    "delta": 8
+   },
+   {
+    "type": "rel",
+    "npc": "npc.garda",
+    "axis": "affinity",
+    "delta": 4
+   },
+   {
+    "type": "memory",
+    "npc": "npc.garda",
+    "tag": "brought_moss",
+    "importance": 3,
+    "valence": 3,
+    "text": "幫她找來火晶苔"
+   }
+  ],
+  "solutions": [
+   "gathering"
+  ]
+ },
+ {
+  "id": "q.sima_bellweed",
+  "title": "鈴草的研究",
+  "giver": "npc.sima",
+  "category": "profession",
+  "summary": "希瑪懷疑鈴草和森林的古鈴有關，她需要新鮮的樣本。",
+  "stages": [
+   {
+    "id": "gather",
+    "journal": "收集五份鈴草交給希瑪。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "money",
+    "delta": 60
+   },
+   {
+    "type": "item",
+    "id": "item.bellweed_salve",
+    "delta": 2
+   },
+   {
+    "type": "rel",
+    "npc": "npc.sima",
+    "axis": "affinity",
+    "delta": 6
+   },
+   {
+    "type": "memory",
+    "npc": "npc.sima",
+    "tag": "brought_bellweed",
+    "importance": 3,
+    "valence": 3,
+    "text": "幫她採了鈴草"
+   }
+  ],
+  "solutions": [
+   "gathering"
+  ]
+ },
+ {
+  "id": "q.milo_boat",
+  "title": "米洛的小船",
+  "giver": "npc.milo",
+  "category": "personal",
+  "summary": "米洛的小船漂走了。帆是他過世的媽媽的手帕。",
+  "stages": [
+   {
+    "id": "search",
+    "journal": "到渡口下游的蘆葦灘找米洛的小船。",
+    "advanceWhen": {
+     "type": "item",
+     "id": "item.toy_boat",
+     "gte": 1
+    },
+    "to": "return"
+   },
+   {
+    "id": "return",
+    "journal": "把小船還給米洛。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "rel",
+    "npc": "npc.milo",
+    "axis": "affinity",
+    "delta": 15
+   },
+   {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "trust",
+    "delta": 10
+   },
+   {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "affinity",
+    "delta": 6
+   },
+   {
+    "type": "item",
+    "id": "item.carved_bird",
+    "delta": 1
+   },
+   {
+    "type": "memory",
+    "npc": "npc.milo",
+    "tag": "found_boat",
+    "importance": 4,
+    "valence": 5,
+    "text": "找回了他的小船"
+   },
+   {
+    "type": "memory",
+    "npc": "npc.gren",
+    "tag": "helped_milo",
+    "importance": 3,
+    "valence": 4,
+    "text": "幫米洛找回了小船"
+   },
+   {
+    "type": "journal",
+    "text": "米洛的小船回家了。葛倫送了你一隻他親手刻的木雕小鳥。"
+   }
+  ],
+  "solutions": [
+   "perception"
+  ]
+ },
+ {
+  "id": "q.orm_debt",
+  "title": "酒館的債",
+  "giver": "npc.orm",
+  "category": "personal",
+  "summary": "奧姆向走私販「黑鰻」借了高利貸，對方深夜會到渡口收債。",
+  "stages": [
+   {
+    "id": "resolve",
+    "journal": "黑鰻的人深夜（21–24 點）會在渡口出現。想辦法解決這筆債：付錢、談判、威嚇、偷走帳本，或者正面衝突。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "rel",
+    "npc": "npc.orm",
+    "axis": "trust",
+    "delta": 15
+   },
+   {
+    "type": "rel",
+    "npc": "npc.orm",
+    "axis": "affinity",
+    "delta": 12
+   },
+   {
+    "type": "memory",
+    "npc": "npc.orm",
+    "tag": "solved_debt",
+    "importance": 5,
+    "valence": 5,
+    "text": "解決了黑鰻的債"
+   },
+   {
+    "type": "journal",
+    "text": "奧姆不再半夜對著帳本發呆了。"
+   }
+  ],
+  "solutions": [
+   "money",
+   "social",
+   "stealth",
+   "combat",
+   "law"
+  ]
+ },
+ {
+  "id": "q.seren_song",
+  "title": "無照的歌",
+  "giver": "npc.victor",
+  "category": "town",
+  "summary": "維克多懷疑賽倫唱禁忌的律，要你替他盯著。",
+  "stages": [
+   {
+    "id": "watch",
+    "journal": "和賽倫聊聊，弄清楚她的執照是怎麼回事。"
+   },
+   {
+    "id": "choice",
+    "journal": "賽倫的執照因為拒絕發誓「永不唱律」而過期。決定怎麼做：請艾蓮諾核發新執照、向維克多替她說話，或者告發她。"
+   },
+   {
+    "id": "licensed",
+    "journal": "艾蓮諾核發了新的執照。",
+    "advanceWhen": {
+     "type": "all",
+     "of": []
+    },
+    "to": "complete",
+    "effects": [
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "trust",
+      "delta": 15
+     },
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "affinity",
+      "delta": 10
+     },
+     {
+      "type": "memory",
+      "npc": "npc.seren",
+      "tag": "vouched",
+      "importance": 5,
+      "valence": 5,
+      "text": "替她擔保，讓她拿回了執照"
+     },
+     {
+      "type": "rel",
+      "npc": "npc.victor",
+      "axis": "trust",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "id": "cleared",
+    "journal": "維克多暫時放過了賽倫。",
+    "advanceWhen": {
+     "type": "all",
+     "of": []
+    },
+    "to": "complete",
+    "effects": [
+     {
+      "type": "rel",
+      "npc": "npc.seren",
+      "axis": "trust",
+      "delta": 8
+     },
+     {
+      "type": "memory",
+      "npc": "npc.seren",
+      "tag": "defended",
+      "importance": 3,
+      "valence": 3,
+      "text": "在衛兵隊長面前替她說話"
+     }
+    ]
+   },
+   {
+    "id": "reported",
+    "journal": "你向維克多告發了賽倫。",
+    "advanceWhen": {
+     "type": "all",
+     "of": []
+    },
+    "to": "complete",
+    "effects": [
+     {
+      "type": "money",
+      "delta": 50
+     },
+     {
+      "type": "journal",
+      "text": "維克多付了你五十銅的線報費。"
+     }
+    ]
+   }
+  ],
+  "rewards": [],
+  "solutions": [
+   "social",
+   "deception",
+   "law"
+  ]
+ },
+ {
+  "id": "q.karl_wolves",
+  "title": "林緣的狼",
+  "giver": "npc.karl",
+  "category": "town",
+  "summary": "霧狼破壞了卡爾的陷阱。牠們南下，代表北方有讓牠們害怕的東西。",
+  "stages": [
+   {
+    "id": "track",
+    "journal": "追查破壞陷阱的霧狼（林緣的獸夾或許有線索）。",
+    "advanceWhen": {
+     "type": "flag",
+     "id": "tracked_wolves"
+    },
+    "to": "den"
+   },
+   {
+    "id": "den",
+    "journal": "循著足跡在林緣探索，找到狼群。用火、驅狼香囊、安撫或武力把牠們趕走。",
+    "advanceWhen": {
+     "type": "flag",
+     "id": "wolves_driven"
+    },
+    "to": "report"
+   },
+   {
+    "id": "report",
+    "journal": "回去告訴卡爾。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "money",
+    "delta": 70
+   },
+   {
+    "type": "rel",
+    "npc": "npc.karl",
+    "axis": "trust",
+    "delta": 15
+   },
+   {
+    "type": "rel",
+    "npc": "npc.karl",
+    "axis": "affinity",
+    "delta": 8
+   },
+   {
+    "type": "memory",
+    "npc": "npc.karl",
+    "tag": "drove_wolves",
+    "importance": 4,
+    "valence": 4,
+    "text": "幫他趕走了霧狼"
+   },
+   {
+    "type": "item",
+    "id": "item.wolf_pelt",
+    "delta": 1
+   }
+  ],
+  "solutions": [
+   "combat",
+   "herbalism",
+   "animals",
+   "fire"
+  ]
+ },
+ {
+  "id": "q.gren_watch",
+  "title": "河底的懷錶",
+  "giver": "npc.gren",
+  "category": "personal",
+  "summary": "葛倫妻子的懷錶在三年前的春汛中掉進了渡口的河底。",
+  "stages": [
+   {
+    "id": "search",
+    "journal": "潛進渡口的河底（查看「河水」）找懷錶。"
+   },
+   {
+    "id": "return",
+    "journal": "把懷錶還給葛倫。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "trust",
+    "delta": 20
+   },
+   {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "affinity",
+    "delta": 15
+   },
+   {
+    "type": "rel",
+    "npc": "npc.gren",
+    "axis": "intimacy",
+    "delta": 10
+   },
+   {
+    "type": "memory",
+    "npc": "npc.gren",
+    "tag": "returned_watch",
+    "importance": 5,
+    "valence": 5,
+    "text": "找回了妻子的懷錶"
+   },
+   {
+    "type": "item",
+    "id": "item.bait",
+    "delta": 10
+   },
+   {
+    "type": "journal",
+    "text": "葛倫的脖子上，那條空鍊子不再空了。"
+   }
+  ],
+  "solutions": [
+   "athletics"
+  ]
+ },
+ {
+  "id": "q.tobi_blade",
+  "title": "托比的第一把劍",
+  "giver": "npc.tobi",
+  "category": "personal",
+  "summary": "托比偷偷打了一把劍，不敢拿給師傅看。",
+  "stages": [
+   {
+    "id": "show",
+    "journal": "托比鼓起勇氣要把劍拿給嘉妲看。之後到鍛鐵坊看看結果。"
+   }
+  ],
+  "rewards": [
+   {
+    "type": "rel",
+    "npc": "npc.tobi",
+    "axis": "affinity",
+    "delta": 6
+   }
+  ],
+  "solutions": [
+   "social",
+   "insight"
+  ]
+ }
+]

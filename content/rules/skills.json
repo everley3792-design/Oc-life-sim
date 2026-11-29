@@ -1,0 +1,275 @@
+[
+ {
+  "id": "skill.blades",
+  "name": "劍術",
+  "category": "adventure",
+  "ability": "str",
+  "description": "使用劍、刀、匕首等刃器。"
+ },
+ {
+  "id": "skill.archery",
+  "name": "弓術",
+  "category": "adventure",
+  "ability": "dex",
+  "description": "弓與弩的瞄準與射擊。"
+ },
+ {
+  "id": "skill.brawl",
+  "name": "格鬥",
+  "category": "adventure",
+  "ability": "str",
+  "description": "徒手與擒拿。"
+ },
+ {
+  "id": "skill.defense",
+  "name": "防禦",
+  "category": "adventure",
+  "ability": "con",
+  "description": "格擋、閃躲與承受衝擊。"
+ },
+ {
+  "id": "skill.stealth",
+  "name": "潛行",
+  "category": "adventure",
+  "ability": "dex",
+  "description": "不被看見、不被聽見。"
+ },
+ {
+  "id": "skill.tracking",
+  "name": "追蹤",
+  "category": "adventure",
+  "ability": "wis",
+  "description": "辨識足跡、氣味與動物留下的痕跡。"
+ },
+ {
+  "id": "skill.survival",
+  "name": "生存",
+  "category": "adventure",
+  "ability": "wis",
+  "description": "在野外辨方向、找水、避開危險。"
+ },
+ {
+  "id": "skill.scouting",
+  "name": "偵察",
+  "category": "adventure",
+  "ability": "wis",
+  "description": "注意周遭的異狀與細節。"
+ },
+ {
+  "id": "skill.firstaid",
+  "name": "急救",
+  "category": "adventure",
+  "ability": "wis",
+  "description": "包紮、止血、處理外傷。"
+ },
+ {
+  "id": "skill.tactics",
+  "name": "戰術",
+  "category": "adventure",
+  "ability": "int",
+  "description": "判讀戰局、利用地形。"
+ },
+ {
+  "id": "skill.cooking",
+  "name": "烹飪",
+  "category": "life",
+  "ability": "wis",
+  "description": "處理食材、掌握火候。"
+ },
+ {
+  "id": "skill.farming",
+  "name": "農業",
+  "category": "life",
+  "ability": "wis",
+  "description": "播種、照顧作物、判斷土壤。"
+ },
+ {
+  "id": "skill.fishing",
+  "name": "釣魚",
+  "category": "life",
+  "ability": "dex",
+  "description": "讀水、選餌、收線的時機。"
+ },
+ {
+  "id": "skill.gathering",
+  "name": "採集",
+  "category": "life",
+  "ability": "wis",
+  "description": "找到、辨認並正確採下野生資源。"
+ },
+ {
+  "id": "skill.carpentry",
+  "name": "木工",
+  "category": "life",
+  "ability": "dex",
+  "description": "處理木材、製作家具與器具。"
+ },
+ {
+  "id": "skill.smithing",
+  "name": "鍛造",
+  "category": "life",
+  "ability": "str",
+  "description": "鍛打金屬、修理與打造器械。"
+ },
+ {
+  "id": "skill.tailoring",
+  "name": "裁縫",
+  "category": "life",
+  "ability": "dex",
+  "description": "剪裁、縫補衣物。"
+ },
+ {
+  "id": "skill.herbalism",
+  "name": "藥草學",
+  "category": "life",
+  "ability": "int",
+  "description": "辨識藥草、調配草藥。"
+ },
+ {
+  "id": "skill.animals",
+  "name": "動物照護",
+  "category": "life",
+  "ability": "wis",
+  "description": "安撫、餵養與照顧動物。"
+ },
+ {
+  "id": "skill.trade",
+  "name": "經商",
+  "category": "life",
+  "ability": "int",
+  "description": "估價、進貨與經營。"
+ },
+ {
+  "id": "skill.haggle",
+  "name": "議價",
+  "category": "life",
+  "ability": "cha",
+  "description": "在價錢上爭取有利條件。"
+ },
+ {
+  "id": "skill.driving",
+  "name": "駕駛",
+  "category": "life",
+  "ability": "dex",
+  "description": "駕馭馬車、小船與牲口。"
+ },
+ {
+  "id": "skill.history",
+  "name": "歷史",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "王國、戰爭與古代文明的知識。"
+ },
+ {
+  "id": "skill.geography",
+  "name": "地理",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "地形、道路與各地風土。"
+ },
+ {
+  "id": "skill.biology",
+  "name": "生物",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "動植物與怪物的習性。"
+ },
+ {
+  "id": "skill.arcana",
+  "name": "魔法",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "刻印術、律與魔法現象。"
+ },
+ {
+  "id": "skill.religion",
+  "name": "宗教",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "信仰、儀式與神殿典籍。"
+ },
+ {
+  "id": "skill.languages",
+  "name": "語言",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "各族語言與古文字。"
+ },
+ {
+  "id": "skill.archaeology",
+  "name": "考古",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "辨識遺跡、古物與年代。"
+ },
+ {
+  "id": "skill.medicine",
+  "name": "醫學",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "疾病、藥理與身體的運作。"
+ },
+ {
+  "id": "skill.science",
+  "name": "自然科學",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "天象、物質與自然現象。"
+ },
+ {
+  "id": "skill.engineering",
+  "name": "工程",
+  "category": "knowledge",
+  "ability": "int",
+  "description": "機關、結構與力學。"
+ },
+ {
+  "id": "skill.persuasion",
+  "name": "說服",
+  "category": "social",
+  "ability": "cha",
+  "description": "以道理與誠意打動人。"
+ },
+ {
+  "id": "skill.deception",
+  "name": "欺瞞",
+  "category": "social",
+  "ability": "cha",
+  "description": "說謊、隱瞞與偽裝。"
+ },
+ {
+  "id": "skill.intimidation",
+  "name": "威嚇",
+  "category": "social",
+  "ability": "cha",
+  "description": "以壓力讓人退讓。"
+ },
+ {
+  "id": "skill.insight",
+  "name": "洞察",
+  "category": "social",
+  "ability": "wis",
+  "description": "看穿情緒、意圖與謊言。"
+ },
+ {
+  "id": "skill.performance",
+  "name": "表演",
+  "category": "social",
+  "ability": "cha",
+  "description": "音樂、說書與舞台。"
+ },
+ {
+  "id": "skill.etiquette",
+  "name": "禮儀",
+  "category": "social",
+  "ability": "cha",
+  "description": "貴族與正式場合的應對。"
+ },
+ {
+  "id": "skill.negotiation",
+  "name": "談判",
+  "category": "social",
+  "ability": "int",
+  "description": "在利益衝突中找出交換條件。"
+ }
+]

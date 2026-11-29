@@ -1,0 +1,244 @@
+[
+ {
+  "id": "sc.lila_tobi",
+  "a": "npc.lila",
+  "b": "npc.tobi",
+  "chance": 0.3,
+  "cooldownHours": 24,
+  "text": [
+   {
+    "text": "莉拉和托比蹲在一起，頭碰著頭在看莉拉的那本書。托比指著一張插圖說了什麼，莉拉笑得前俯後仰。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.lila",
+    "b": "npc.tobi",
+    "axis": "affinity",
+    "delta": 2
+   },
+   {
+    "type": "npcRel",
+    "a": "npc.tobi",
+    "b": "npc.lila",
+    "axis": "affinity",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "sc.garda_tobi",
+  "a": "npc.garda",
+  "b": "npc.tobi",
+  "chance": 0.4,
+  "cooldownHours": 12,
+  "text": [
+   {
+    "text": "「歪了。」嘉妲頭也不抬地說。托比的耳朵往後一貼，默默把鐵條放回爐裡。"
+   },
+   {
+    "text": "嘉妲把托比的手往下壓了一寸。「這裡。不是那裡。」托比點頭，點得太用力，差點撞到鐵砧。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.tobi",
+    "b": "npc.garda",
+    "axis": "respect",
+    "delta": 1
+   }
+  ]
+ },
+ {
+  "id": "sc.orm_freya",
+  "a": "npc.orm",
+  "b": "npc.freya",
+  "chance": 0.5,
+  "cooldownHours": 24,
+  "text": [
+   {
+    "text": "「你的蜂蜜又漲價了。」「你的麥酒才漲價了！」芙蕾雅和奧姆隔著吧檯吵得面紅耳赤，周圍的熟客都在偷笑。吵完，芙蕾雅還是點了一杯麥酒。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.orm",
+    "b": "npc.freya",
+    "axis": "familiarity",
+    "delta": 1
+   },
+   {
+    "type": "npcRel",
+    "a": "npc.freya",
+    "b": "npc.orm",
+    "axis": "affinity",
+    "delta": 1
+   }
+  ]
+ },
+ {
+  "id": "sc.victor_seren",
+  "a": "npc.victor",
+  "b": "npc.seren",
+  "chance": 0.35,
+  "cooldownHours": 24,
+  "when": {
+   "type": "not",
+   "cond": {
+    "type": "quest",
+    "id": "q.seren_song",
+    "state": "completed"
+   }
+  },
+  "text": [
+   {
+    "text": "維克多站在賽倫的桌邊，雙手抱胸。「執照。」賽倫頭也不抬地撥著琴弦：「隊長，你今天問第三次了。」「那你今天就回答第三次。」"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.victor",
+    "b": "npc.seren",
+    "axis": "hostility",
+    "delta": 2
+   },
+   {
+    "type": "npcRel",
+    "a": "npc.seren",
+    "b": "npc.victor",
+    "axis": "trust",
+    "delta": -1
+   }
+  ]
+ },
+ {
+  "id": "sc.gren_milo",
+  "a": "npc.gren",
+  "b": "npc.milo",
+  "chance": 0.4,
+  "cooldownHours": 12,
+  "text": [
+   {
+    "text": "米洛趴在葛倫的背上，指著河面大喊：「那裡！那裡有一條大魚！」葛倫什麼都沒說，只是把兒子往上托了托。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.milo",
+    "b": "npc.gren",
+    "axis": "affinity",
+    "delta": 1
+   }
+  ]
+ },
+ {
+  "id": "sc.lila_orm",
+  "a": "npc.lila",
+  "b": "npc.orm",
+  "chance": 0.3,
+  "cooldownHours": 24,
+  "text": [
+   {
+    "text": "「爸，我想——」「不行。」「我還沒說完！」「不用說完也不行。」莉拉把抹布甩在吧檯上，奧姆嘆了口氣，默默把抹布摺好。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.lila",
+    "b": "npc.orm",
+    "axis": "affinity",
+    "delta": -1
+   }
+  ]
+ },
+ {
+  "id": "sc.seren_lila",
+  "a": "npc.seren",
+  "b": "npc.lila",
+  "chance": 0.3,
+  "cooldownHours": 24,
+  "text": [
+   {
+    "text": "賽倫在跟莉拉講東方群島的鯨魚。莉拉的托盤停在半空中，忘了自己本來要端去哪一桌。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.lila",
+    "b": "npc.seren",
+    "axis": "affinity",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "sc.garda_orm",
+  "a": "npc.garda",
+  "b": "npc.orm",
+  "chance": 0.3,
+  "cooldownHours": 24,
+  "text": [
+   {
+    "text": "嘉妲把空杯子往吧檯一推。奧姆不發一語地添滿。兩個人一句話都沒說，但看起來都很滿意。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.garda",
+    "b": "npc.orm",
+    "axis": "familiarity",
+    "delta": 1
+   }
+  ]
+ },
+ {
+  "id": "sc.freya_milo",
+  "a": "npc.freya",
+  "b": "npc.milo",
+  "chance": 0.4,
+  "cooldownHours": 24,
+  "text": [
+   {
+    "text": "米洛的手偷偷伸向蘋果籃。芙蕾雅眼睛都沒眨：「一顆。就一顆。」米洛抱著蘋果跑了。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.milo",
+    "b": "npc.freya",
+    "axis": "affinity",
+    "delta": 2
+   }
+  ]
+ },
+ {
+  "id": "sc.karl_freya",
+  "a": "npc.karl",
+  "b": "npc.freya",
+  "chance": 0.4,
+  "cooldownHours": 72,
+  "text": [
+   {
+    "text": "卡爾把一捆毛皮放在芙蕾雅的攤子上。兩人為了價錢僵持了足足五分鐘——卡爾一個字也沒說，芙蕾雅說了五百個字。最後是芙蕾雅讓步了。"
+   }
+  ],
+  "effects": [
+   {
+    "type": "npcRel",
+    "a": "npc.karl",
+    "b": "npc.freya",
+    "axis": "trust",
+    "delta": 1
+   }
+  ]
+ }
+]

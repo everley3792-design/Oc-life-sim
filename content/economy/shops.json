@@ -1,0 +1,495 @@
+[
+ {
+  "id": "shop.tavern",
+  "name": "醉鷺酒館",
+  "owner": "npc.orm",
+  "location": "loc.tavern",
+  "markup": 1.0,
+  "buyRate": 0.3,
+  "buysCategories": [
+   "fish",
+   "ingredient"
+  ],
+  "stock": [
+   {
+    "item": "item.stew",
+    "qty": 12,
+    "restockDays": 1
+   },
+   {
+    "item": "item.ale",
+    "qty": 30,
+    "restockDays": 1
+   },
+   {
+    "item": "item.mead",
+    "qty": 8,
+    "restockDays": 2
+   },
+   {
+    "item": "item.bread",
+    "qty": 10,
+    "restockDays": 1
+   },
+   {
+    "item": "item.meat_pie",
+    "qty": 6,
+    "restockDays": 1
+   },
+   {
+    "item": "item.grilled_fish",
+    "qty": 6,
+    "restockDays": 1
+   }
+  ],
+  "services": [
+   {
+    "id": "meal",
+    "label": "點一份熱食套餐（燉菜＋麵包）",
+    "price": 14,
+    "minutes": 30,
+    "text": [
+     {
+      "text": "莉拉端來一碗冒著熱氣的燉菜和半條麵包。{我}吃得乾乾淨淨。"
+     },
+     {
+      "text": "奧姆把一碗燉菜推過來，「今天的豆子燉得特別爛。」"
+     }
+    ],
+    "effects": [
+     {
+      "type": "need",
+      "id": "hunger",
+      "delta": 55
+     },
+     {
+      "type": "need",
+      "id": "thirst",
+      "delta": 15
+     },
+     {
+      "type": "need",
+      "id": "comfort",
+      "delta": 10
+     },
+     {
+      "type": "status",
+      "id": "well_fed",
+      "hours": 4
+     }
+    ]
+   },
+   {
+    "id": "bath",
+    "label": "借用後院的澡間（熱水）",
+    "price": 8,
+    "minutes": 40,
+    "text": "後院的木桶裡倒滿了熱水。{我}把整個人泡進去，直到指尖起皺。",
+    "effects": [
+     {
+      "type": "need",
+      "id": "hygiene",
+      "delta": 100
+     },
+     {
+      "type": "need",
+      "id": "comfort",
+      "delta": 25
+     },
+     {
+      "type": "stress",
+      "delta": -8
+     }
+    ]
+   },
+   {
+    "id": "room",
+    "label": "租客房一晚",
+    "price": 40,
+    "minutes": 2,
+    "text": "奧姆把鑰匙推過來。「樓上左手邊。別在房裡生火。」",
+    "effects": [
+     {
+      "type": "lodging",
+      "location": "loc.tavern_room",
+      "nights": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shop.freya",
+  "name": "芙蕾雅雜貨攤",
+  "owner": "npc.freya",
+  "location": "loc.market",
+  "markup": 1.1,
+  "buyRate": 0.4,
+  "buysCategories": [
+   "food",
+   "ingredient",
+   "herb",
+   "fish",
+   "gift"
+  ],
+  "stock": [
+   {
+    "item": "item.bread",
+    "qty": 20,
+    "restockDays": 1
+   },
+   {
+    "item": "item.apple",
+    "qty": 20,
+    "restockDays": 1
+   },
+   {
+    "item": "item.honey_cake",
+    "qty": 5,
+    "restockDays": 1
+   },
+   {
+    "item": "item.dried_rations",
+    "qty": 10,
+    "restockDays": 1
+   },
+   {
+    "item": "item.honey_jar",
+    "qty": 4,
+    "restockDays": 2
+   },
+   {
+    "item": "item.bait",
+    "qty": 20,
+    "restockDays": 1
+   },
+   {
+    "item": "item.fishing_rod",
+    "qty": 2,
+    "restockDays": 7
+   },
+   {
+    "item": "item.torch",
+    "qty": 8,
+    "restockDays": 1
+   },
+   {
+    "item": "item.rope",
+    "qty": 4,
+    "restockDays": 3
+   },
+   {
+    "item": "item.bell_charm",
+    "qty": 10,
+    "restockDays": 3
+   },
+   {
+    "item": "item.journal_book",
+    "qty": 2,
+    "restockDays": 7
+   },
+   {
+    "item": "item.tea_leaves",
+    "qty": 3,
+    "restockDays": 3
+   }
+  ],
+  "services": []
+ },
+ {
+  "id": "shop.smithy",
+  "name": "灰砧鍛鐵坊",
+  "owner": "npc.garda",
+  "location": "loc.smithy",
+  "markup": 1.15,
+  "buyRate": 0.45,
+  "buysCategories": [
+   "weapon",
+   "armor",
+   "material"
+  ],
+  "stock": [
+   {
+    "item": "item.longsword",
+    "qty": 1,
+    "restockDays": 7
+   },
+   {
+    "item": "item.iron_mace",
+    "qty": 1,
+    "restockDays": 7
+   },
+   {
+    "item": "item.hunting_knife",
+    "qty": 3,
+    "restockDays": 3
+   },
+   {
+    "item": "item.chainmail",
+    "qty": 1,
+    "restockDays": 10
+   },
+   {
+    "item": "item.leather_armor",
+    "qty": 2,
+    "restockDays": 7
+   },
+   {
+    "item": "item.wooden_shield",
+    "qty": 2,
+    "restockDays": 5
+   },
+   {
+    "item": "item.gathering_knife",
+    "qty": 2,
+    "restockDays": 5
+   }
+  ],
+  "services": [
+   {
+    "id": "repair",
+    "label": "整修裝備（恢復狀態）",
+    "price": 20,
+    "minutes": 30,
+    "text": "嘉妲接過你的裝備，看了一眼就皺起眉頭。「你拿這個砍石頭？」她叮叮噹噹地敲了半小時，還回來的時候像新的一樣。",
+    "effects": [
+     {
+      "type": "status",
+      "id": "inspired",
+      "hours": 2
+     },
+     {
+      "type": "xp",
+      "skill": "skill.smithing",
+      "amount": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shop.herbalist",
+  "name": "露根藥草屋",
+  "owner": "npc.sima",
+  "location": "loc.herbalist",
+  "markup": 1.1,
+  "buyRate": 0.5,
+  "buysCategories": [
+   "herb",
+   "material",
+   "ingredient"
+  ],
+  "stock": [
+   {
+    "item": "item.healing_potion",
+    "qty": 5,
+    "restockDays": 2
+   },
+   {
+    "item": "item.stamina_tonic",
+    "qty": 4,
+    "restockDays": 2
+   },
+   {
+    "item": "item.bandage",
+    "qty": 10,
+    "restockDays": 1
+   },
+   {
+    "item": "item.herb_tea",
+    "qty": 8,
+    "restockDays": 1
+   },
+   {
+    "item": "item.bellweed_salve",
+    "qty": 3,
+    "restockDays": 3
+   },
+   {
+    "item": "item.calmleaf",
+    "qty": 6,
+    "restockDays": 1
+   }
+  ],
+  "services": [
+   {
+    "id": "craft_deterrent",
+    "label": "請希瑪做驅狼香囊（苦根×2＋火晶苔×1，手工費 10 銅）",
+    "price": 10,
+    "minutes": 30,
+    "when": {
+     "type": "all",
+     "of": [
+      {
+       "type": "flag",
+       "id": "knows_deterrent"
+      },
+      {
+       "type": "item",
+       "id": "item.bitterroot",
+       "gte": 2
+      },
+      {
+       "type": "item",
+       "id": "item.fire_moss",
+       "gte": 1
+      }
+     ]
+    },
+    "text": "希瑪把苦根和火晶苔搗碎，縫進一個小布袋裡。整間屋子都是刺鼻的辛辣味。「好了！離鼻子遠一點！」",
+    "effects": [
+     {
+      "type": "item",
+      "id": "item.bitterroot",
+      "delta": -2
+     },
+     {
+      "type": "item",
+      "id": "item.fire_moss",
+      "delta": -1
+     },
+     {
+      "type": "item",
+      "id": "item.wolf_deterrent",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "id": "craft_salve",
+    "label": "請希瑪做鈴草膏（鈴草×2，手工費 8 銅）",
+    "price": 8,
+    "minutes": 30,
+    "when": {
+     "type": "item",
+     "id": "item.bellweed",
+     "gte": 2
+    },
+    "text": "希瑪把鈴草熬成一小罐綠色的藥膏，聞起來涼涼的。",
+    "effects": [
+     {
+      "type": "item",
+      "id": "item.bellweed",
+      "delta": -2
+     },
+     {
+      "type": "item",
+      "id": "item.bellweed_salve",
+      "delta": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shop.temple",
+  "name": "靜鐘神殿",
+  "owner": "npc.elenor",
+  "location": "loc.temple",
+  "markup": 1.0,
+  "buyRate": 0.0,
+  "buysCategories": [],
+  "stock": [
+   {
+    "item": "item.old_tales",
+    "qty": 1,
+    "restockDays": 28
+   }
+  ],
+  "services": [
+   {
+    "id": "heal",
+    "label": "請神官治療傷勢（奉獻 25 銅）",
+    "price": 25,
+    "minutes": 30,
+    "text": "艾蓮諾把手放在你的傷口上，低聲念誦。一陣清涼從她的掌心滲進來，疼痛慢慢退去。",
+    "effects": [
+     {
+      "type": "vital",
+      "id": "hp",
+      "delta": 30
+     },
+     {
+      "type": "stress",
+      "delta": -5
+     }
+    ]
+   },
+   {
+    "id": "bless",
+    "label": "請求鐘聲祝福（奉獻 15 銅）",
+    "price": 15,
+    "minutes": 15,
+    "text": "艾蓮諾在你額頭上輕點三下，每一下都伴著一聲包著布的小鈴響。「願你的聲音平安。」",
+    "effects": [
+     {
+      "type": "status",
+      "id": "blessed",
+      "hours": 8
+     }
+    ]
+   },
+   {
+    "id": "cleanse",
+    "label": "驅散靜默殘響（奉獻 20 銅）",
+    "price": 20,
+    "minutes": 20,
+    "when": {
+     "type": "status",
+     "id": "hush_touched"
+    },
+    "text": "艾蓮諾用一個沒有包布的小鈴，在你耳邊輕輕搖了三下。那層悶悶的感覺，像水一樣從耳朵裡流了出去。",
+    "effects": [
+     {
+      "type": "clearStatus",
+      "id": "hush_touched"
+     },
+     {
+      "type": "stress",
+      "delta": -6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shop.karl",
+  "name": "卡爾的獵物",
+  "owner": "npc.karl",
+  "location": "loc.hunter_cabin",
+  "markup": 1.05,
+  "buyRate": 0.5,
+  "buysCategories": [
+   "material",
+   "fish"
+  ],
+  "stock": [
+   {
+    "item": "item.dried_rations",
+    "qty": 8,
+    "restockDays": 1
+   },
+   {
+    "item": "item.bait",
+    "qty": 15,
+    "restockDays": 1
+   },
+   {
+    "item": "item.rope",
+    "qty": 3,
+    "restockDays": 3
+   },
+   {
+    "item": "item.wolf_pelt",
+    "qty": 1,
+    "restockDays": 7
+   },
+   {
+    "item": "item.torch",
+    "qty": 5,
+    "restockDays": 1
+   }
+  ],
+  "services": []
+ }
+]

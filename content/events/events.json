@@ -1,0 +1,3822 @@
+[
+ {
+  "id": "ev.intro_arrival",
+  "title": "抵達白蘆渡",
+  "category": "story",
+  "trigger": "follow",
+  "text": [
+   {
+    "text": "{我}在傍晚抵達白蘆渡。驛站馬車在鎮口放下{我}，車夫說了句「祝你好運」就掉頭走了。滿街的鈴在晚風裡叮噹作響，空氣裡有河水和麥酒的味道。{我}推開醉鷺酒館的門——口袋裡有一點錢，房間已經先付了三晚。接下來要做什麼，由{我}決定。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "look",
+    "label": "環顧酒館",
+    "result": {
+     "text": "壁爐、吧檯、擠滿人的長桌，角落有人在擲骰子。吧檯後面的男人看起來是老闆。牆上貼著一張布告欄，旁邊掛著一張舊地圖。",
+     "effects": [
+      {
+       "type": "quest",
+       "id": "q.newcomer",
+       "op": "start"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rest",
+    "label": "先上樓放下行李",
+    "result": {
+     "text": "{我}把行李扔在客房的床上，深吸了一口氣。旅途結束了。或者說，才剛開始。",
+     "effects": [
+      {
+       "type": "quest",
+       "id": "q.newcomer",
+       "op": "start"
+      },
+      {
+       "type": "move",
+       "location": "loc.tavern_room"
+      }
+     ]
+    }
+   }
+  ],
+  "once": true
+ },
+ {
+  "id": "ev.tavern_seren_night",
+  "title": "醉鷺的夜歌",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "壁爐邊的長凳上，一個精靈女子撥動魯特琴。她唱的是一首很老的歌，旋律繞來繞去，像河水。整間酒館都安靜了下來，連擲骰子的人都停了手。{代:npc.seren}唱到最後一段，有一個音高得不可思議——{我}的耳朵忽然一陣刺痛，彷彿有什麼東西在很遠的地方應了一聲。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "listen",
+    "label": "靜靜聽完",
+    "result": {
+     "text": "歌聲結束時，酒館裡沉默了好幾秒，才爆出掌聲。精靈詩人微微鞠躬，目光在人群中掃過——在{我}身上停了一下。",
+     "effects": [
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 15
+      },
+      {
+       "type": "stress",
+       "delta": -6
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "familiarity",
+       "delta": 3
+      },
+      {
+       "type": "status",
+       "id": "inspired",
+       "hours": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "tip",
+    "label": "投五銅到她的琴盒裡",
+    "require": {
+     "type": "money",
+     "gte": 5
+    },
+    "result": {
+     "text": "銅幣叮地落進琴盒。詩人朝{我}眨了眨眼。",
+     "effects": [
+      {
+       "type": "money",
+       "delta": -5
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 15
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "affinity",
+       "delta": 4
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "familiarity",
+       "delta": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "insight",
+    "label": "留意那個刺痛耳朵的高音",
+    "check": {
+     "ability": "wis",
+     "dc": 13,
+     "skill": "skill.arcana",
+     "tags": [
+      "magic",
+      "perception"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "那不是普通的高音。那是一個「律」——帶著魔力的音節，被她小心地藏在旋律的縫隙裡，只有一瞬間。{我}抬頭，正好看見衛兵隊長維克多坐在角落，眉頭緊皺。",
+      "effects": [
+       {
+        "type": "flag",
+        "id": "heard_seren_lu",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.arcana",
+        "amount": 6
+       }
+      ]
+     },
+     "failure": {
+      "text": "大概是{我}累了吧。耳朵只是有點痛。"
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 19,
+     "to": 23
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.seren"
+    }
+   ]
+  },
+  "cooldownHours": 20,
+  "chance": 0.7,
+  "priority": 2
+ },
+ {
+  "id": "ev.tavern_elf_heckle",
+  "title": "不受歡迎的耳朵",
+  "category": "race",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}剛坐下，隔壁桌一個喝得滿臉通紅的麥農就把杯子重重一放。「精靈，」他的聲音大得整間酒館都聽得見，「你們把世界弄啞了一整年，現在還有臉喝我們的酒？」周圍安靜了下來。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "calm",
+    "label": "平靜地回應",
+    "check": {
+     "ability": "cha",
+     "dc": 13,
+     "skill": "skill.persuasion",
+     "tags": [
+      "social"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "「我出生在靜默之年後三百年。」{我}平靜地說，「我和你一樣，只是想喝杯酒。」麥農張了張嘴，最後悻悻地坐下了。奧姆從吧檯後面看了{我}一眼，點了點頭。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.orm",
+        "axis": "respect",
+        "delta": 5
+       },
+       {
+        "type": "xp",
+        "skill": "skill.persuasion",
+        "amount": 8
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}的話只讓他更火大。最後是奧姆走過來，把他架出了門。「抱歉。」奧姆說，語氣有點僵。",
+      "effects": [
+       {
+        "type": "stress",
+        "delta": 8
+       },
+       {
+        "type": "rel",
+        "npc": "npc.orm",
+        "axis": "familiarity",
+        "delta": 2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "stare",
+    "label": "冷冷地盯著他",
+    "check": {
+     "ability": "cha",
+     "dc": 12,
+     "skill": "skill.intimidation",
+     "tags": [
+      "social",
+      "intimidation"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}什麼都沒說，只是盯著他。過了幾秒，他的目光先移開了，嘟囔著坐回去。",
+      "effects": [
+       {
+        "type": "xp",
+        "skill": "skill.intimidation",
+        "amount": 6
+       }
+      ]
+     },
+     "failure": {
+      "text": "他被盯得更火了，站起來就要動手——旁邊的人趕緊把他拉住。",
+      "effects": [
+       {
+        "type": "stress",
+        "delta": 10
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "leave",
+    "label": "不想惹事，起身離開",
+    "result": {
+     "text": "{我}默默起身。背後傳來幾聲竊笑，但也有人低聲罵那個麥農「喝多了」。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": 6
+      },
+      {
+       "type": "move",
+       "location": "loc.market"
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "race",
+     "in": [
+      "race.elf"
+     ]
+    },
+    {
+     "type": "hour",
+     "from": 18,
+     "to": 24
+    }
+   ]
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.tavern_arm_wrestle",
+  "title": "扳手腕",
+  "category": "class",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "一個肩膀和門一樣寬的渡船工人看見{我}腰上的劍，咧嘴一笑，把手肘往桌上一放。「戰士？來，扳一場。輸的人請全桌喝酒。」整桌人開始拍桌子起鬨。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "accept",
+    "label": "捲起袖子",
+    "check": {
+     "ability": "str",
+     "dc": 14,
+     "skill": "skill.brawl",
+     "tags": [
+      "labor"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}咬緊牙關，手臂上的青筋一根根浮起——砰！對方的手背砸在桌上。整桌人爆出歡呼，渡船工人揉著手臂大笑：「好！這輪我請！」",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.ale",
+        "delta": 1
+       },
+       {
+        "type": "need",
+        "id": "fun",
+        "delta": 15
+       },
+       {
+        "type": "need",
+        "id": "social",
+        "delta": 15
+       },
+       {
+        "type": "xp",
+        "skill": "skill.brawl",
+        "amount": 10
+       }
+      ]
+     },
+     "failure": {
+      "text": "對方的手像鐵鉗一樣。{我}撐了十秒，還是被壓了下去。整桌人哄笑，{我}只好請大家喝了一輪。",
+      "effects": [
+       {
+        "type": "money",
+        "delta": -18
+       },
+       {
+        "type": "need",
+        "id": "fun",
+        "delta": 8
+       },
+       {
+        "type": "need",
+        "id": "social",
+        "delta": 12
+       }
+      ]
+     },
+     "partial": {
+      "text": "兩人僵持了好久，最後桌子先撐不住，裂了一條縫。奧姆走過來，一人瞪了一眼：「平手。桌子你們賠。」",
+      "effects": [
+       {
+        "type": "money",
+        "delta": -5
+       },
+       {
+        "type": "need",
+        "id": "fun",
+        "delta": 12
+       },
+       {
+        "type": "need",
+        "id": "social",
+        "delta": 10
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "decline",
+    "label": "「改天吧。」",
+    "result": {
+     "text": "「沒膽！」他笑著說，但沒有惡意。"
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "class",
+     "in": [
+      "class.warrior"
+     ]
+    },
+    {
+     "type": "hour",
+     "from": 17,
+     "to": 24
+    }
+   ]
+  },
+  "once": true,
+  "priority": 2
+ },
+ {
+  "id": "ev.tavern_lila_tray",
+  "title": "打翻的托盤",
+  "category": "social",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "哐啷——莉拉在{我}旁邊絆了一下，托盤上的四杯麥酒全飛了出去。她整個人僵在原地，臉色發白。吧檯後面傳來奧姆的嘆氣聲。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "help",
+    "label": "幫她收拾",
+    "timeMinutes": 10,
+    "result": {
+     "text": "{我}蹲下來幫她撿杯子、擦地板。莉拉小聲說了好幾次謝謝，耳朵紅得像蘋果。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.lila",
+       "axis": "affinity",
+       "delta": 5
+      },
+      {
+       "type": "rel",
+       "npc": "npc.lila",
+       "axis": "familiarity",
+       "delta": 3
+      },
+      {
+       "type": "memory",
+       "npc": "npc.lila",
+       "tag": "helped_tray",
+       "importance": 2,
+       "valence": 2,
+       "text": "幫她收拾打翻的托盤"
+      }
+     ]
+    }
+   },
+   {
+    "id": "joke",
+    "label": "「至少地板也想喝一杯。」",
+    "check": {
+     "ability": "cha",
+     "dc": 11,
+     "skill": "skill.performance",
+     "tags": [
+      "social",
+      "performance"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "莉拉愣了一秒，然後噗哧笑了出來。旁邊的客人也跟著笑了，氣氛一下子輕鬆了。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "affinity",
+        "delta": 4
+       }
+      ]
+     },
+     "failure": {
+      "text": "沒有人笑。莉拉的臉更紅了。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "affinity",
+        "delta": -1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "ignore",
+    "label": "假裝沒看到",
+    "result": {
+     "text": "{我}移開了視線。莉拉一個人蹲在地上收拾。"
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "npcHere",
+   "npc": "npc.lila"
+  },
+  "chance": 0.25,
+  "cooldownHours": 72
+ },
+ {
+  "id": "ev.tavern_rain_crowd",
+  "title": "雨天的酒館",
+  "category": "environment",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "外面下著大雨，醉鷺擠得水洩不通。濕漉漉的渡船夫們占據了壁爐前的所有位子，有人拿出一副舊紙牌，有人開始講三十年前那場大洪水的故事。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "listen",
+    "label": "坐下來聽故事",
+    "timeMinutes": 30,
+    "result": {
+     "text": "老渡船夫講的是三十年前的春汛：河水漲到市集的井口，全鎮的人爬上神殿的屋頂，聽著滿街的鈴被水淹過時發出的悶響。「那是我這輩子聽過最可怕的聲音。」他說，「鈴在水裡也會響，只是聲音像在哭。」",
+     "effects": [
+      {
+       "type": "need",
+       "id": "social",
+       "delta": 15
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 10
+      },
+      {
+       "type": "xp",
+       "skill": "skill.history",
+       "amount": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "cards",
+    "label": "加入紙牌遊戲",
+    "timeMinutes": 40,
+    "result": {
+     "text": "{我}輸了兩局、贏了一局，最後不賺不賠，但笑得很開心。",
+     "effects": [
+      {
+       "type": "need",
+       "id": "social",
+       "delta": 18
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 15
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.tavern"
+  ],
+  "when": {
+   "type": "weather",
+   "in": [
+    "rain",
+    "storm"
+   ]
+  },
+  "chance": 0.6,
+  "cooldownHours": 24
+ },
+ {
+  "id": "ev.market_morning",
+  "title": "早市",
+  "category": "daily",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "早市人聲鼎沸。芙蕾雅的攤子前排了一長串人，她一邊找錢一邊扯著嗓子喊：「剛出爐的黑麥麵包！蜂蜜蛋糕今天只有五個！」看到{我}，她揮揮手，塞過來一小塊試吃的蛋糕。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "eat",
+    "label": "嚐嚐看",
+    "result": {
+     "text": "蜂蜜的甜在嘴裡化開。「好吃吧？」芙蕾雅得意地說，「一個十五銅，不二價——好吧，你長得順眼，十四。」",
+     "effects": [
+      {
+       "type": "need",
+       "id": "hunger",
+       "delta": 5
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 4
+      },
+      {
+       "type": "rel",
+       "npc": "npc.freya",
+       "axis": "familiarity",
+       "delta": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "thanks",
+    "label": "道謝收下",
+    "result": {
+     "text": "{我}把蛋糕收進口袋。芙蕾雅已經轉身招呼下一個客人了。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.freya",
+       "axis": "familiarity",
+       "delta": 1
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.market"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.freya"
+    }
+   ]
+  },
+  "chance": 0.5,
+  "cooldownHours": 48
+ },
+ {
+  "id": "ev.market_pickpocket",
+  "title": "擁擠的人潮",
+  "category": "encounter",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "市集裡人擠人。一個戴兜帽的小個子從{我}身邊擦過，撞了{我}一下，連聲道歉——"
+   }
+  ],
+  "choices": [
+   {
+    "id": "check",
+    "label": "下意識摸了一下錢袋",
+    "check": {
+     "ability": "wis",
+     "dc": 13,
+     "skill": "skill.scouting",
+     "tags": [
+      "perception"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "錢袋的繩子被割開了一半！{我}一把抓住那隻還在{我}腰邊的小手。兜帽下是一張髒兮兮的臉，看起來不超過十二歲，眼睛裡全是驚慌。",
+      "effects": [
+       {
+        "type": "flag",
+        "id": "caught_pickpocket",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.scouting",
+        "amount": 8
+       }
+      ],
+      "next": "ev.market_pickpocket_caught"
+     },
+     "failure": {
+      "text": "等{我}反應過來的時候，那個人已經消失在人群裡了。錢袋輕了一些。",
+      "effects": [
+       {
+        "type": "money",
+        "delta": -15
+       },
+       {
+        "type": "stress",
+        "delta": 8
+       }
+      ]
+     },
+     "partial": {
+      "text": "{我}感覺到腰間一輕，轉身時只看見一個兜帽的背影鑽進了人群。至少錢袋還在——只少了幾枚銅板。",
+      "effects": [
+       {
+        "type": "money",
+        "delta": -5
+       },
+       {
+        "type": "stress",
+        "delta": 4
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.market"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 8,
+     "to": 17
+    },
+    {
+     "type": "money",
+     "gte": 30
+    }
+   ]
+  },
+  "chance": 0.12,
+  "cooldownHours": 96
+ },
+ {
+  "id": "ev.market_pickpocket_caught",
+  "title": "小扒手",
+  "category": "encounter",
+  "trigger": "follow",
+  "text": [
+   {
+    "text": "小扒手掙扎了兩下就不動了。「放、放開我！我沒有……我只是餓了……」周圍有人開始往這裡看，遠處維克多的盔甲在陽光下閃了一下。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "guard",
+    "label": "交給衛兵",
+    "result": {
+     "text": "維克多把孩子帶走了。他看了{我}一眼：「謝謝。」孩子被帶走時回頭看了{我}一眼，那眼神讓{我}有點難受。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.victor",
+       "axis": "respect",
+       "delta": 5
+      },
+      {
+       "type": "rel",
+       "npc": "npc.victor",
+       "axis": "trust",
+       "delta": 4
+      },
+      {
+       "type": "stress",
+       "delta": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "release",
+    "label": "放他走，再給他五銅",
+    "require": {
+     "type": "money",
+     "gte": 5
+    },
+    "result": {
+     "text": "{我}鬆開手，把五枚銅板塞進他手裡。孩子愣住了，然後一溜煙跑了。過了一會兒，{我}發現自己的錢袋繩子被重新綁好了——打了一個很漂亮的結。",
+     "effects": [
+      {
+       "type": "money",
+       "delta": -5
+      },
+      {
+       "type": "stress",
+       "delta": -4
+      },
+      {
+       "type": "flag",
+       "id": "spared_pickpocket",
+       "value": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "warn",
+    "label": "嚴厲警告後放走",
+    "result": {
+     "text": "「下次不會這麼好運。」孩子拚命點頭，鑽進人群不見了。"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev.market_bard_check",
+  "title": "執照呢？",
+  "category": "class",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}剛把魯特琴從背上取下來，一個穿胸甲的男人就攔在了面前。「吟遊詩人。」維克多的目光落在琴上，「執照。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "show",
+    "label": "出示執照",
+    "require": {
+     "type": "item",
+     "id": "item.bard_license",
+     "gte": 1
+    },
+    "result": {
+     "text": "維克多仔細看了看火漆印，又看了看{我}。「可以。」他把執照還回來，「在這個鎮上，只唱低律。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.victor",
+       "axis": "trust",
+       "delta": 5
+      },
+      {
+       "type": "flag",
+       "id": "victor_checked_license",
+       "value": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "charm",
+    "label": "「要聽一首嗎？免費的。」",
+    "check": {
+     "ability": "cha",
+     "dc": 15,
+     "skill": "skill.performance",
+     "tags": [
+      "social",
+      "performance"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}撥了一段輕快的小調。維克多的嘴角抽了一下——差一點就笑了。「……執照還是要看。」他說，但語氣軟了很多。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.victor",
+        "axis": "affinity",
+        "delta": 4
+       },
+       {
+        "type": "xp",
+        "skill": "skill.performance",
+        "amount": 6
+       }
+      ]
+     },
+     "failure": {
+      "text": "維克多面無表情地聽完。「執照。」",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.victor",
+        "axis": "trust",
+        "delta": -2
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.market"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "class",
+     "in": [
+      "class.bard"
+     ]
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.victor"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.market_fenn_merchant",
+  "title": "猶豫的攤販",
+  "category": "race",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}在一個布料攤前停下來。攤販抬頭，看到{我}的耳朵和尾巴，表情明顯僵了一下，把最好的那幾匹布往後挪了挪。「呃……芬族的話，那邊的粗布比較耐用。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "confront",
+    "label": "「我想看的是這匹。」",
+    "check": {
+     "ability": "cha",
+     "dc": 12,
+     "skill": "skill.persuasion",
+     "tags": [
+      "social"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}直直地看著他，指著那匹藍色的細布。攤販尷尬地咳了一聲，把布拿了出來。「……這匹確實比較好。」",
+      "effects": [
+       {
+        "type": "xp",
+        "skill": "skill.persuasion",
+        "amount": 5
+       }
+      ]
+     },
+     "failure": {
+      "text": "攤販找了個藉口去招呼別的客人了。",
+      "effects": [
+       {
+        "type": "stress",
+        "delta": 6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "leave",
+    "label": "轉身就走",
+    "result": {
+     "text": "{我}什麼也沒說，轉身離開。背後隱約傳來芙蕾雅的大嗓門：「你這樣做生意，難怪布都賣不出去！」",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": 3
+      },
+      {
+       "type": "rel",
+       "npc": "npc.freya",
+       "axis": "affinity",
+       "delta": 2
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.market"
+  ],
+  "when": {
+   "type": "race",
+   "in": [
+    "race.fenn"
+   ]
+  },
+  "once": true,
+  "priority": 2
+ },
+ {
+  "id": "ev.market_festival_prep",
+  "title": "鈴花祭的準備",
+  "category": "festival",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "廣場上忙成一團。人們爬上梯子，把新的鈴鐺掛在屋簷下，孩子們拿著彩色的布條跑來跑去。芙蕾雅的攤子前擺滿了黃銅小鈴。「鈴花祭快到啦！」她喊，「掛一個新鈴在門上，一整年平平安安！」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "help",
+    "label": "幫忙掛鈴",
+    "timeMinutes": 30,
+    "result": {
+     "text": "{我}扶著梯子，幫一位老太太把鈴掛上屋簷。她拍拍{我}的手：「好孩子。今年的鈴花祭，一定會很熱鬧。」",
+     "effects": [
+      {
+       "type": "need",
+       "id": "social",
+       "delta": 12
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 8
+      },
+      {
+       "type": "stress",
+       "delta": -4
+      }
+     ]
+    }
+   },
+   {
+    "id": "watch",
+    "label": "在一旁看",
+    "result": {
+     "text": "滿街的鈴在風裡試音似地響著，越來越熱鬧。",
+     "effects": [
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 5
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.market"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "season",
+     "in": [
+      "spring"
+     ]
+    },
+    {
+     "type": "hour",
+     "from": 8,
+     "to": 18
+    }
+   ]
+  },
+  "chance": 0.4,
+  "cooldownHours": 48
+ },
+ {
+  "id": "ev.dock_sunset",
+  "title": "河上的夕陽",
+  "category": "environment",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}走到渡口的時候，太陽正好沉到對岸的蘆葦後面。整條緹恩河被染成一片橘金色，漁船一艘一艘回來，船家們互相吆喝著。有人在棧道盡頭吹起了一支很老的口哨調子。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "sit",
+    "label": "在棧道邊坐下來",
+    "timeMinutes": 30,
+    "result": {
+     "text": "{我}在棧道邊坐下，腳懸在水面上。河風吹過來，帶著一點涼意和泥土的味道。有好一陣子，{我}什麼都沒想。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": -10
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 8
+      },
+      {
+       "type": "need",
+       "id": "comfort",
+       "delta": 10
+      }
+     ]
+    }
+   },
+   {
+    "id": "go",
+    "label": "看了一眼就走",
+    "result": {
+     "text": "很美。{我}把這一幕記在心裡。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": -3
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.dock"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 17,
+     "to": 19.5
+    },
+    {
+     "type": "weather",
+     "in": [
+      "clear",
+      "cloudy"
+     ]
+    }
+   ]
+  },
+  "chance": 0.6,
+  "cooldownHours": 24
+ },
+ {
+  "id": "ev.dock_fog_eels",
+  "title": "霧中的影子",
+  "category": "environment",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "濃霧貼著河面。{我}站在棧道上，什麼都看不清——然後，在霧與水的交界處，有幾道半透明的影子一閃而過，像有人在水底點了幾盞很淡的燈。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "look",
+    "label": "仔細看",
+    "check": {
+     "ability": "wis",
+     "dc": 12,
+     "skill": "skill.biology",
+     "tags": [
+      "perception",
+      "knowledge"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "是霧鰻！半透明的身體在霧中若隱若現。漁夫們說，霧鰻只在這種清晨浮上來。如果現在甩竿……",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.mist_eel",
+        "level": 1
+       },
+       {
+        "type": "xp",
+        "skill": "skill.biology",
+        "amount": 5
+       }
+      ]
+     },
+     "failure": {
+      "text": "影子消失了。也許只是霧的錯覺。"
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.dock"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "weather",
+     "in": [
+      "fog"
+     ]
+    },
+    {
+     "type": "hour",
+     "from": 4,
+     "to": 9
+    }
+   ]
+  },
+  "chance": 0.7,
+  "cooldownHours": 24
+ },
+ {
+  "id": "ev.dock_milo_asks",
+  "title": "渡口的男孩",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "蹲在棧道邊的小男孩抬起頭，眼睛紅紅的。他盯著{我}看了一會兒，突然站起來拉住{我}的袖子。「你、你有看到一艘小船嗎？白色的帆，這麼大——」他用手比了比，「它漂走了。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "help",
+    "label": "「我幫你找找。」",
+    "result": {
+     "text": "「真的嗎？！」男孩的眼睛一下子亮了，「它往下游漂走了，往蘆葦那邊！我叫米洛！」",
+     "effects": [
+      {
+       "type": "quest",
+       "id": "q.milo_boat",
+       "op": "start"
+      },
+      {
+       "type": "rel",
+       "npc": "npc.milo",
+       "axis": "affinity",
+       "delta": 5
+      },
+      {
+       "type": "discover",
+       "kind": "npc",
+       "id": "npc.milo",
+       "level": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "sorry",
+    "label": "「抱歉，沒看到。」",
+    "result": {
+     "text": "米洛的肩膀垮了下來，又蹲回了棧道邊。"
+    }
+   }
+  ],
+  "locations": [
+   "loc.dock"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "npcHere",
+     "npc": "npc.milo"
+    },
+    {
+     "type": "quest",
+     "id": "q.milo_boat",
+     "state": "inactive"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 2
+ },
+ {
+  "id": "ev.dock_smuggler",
+  "title": "深夜的渡口",
+  "category": "story",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "夜深了，渡口一片漆黑。一艘沒點燈的小船悄悄靠上棧道，兩個黑衣人跳上岸，開始搬貨箱。第三個人——瘦長、臉上有一道疤——站在船頭，手裡把玩著一本油皮小本子。「醉鷺的老頭，這個月該還錢了。」他對空氣說，像在自言自語，「不還，就拿酒館來抵。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "pay",
+    "label": "上前替奧姆還錢（1200 銅）",
+    "require": {
+     "type": "money",
+     "gte": 1200
+    },
+    "lockedHint": "需要 1200 銅。",
+    "result": {
+     "text": "疤臉男人數完錢，愣了一下，然後咧嘴笑了。「爽快。」他從帳本上撕下一頁扔給{我}，「告訴老頭，兩清了。」小船悄悄退回了黑暗裡。",
+     "effects": [
+      {
+       "type": "money",
+       "delta": -1200
+      },
+      {
+       "type": "quest",
+       "id": "q.orm_debt",
+       "op": "complete"
+      }
+     ]
+    }
+   },
+   {
+    "id": "negotiate",
+    "label": "上前談判：利息不合理",
+    "check": {
+     "ability": "int",
+     "dc": 15,
+     "skill": "skill.negotiation",
+     "tags": [
+      "social"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}一條一條算給他聽：本金、合理的利息、他已經收過的錢。疤臉男人的臉色越來越難看——但他也知道，再逼下去，衛兵隊長遲早會找上門。「……算你狠。」他把那一頁撕下來扔進河裡，「告訴老頭，就這樣了。」",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.orm_debt",
+        "op": "complete"
+       },
+       {
+        "type": "xp",
+        "skill": "skill.negotiation",
+        "amount": 15
+       }
+      ]
+     },
+     "failure": {
+      "text": "「你算哪根蔥？」疤臉男人冷笑，打了個手勢。兩個打手放下貨箱，朝{我}走了過來。",
+      "effects": [
+       {
+        "type": "combat",
+        "encounter": "enc.smugglers"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "sneak",
+    "label": "躲在貨箱後面，偷走帳本",
+    "check": {
+     "ability": "dex",
+     "dc": 14,
+     "skill": "skill.stealth",
+     "tags": [
+      "stealth"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}趁他們搬貨時摸到船邊。疤臉男人轉身吼手下的那一瞬間，{我}把帳本從他腰間抽了出來。直到小船離岸，都沒有人發現。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.smuggler_ledger",
+        "delta": 1
+       },
+       {
+        "type": "xp",
+        "skill": "skill.stealth",
+        "amount": 15
+       }
+      ]
+     },
+     "failure": {
+      "text": "腳下的木板吱呀一聲——三個人同時轉過頭來。「抓住那傢伙！」",
+      "effects": [
+       {
+        "type": "combat",
+        "encounter": "enc.smugglers"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "fight",
+    "label": "正面衝突",
+    "result": {
+     "text": "「這筆債不用還了。」{我}站了出來。",
+     "effects": [
+      {
+       "type": "combat",
+       "encounter": "enc.smugglers"
+      }
+     ]
+    }
+   },
+   {
+    "id": "hide",
+    "label": "躲起來，等他們離開",
+    "result": {
+     "text": "{我}屏住呼吸躲在暗處，直到小船消失在河面上。至少現在知道黑鰻是誰了。",
+     "effects": [
+      {
+       "type": "flag",
+       "id": "saw_smuggler",
+       "value": true
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.dock"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 21,
+     "to": 24
+    },
+    {
+     "type": "quest",
+     "id": "q.orm_debt",
+     "state": "active"
+    }
+   ]
+  },
+  "cooldownHours": 24,
+  "priority": 5
+ },
+ {
+  "id": "ev.dock_curfew",
+  "title": "宵禁巡邏",
+  "category": "daily",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "一盞提燈從棧道那頭晃過來。「誰在那裡？」是維克多的聲音，「十點以後不准在渡口逗留。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "explain",
+    "label": "解釋自己只是散步",
+    "check": {
+     "ability": "cha",
+     "dc": 11,
+     "skill": "skill.persuasion",
+     "tags": [
+      "social"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "維克多打量了{我}一會兒。「下不為例。」他提著燈走開了。",
+      "effects": [
+       {
+        "type": "move",
+        "location": "loc.market"
+       }
+      ]
+     },
+     "failure": {
+      "text": "「我不想聽解釋。走。」維克多指著鎮上的方向。{我}只好離開。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.victor",
+        "axis": "trust",
+        "delta": -3
+       },
+       {
+        "type": "move",
+        "location": "loc.market"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "leave",
+    "label": "乖乖離開",
+    "result": {
+     "text": "「謝謝配合。」維克多點點頭。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.victor",
+       "axis": "trust",
+       "delta": 1
+      },
+      {
+       "type": "move",
+       "location": "loc.market"
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.dock"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 22,
+     "to": 24
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.victor"
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "quest",
+      "id": "q.orm_debt",
+      "state": "active"
+     }
+    }
+   ]
+  },
+  "cooldownHours": 24,
+  "priority": 4
+ },
+ {
+  "id": "ev.smithy_tobi_burn",
+  "title": "燙傷",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "「啊！」托比慘叫一聲，鉗子掉在地上。他抓著自己的手腕，手背上一片通紅——夾起來的鐵條滑了，直接碰到了他的手。嘉妲不在，鋪子裡只有你們兩個。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "treat",
+    "label": "幫他處理燙傷",
+    "check": {
+     "ability": "wis",
+     "dc": 11,
+     "skill": "skill.firstaid",
+     "tags": [
+      "medical"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}把他的手按進冷水桶裡，等疼痛稍微退了，再用乾淨的布輕輕包好。托比咬著牙，眼眶紅紅的。「謝、謝謝……不要告訴師傅。」",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "affinity",
+        "delta": 6
+       },
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "trust",
+        "delta": 5
+       },
+       {
+        "type": "memory",
+        "npc": "npc.tobi",
+        "tag": "treated_burn",
+        "importance": 3,
+        "valence": 3,
+        "text": "幫他處理燙傷"
+       },
+       {
+        "type": "xp",
+        "skill": "skill.firstaid",
+        "amount": 10
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}手忙腳亂地找布，反而碰到了傷口。托比痛得眼淚都出來了，最後是他自己把手泡進了冷水裡。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.tobi",
+        "axis": "affinity",
+        "delta": 2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "herbalist",
+    "label": "帶他去藥草屋",
+    "timeMinutes": 10,
+    "result": {
+     "text": "{我}扶著托比去了露根藥草屋。希瑪一看就倒抽一口氣，手忙腳亂地翻出一罐藥膏。「下次直接泡冷水！」她說。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.tobi",
+       "axis": "affinity",
+       "delta": 4
+      },
+      {
+       "type": "rel",
+       "npc": "npc.sima",
+       "axis": "familiarity",
+       "delta": 2
+      },
+      {
+       "type": "move",
+       "location": "loc.herbalist"
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.smithy"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "npcHere",
+     "npc": "npc.tobi"
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "npcHere",
+      "npc": "npc.garda"
+     }
+    }
+   ]
+  },
+  "once": true
+ },
+ {
+  "id": "ev.smithy_tobi_shows",
+  "title": "師傅的回答",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}走進鍛鐵坊的時候，托比正站在鐵砧前，雙手捧著那把短劍，頭低得快碰到胸口。嘉妲接過劍，看了很久。她用指甲彈了一下劍身，側耳聽著那一聲輕響。\n\n「劍身歪了。」她說。托比的耳朵垂了下去。「刃口，」嘉妲繼續說，「磨得比我第一把好。」\n\n托比猛地抬起頭。嘉妲已經轉回去打她的鐵了，但你看見她的嘴角，有一點點往上。",
+    "when": {
+     "type": "not",
+     "cond": {
+      "type": "flag",
+      "id": "tobi_flattered"
+     }
+    }
+   },
+   {
+    "text": "{我}走進鍛鐵坊的時候，托比正雙手捧著那把短劍，一臉期待。嘉妲看了一眼，冷冷地說：「歪的。重打。」托比的耳朵整個垂了下去。他轉過頭看你，眼神裡有一點受傷——「你說它很完美的。」",
+    "when": {
+     "type": "flag",
+     "id": "tobi_flattered"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "label": "……",
+    "result": {
+     "text": "鐵砧上的火星又開始飛濺。",
+     "effects": [
+      {
+       "type": "quest",
+       "id": "q.tobi_blade",
+       "op": "complete"
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.smithy"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "quest",
+     "id": "q.tobi_blade",
+     "state": "active",
+     "stage": "show"
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.garda"
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.tobi"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 5,
+  "effects": []
+ },
+ {
+  "id": "ev.smithy_dwarf_knock",
+  "title": "石頭的語言",
+  "category": "race",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "嘉妲停下錘子，忽然用指關節在鐵砧邊緣敲了一串節奏：噠、噠噠、噠——噠。然後她看著{我}，等著。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "reply",
+    "label": "用敲擊語回應",
+    "check": {
+     "ability": "int",
+     "dc": 10,
+     "skill": "skill.languages",
+     "tags": [
+      "knowledge"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}在木桌上敲了回去：「深根的火，照亮地表。」嘉妲愣了一下，然後——你第一次聽見她大笑。「好多年沒人這樣跟我說話了。」",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.garda",
+        "axis": "affinity",
+        "delta": 8
+       },
+       {
+        "type": "rel",
+        "npc": "npc.garda",
+        "axis": "intimacy",
+        "delta": 6
+       },
+       {
+        "type": "memory",
+        "npc": "npc.garda",
+        "tag": "knock_talk",
+        "importance": 4,
+        "valence": 4,
+        "text": "用敲擊語跟她說話"
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}敲了幾下，嘉妲皺起眉頭。「你剛剛說『我的鍋子在跳舞』。」她搖搖頭，但看起來不像生氣。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.garda",
+        "axis": "affinity",
+        "delta": 3
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.smithy"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "race",
+     "in": [
+      "race.dwarf"
+     ]
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.garda"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.temple_dawn_silence",
+  "title": "晨間的默禱",
+  "category": "daily",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "天剛亮，神殿裡只有艾蓮諾一個人。她跪在靜鐘下，雙手交疊，連呼吸都輕得聽不見。晨光從高窗斜照進來，落在她銀白色的頭髮上。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "join",
+    "label": "在她身後跪下，一起默禱",
+    "timeMinutes": 30,
+    "result": {
+     "text": "{我}輕輕跪下。過了很久，艾蓮諾睜開眼睛，沒有回頭，只是輕聲說：「謝謝你沒有出聲。」",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": -12
+      },
+      {
+       "type": "rel",
+       "npc": "npc.elenor",
+       "axis": "affinity",
+       "delta": 4
+      },
+      {
+       "type": "rel",
+       "npc": "npc.elenor",
+       "axis": "respect",
+       "delta": 3
+      },
+      {
+       "type": "xp",
+       "skill": "skill.religion",
+       "amount": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "wait",
+    "label": "在門口等她結束",
+    "timeMinutes": 20,
+    "result": {
+     "text": "{我}靠在門邊等了一會兒。默禱結束時，艾蓮諾朝{我}點了點頭。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.elenor",
+       "axis": "familiarity",
+       "delta": 2
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.temple"
+  ],
+  "when": {
+   "type": "hour",
+   "from": 5,
+   "to": 7
+  },
+  "cooldownHours": 72
+ },
+ {
+  "id": "ev.temple_elf_reflection",
+  "title": "靜鐘下的同族",
+  "category": "race",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}站在靜鐘下的時候，耳朵深處傳來一陣熟悉的嗡鳴——那是只有希爾瑟精靈才聽得見的「殘響」。只是今天，殘響的方向很清楚：北方。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "listen",
+    "label": "閉上眼睛，追著殘響聽",
+    "timeMinutes": 15,
+    "result": {
+     "text": "殘響像一根細線，從北方的森林一路延伸過來，在某個地方斷掉了——像一口裂開的鐘。{我}睜開眼，發現艾蓮諾正看著{我}。「你也聽見了。」她說。",
+     "effects": [
+      {
+       "type": "flag",
+       "id": "heard_windless_bell",
+       "value": true
+      },
+      {
+       "type": "rel",
+       "npc": "npc.elenor",
+       "axis": "intimacy",
+       "delta": 4
+      },
+      {
+       "type": "xp",
+       "skill": "skill.arcana",
+       "amount": 6
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.temple"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "race",
+     "in": [
+      "race.elf"
+     ]
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.elenor"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.herbalist_pop",
+  "title": "小小的爆炸",
+  "category": "daily",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "噗——！{我}一推門，一團粉紅色的煙就從櫃檯後面冒了起來。煙霧裡傳來咳嗽聲，然後是希瑪的聲音：「沒事！沒事！這是預期中的爆炸！」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "help",
+    "label": "幫她開窗通風",
+    "timeMinutes": 10,
+    "result": {
+     "text": "{我}推開所有的窗戶。煙散了以後，希瑪頂著一頭粉紅色的頭髮從櫃檯後面站起來，耳朵捲成一團。「……好吧，不完全是預期中的。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.sima",
+       "axis": "affinity",
+       "delta": 3
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 8
+      }
+     ]
+    }
+   },
+   {
+    "id": "laugh",
+    "label": "忍不住笑出來",
+    "result": {
+     "text": "希瑪頂著粉紅色的頭髮瞪{我}，然後自己也笑了。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.sima",
+       "axis": "affinity",
+       "delta": 2
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 10
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.herbalist"
+  ],
+  "when": {
+   "type": "npcHere",
+   "npc": "npc.sima"
+  },
+  "chance": 0.2,
+  "cooldownHours": 96
+ },
+ {
+  "id": "ev.herbalist_inscriber",
+  "title": "刻印師的手",
+  "category": "class",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "希瑪看到{我}的刻印杖，兩隻耳朵同時豎了起來。「刻印師！真的刻印師！」她從櫃檯底下翻出一個生鏽的鐵盒，「這個盒子的鎖是刻印鎖，我打不開好幾年了，你能幫我看看嗎？」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "open",
+    "label": "研究鎖上的符文",
+    "check": {
+     "ability": "int",
+     "dc": 12,
+     "skill": "skill.arcana",
+     "tags": [
+      "knowledge",
+      "magic"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "符文很老，但結構很簡單。{我}用指尖沿著符文的筆順反向描了一遍，喀噠——鎖開了。盒子裡是一疊發黃的筆記，標題是《鈴草與守鈴的共鳴》。希瑪尖叫了一聲。",
+      "effects": [
+       {
+        "type": "rel",
+        "npc": "npc.sima",
+        "axis": "affinity",
+        "delta": 8
+       },
+       {
+        "type": "rel",
+        "npc": "npc.sima",
+        "axis": "respect",
+        "delta": 6
+       },
+       {
+        "type": "flag",
+        "id": "sima_notes",
+        "value": true
+       },
+       {
+        "type": "discover",
+        "kind": "lore",
+        "id": "lore.ward_bells",
+        "level": 1
+       },
+       {
+        "type": "xp",
+        "skill": "skill.arcana",
+        "amount": 10
+       }
+      ]
+     },
+     "failure": {
+      "text": "符文的結構很複雜，{我}描了好幾次都沒有反應。「沒關係！」希瑪說，「它等了好幾年，可以再等等。」"
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.herbalist"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "class",
+     "in": [
+      "class.inscriber"
+     ]
+    },
+    {
+     "type": "npcHere",
+     "npc": "npc.sima"
+    }
+   ]
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.reed_heron",
+  "title": "靜立的蘆鷺",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "淺灘上站著一隻雪白的大鳥，單腳立在水裡，一動也不動，像一根被插進水裡的蘆葦。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "watch",
+    "label": "安靜觀察",
+    "check": {
+     "ability": "dex",
+     "dc": 10,
+     "skill": "skill.stealth",
+     "routine": true,
+     "tags": [
+      "stealth",
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}蹲在蘆葦後面看了很久。蘆鷺忽然一低頭——再抬起來時，嘴裡已經叼著一條銀亮的小魚。牠注意到了{我}，歪頭看了一眼，又若無其事地繼續等下一條。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.reed_heron",
+        "level": 2
+       },
+       {
+        "type": "stress",
+        "delta": -5
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}踩斷了一根蘆葦。蘆鷺展開巨大的翅膀，慢悠悠地飛走了。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.reed_heron",
+        "level": 1
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.reedbank"
+  ],
+  "when": {
+   "type": "hour",
+   "from": 5,
+   "to": 19
+  },
+  "chance": 0.5,
+  "cooldownHours": 24
+ },
+ {
+  "id": "ev.reed_otter",
+  "title": "石背獺",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "咚、咚、咚——有規律的敲擊聲從水邊傳來。一隻背上長著灰色硬甲的水獺仰躺在水面上，肚子上放著一塊石頭，正用一個河蚌一下一下地敲。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "watch",
+    "label": "看牠吃河蚌",
+    "result": {
+     "text": "石背獺敲開河蚌，吃得津津有味，然後把石頭小心地夾在腋下，翻身游走了。牠剛剛待的地方，堆著一小堆碎殼。",
+     "effects": [
+      {
+       "type": "discover",
+       "kind": "creature",
+       "id": "cr.stoneback_otter",
+       "level": 2
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "shells",
+    "label": "去翻那堆碎殼",
+    "check": {
+     "ability": "wis",
+     "dc": 12,
+     "skill": "skill.gathering",
+     "tags": [
+      "perception"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "碎殼堆裡，有一顆小小的、淡粉色的東西在閃光——一顆珍珠！石背獺吃剩的，看來牠只對蚌肉有興趣。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.river_pearl",
+        "delta": 1
+       },
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.stoneback_otter",
+        "level": 2
+       }
+      ]
+     },
+     "failure": {
+      "text": "只有一堆碎殼。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.stoneback_otter",
+        "level": 1
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.reedbank"
+  ],
+  "when": {
+   "type": "hour",
+   "from": 5,
+   "to": 9
+  },
+  "chance": 0.5,
+  "cooldownHours": 48
+ },
+ {
+  "id": "ev.reed_rats",
+  "title": "蘆葦裡的騷動",
+  "category": "combat",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "蘆葦叢裡傳來一陣窸窸窣窣的聲音，越來越近……"
+   }
+  ],
+  "choices": [
+   {
+    "id": "ready",
+    "label": "握緊武器",
+    "result": {
+     "text": "三隻刺尾鼠竄了出來！",
+     "effects": [
+      {
+       "type": "combat",
+       "encounter": "enc.thorn_rats"
+      }
+     ]
+    }
+   },
+   {
+    "id": "back",
+    "label": "慢慢往後退",
+    "check": {
+     "ability": "dex",
+     "dc": 10,
+     "skill": "skill.stealth",
+     "tags": [
+      "stealth"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}屏住呼吸退回了渡口的方向。聲音沒有跟上來。",
+      "effects": [
+       {
+        "type": "move",
+        "location": "loc.dock"
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}踩到一灘泥，啪嘰一聲——刺尾鼠衝了出來！",
+      "effects": [
+       {
+        "type": "combat",
+        "encounter": "enc.thorn_rats"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.reedbank",
+   "loc.forest_edge"
+  ],
+  "when": {
+   "type": "hour",
+   "from": 18,
+   "to": 6
+  },
+  "chance": 0.35,
+  "cooldownHours": 48
+ },
+ {
+  "id": "ev.fe_deer",
+  "title": "白斑角鹿",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "林緣的草地上，晨霧還沒散。一頭身上帶著雪花般白斑的鹿正低頭吃草，角像兩叢枯枝。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "approach",
+    "label": "悄悄靠近",
+    "check": {
+     "ability": "dex",
+     "dc": 13,
+     "skill": "skill.stealth",
+     "tags": [
+      "stealth",
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}一步一步踩在苔蘚上，靠近到只剩幾步遠。鹿抬起頭，黑亮的眼睛看著{我}，沒有逃。過了很久，牠才轉身，不慌不忙地走進了林子裡。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.whitespot_deer",
+        "level": 2
+       },
+       {
+        "type": "stress",
+        "delta": -8
+       },
+       {
+        "type": "xp",
+        "skill": "skill.stealth",
+        "amount": 8
+       }
+      ]
+     },
+     "failure": {
+      "text": "鹿的耳朵一轉，下一秒就跳進了林子裡，只留下幾片晃動的樹葉。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.whitespot_deer",
+        "level": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "watch",
+    "label": "遠遠看著",
+    "result": {
+     "text": "{我}靜靜地看著牠吃草，直到牠消失在霧裡。",
+     "effects": [
+      {
+       "type": "discover",
+       "kind": "creature",
+       "id": "cr.whitespot_deer",
+       "level": 1
+      },
+      {
+       "type": "stress",
+       "delta": -4
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.forest_edge"
+  ],
+  "when": {
+   "type": "hour",
+   "from": 5,
+   "to": 10
+  },
+  "chance": 0.5,
+  "cooldownHours": 24
+ },
+ {
+  "id": "ev.fe_wildflowers",
+  "title": "花海",
+  "category": "environment",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "沿著石牆走了一段，{我}發現一片小小的空地，開滿了淡紫和鵝黃的野花。蝴蝶在花叢間飛來飛去。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "pick",
+    "label": "摘一束花",
+    "result": {
+     "text": "{我}摘了一小束，用草莖綁好。也許可以送給誰。",
+     "effects": [
+      {
+       "type": "item",
+       "id": "item.wildflower",
+       "delta": 2
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "lie",
+    "label": "在花叢裡躺一會兒",
+    "timeMinutes": 30,
+    "result": {
+     "text": "{我}躺在花叢裡，看著天上的雲慢慢飄過。好久沒有這麼什麼都不想了。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": -10
+      },
+      {
+       "type": "need",
+       "id": "comfort",
+       "delta": 10
+      },
+      {
+       "type": "need",
+       "id": "hygiene",
+       "delta": -5
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.forest_edge"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "season",
+     "in": [
+      "spring",
+      "summer"
+     ]
+    },
+    {
+     "type": "weather",
+     "in": [
+      "clear",
+      "cloudy"
+     ]
+    }
+   ]
+  },
+  "chance": 0.4,
+  "cooldownHours": 72
+ },
+ {
+  "id": "ev.fe_wolf_den",
+  "title": "霧中的狼",
+  "category": "combat",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "循著爪印往東北走，霧越來越濃。突然，前方傳來一聲低吼。兩頭灰白色的大狼從霧裡走出來，擋在獸徑上。牠們很瘦，肋骨一根根看得見，眼睛裡不是兇狠，是不安。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "deterrent",
+    "label": "扔出驅狼香囊",
+    "require": {
+     "type": "item",
+     "id": "item.wolf_deterrent",
+     "gte": 1
+    },
+    "lockedHint": "需要驅狼香囊（希瑪會做）。",
+    "result": {
+     "text": "{我}把香囊扔到狼的面前。辛辣的氣味一散開，兩頭狼同時打了一個巨大的噴嚏，然後夾著尾巴，頭也不回地往北邊跑了。",
+     "effects": [
+      {
+       "type": "item",
+       "id": "item.wolf_deterrent",
+       "delta": -1
+      },
+      {
+       "type": "flag",
+       "id": "wolves_driven",
+       "value": true
+      },
+      {
+       "type": "xp",
+       "skill": "skill.survival",
+       "amount": 10
+      }
+     ]
+    }
+   },
+   {
+    "id": "torch",
+    "label": "點燃火把揮舞",
+    "require": {
+     "type": "item",
+     "id": "item.torch",
+     "gte": 1
+    },
+    "lockedHint": "需要火把。",
+    "check": {
+     "ability": "wis",
+     "dc": 11,
+     "skill": "skill.survival",
+     "tags": [
+      "fear",
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "火光在霧裡炸開。兩頭狼往後跳了一大步，低吼著，最後還是轉身逃走了。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.torch",
+        "delta": -1
+       },
+       {
+        "type": "flag",
+        "id": "wolves_driven",
+        "value": true
+       }
+      ]
+     },
+     "failure": {
+      "text": "火把冒了一陣濃煙就熄了。狼群逼了上來——",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.torch",
+        "delta": -1
+       },
+       {
+        "type": "combat",
+        "encounter": "enc.mist_wolves"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "fight",
+    "label": "迎戰",
+    "result": {
+     "text": "{我}拔出武器。",
+     "effects": [
+      {
+       "type": "combat",
+       "encounter": "enc.mist_wolves"
+      }
+     ]
+    }
+   },
+   {
+    "id": "retreat",
+    "label": "慢慢退後",
+    "result": {
+     "text": "{我}一步一步往後退，直到退出霧裡。狼沒有追來，但牠們還在那裡。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": 6
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.forest_edge"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "quest",
+     "id": "q.karl_wolves",
+     "state": "active",
+     "stage": "den"
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "flag",
+      "id": "wolves_driven"
+     }
+    }
+   ]
+  },
+  "priority": 5
+ },
+ {
+  "id": "ev.fe_lila_meets",
+  "title": "石牆邊的莉拉",
+  "category": "story",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "莉拉蹲在石牆上，抱著膝蓋，眼睛瞪得大大的，看著森林。她穿著一雙明顯是新買的靴子，背著一個塞得太滿的背包。看到{我}，她跳下來，差點摔倒。「你來了！這、這就是霧鈴森林……好安靜。比書上寫的還安靜。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "teach",
+    "label": "教她看獸徑上的足跡",
+    "check": {
+     "ability": "wis",
+     "dc": 11,
+     "skill": "skill.tracking",
+     "tags": [
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}蹲下來，指給她看泥地上的痕跡：「這是鹿，昨天晚上經過的。這是狐狸。這個……是松鼠在吵架。」莉拉聽得入迷，在小本子上畫了滿滿一頁。回去的路上，她一直在笑。「我第一次覺得，我真的可以做到。」",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.lila_dream",
+        "op": "complete"
+       },
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "respect",
+        "delta": 8
+       },
+       {
+        "type": "xp",
+        "skill": "skill.tracking",
+        "amount": 8
+       }
+      ]
+     },
+     "failure": {
+      "text": "足跡被霧氣弄得一團糟，{我}也看不太出來。但莉拉不在乎，她光是摸摸古樹上的鈴就很開心了。",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.lila_dream",
+        "op": "complete"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "bells",
+    "label": "帶她去看掛鈴古樹",
+    "result": {
+     "text": "莉拉站在古樹下，仰頭看著那些生鏽的鈴，看了很久很久。「我媽媽以前也說要帶我來。」她小聲說，「她說這些鈴會保護我們。」她伸手輕輕碰了一下最低的那個鈴。叮。",
+     "effects": [
+      {
+       "type": "quest",
+       "id": "q.lila_dream",
+       "op": "complete"
+      },
+      {
+       "type": "rel",
+       "npc": "npc.lila",
+       "axis": "intimacy",
+       "delta": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "send_back",
+    "label": "勸她早點回去",
+    "check": {
+     "ability": "cha",
+     "dc": 12,
+     "skill": "skill.persuasion",
+     "tags": [
+      "social"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "「森林不會跑掉。」{我}說，「等你準備好了，它還在這裡。」莉拉想了很久，點點頭。「下次，我要帶自己買齊的裝備來。」",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.lila_dream",
+        "op": "complete"
+       },
+       {
+        "type": "rel",
+        "npc": "npc.orm",
+        "axis": "trust",
+        "delta": 5
+       },
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "affinity",
+        "delta": -2
+       }
+      ]
+     },
+     "failure": {
+      "text": "「你跟我爸一樣！」莉拉氣鼓鼓地轉身就走。她的冒險，在森林邊緣就結束了。",
+      "effects": [
+       {
+        "type": "quest",
+        "id": "q.lila_dream",
+        "op": "fail"
+       },
+       {
+        "type": "rel",
+        "npc": "npc.lila",
+        "axis": "affinity",
+        "delta": -6
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.forest_edge"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "quest",
+     "id": "q.lila_dream",
+     "state": "active",
+     "stage": "meet"
+    },
+    {
+     "type": "npcAt",
+     "npc": "npc.lila",
+     "location": "loc.forest_edge"
+    }
+   ]
+  },
+  "priority": 6
+ },
+ {
+  "id": "ev.fe_seren_dawn",
+  "title": "古樹下的詩人",
+  "category": "npc",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "黎明前的林緣還很冷。掛鈴古樹下坐著一個人影——是那個精靈詩人。她閉著眼睛，手指在膝上的魯特琴弦上輕輕移動，卻一個音也沒有彈出來。她在「聽」。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "sit",
+    "label": "在她旁邊坐下",
+    "timeMinutes": 30,
+    "result": {
+     "text": "詩人沒有睜開眼睛，只是往旁邊挪了一點，讓出位子。你們一起聽著林子裡的聲音。過了很久，她輕聲說：「它們在叫。你聽見了嗎？這些鈴，在叫一個不在了的人。」",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "intimacy",
+       "delta": 5
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "affinity",
+       "delta": 4
+      },
+      {
+       "type": "flag",
+       "id": "heard_windless_bell",
+       "value": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "leave",
+    "label": "悄悄離開，不打擾她",
+    "result": {
+     "text": "{我}放輕腳步離開了。走遠了才聽見，身後傳來很輕很輕的一段哼唱。"
+    }
+   }
+  ],
+  "locations": [
+   "loc.forest_edge"
+  ],
+  "when": {
+   "type": "npcHere",
+   "npc": "npc.seren"
+  },
+  "once": true,
+  "priority": 3
+ },
+ {
+  "id": "ev.bg_bells_ring",
+  "title": "無風之鈴",
+  "category": "story",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}踏進鈴木深處的那一刻，空氣停止了流動。沒有風。一片葉子都沒有動。然後——\n\n叮。\n\n一個鈴響了。接著是另一個，再另一個。成千上萬的古鈴，在完全靜止的空氣裡，一個接一個地響了起來，像一場往北方流去的雨。鈴聲的盡頭，是森林北緣那座看不見的塔。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "follow",
+    "label": "跟著鈴聲走",
+    "result": {
+     "text": "鈴聲指引的方向很清楚：北方。舊瞭望塔就在那裡。",
+     "effects": [
+      {
+       "type": "flag",
+       "id": "bells_point_north",
+       "value": true
+      },
+      {
+       "type": "journal",
+       "text": "在鈴木深處親耳聽見了無風之鈴。鈴聲指向北方的舊瞭望塔。"
+      }
+     ]
+    }
+   },
+   {
+    "id": "study",
+    "label": "停下來仔細聽",
+    "check": {
+     "ability": "wis",
+     "dc": 13,
+     "skill": "skill.arcana",
+     "tags": [
+      "magic",
+      "perception"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "鈴聲不是亂響的。每個鈴都在重複同一段很短的節奏——三短一長，像在敲門。這是警報。北方有一口鐘需要被敲響，而它沒有。",
+      "effects": [
+       {
+        "type": "flag",
+        "id": "bells_point_north",
+        "value": true
+       },
+       {
+        "type": "flag",
+        "id": "knows_bell_rhythm",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.arcana",
+        "amount": 10
+       }
+      ]
+     },
+     "failure": {
+      "text": "鈴聲太多了，{我}分辨不出規律。只知道它們都在往北邊傳。",
+      "effects": [
+       {
+        "type": "flag",
+        "id": "bells_point_north",
+        "value": true
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.bell_grove"
+  ],
+  "when": {
+   "type": "not",
+   "cond": {
+    "type": "quest",
+    "id": "q.bells",
+    "state": "completed"
+   }
+  },
+  "once": true,
+  "priority": 6
+ },
+ {
+  "id": "ev.bg_moths",
+  "title": "鈴蛾之夜",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "夜裡的鈴木深處，成百隻銀色的大蛾從樹梢降下，停在鈴口上。牠們每一次拍翅，都發出幾乎聽不見的叮鈴聲。整座森林像在輕聲合唱。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "watch",
+    "label": "安靜地看",
+    "result": {
+     "text": "{我}看得入了迷。一隻鈴蛾停在{我的}手背上，翅膀一開一闔，留下了一點銀色的鱗粉。",
+     "effects": [
+      {
+       "type": "discover",
+       "kind": "creature",
+       "id": "cr.bell_moth",
+       "level": 2
+      },
+      {
+       "type": "stress",
+       "delta": -8
+      }
+     ]
+    }
+   },
+   {
+    "id": "collect",
+    "label": "小心地收集掉落的鱗粉",
+    "check": {
+     "ability": "dex",
+     "dc": 12,
+     "skill": "skill.gathering",
+     "tags": [
+      "labor"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}用一片大葉子接住了飄落的鱗粉，小心地收進空瓶裡。瓶子搖一搖，會發出很輕的叮鈴聲。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.moth_dust",
+        "delta": 1
+       },
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.bell_moth",
+        "level": 2
+       }
+      ]
+     },
+     "failure": {
+      "text": "鱗粉太輕了，一碰就散在空氣裡。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.bell_moth",
+        "level": 1
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "locations": [
+   "loc.bell_grove"
+  ],
+  "when": {
+   "type": "hour",
+   "from": 19,
+   "to": 4
+  },
+  "chance": 0.5,
+  "cooldownHours": 24
+ },
+ {
+  "id": "ev.bg_sprite",
+  "title": "燈菇精",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "一朵燈菇……動了。{我}揉揉眼睛——那不是菇，是一個巴掌大的小東西，頭上頂著一朵發光的菇傘，正躲在樹根後面偷看{我}。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "whisper",
+    "label": "蹲下來，輕聲跟牠說話",
+    "check": {
+     "ability": "wis",
+     "dc": 12,
+     "skill": "skill.animals",
+     "tags": [
+      "social",
+      "wild"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}用最輕的聲音說：「別怕。」小東西猶豫了一下，慢慢從樹根後面走出來。牠繞著{我}轉了一圈，菇傘的光一明一暗，像在思考什麼。然後牠跑到一棵樹下，用小手拍了拍地面——那裡的苔蘚下面，埋著一枚古老的銀幣。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.lantern_sprite",
+        "level": 2
+       },
+       {
+        "type": "item",
+        "id": "item.old_coin",
+        "delta": 1
+       },
+       {
+        "type": "xp",
+        "skill": "skill.animals",
+        "amount": 8
+       }
+      ]
+     },
+     "failure": {
+      "text": "小東西嚇得一縮，光一下子熄了。等{我}再找，牠已經不見了。",
+      "effects": [
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.lantern_sprite",
+        "level": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "mushroom",
+    "label": "放下一朵燈菇",
+    "require": {
+     "type": "item",
+     "id": "item.lantern_cap",
+     "gte": 1
+    },
+    "lockedHint": "需要一朵燈菇。",
+    "result": {
+     "text": "{我}把燈菇放在地上，退後幾步。小東西跑過來，抱著燈菇聞了聞，然後……把它頂在了自己頭上的菇傘旁邊。牠看起來很滿意。臨走前，牠在{我}的鞋子上拍了兩下。",
+     "effects": [
+      {
+       "type": "item",
+       "id": "item.lantern_cap",
+       "delta": -1
+      },
+      {
+       "type": "discover",
+       "kind": "creature",
+       "id": "cr.lantern_sprite",
+       "level": 3
+      },
+      {
+       "type": "stress",
+       "delta": -6
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.bell_grove"
+  ],
+  "when": {
+   "type": "hour",
+   "from": 19,
+   "to": 5
+  },
+  "chance": 0.4,
+  "cooldownHours": 48
+ },
+ {
+  "id": "ev.bg_toad",
+  "title": "會動的石頭",
+  "category": "exploration",
+  "trigger": "explore",
+  "text": [
+   {
+    "text": "{我}正想在一塊長滿苔蘚的石頭上坐下——石頭眨了眨眼睛。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "look",
+    "label": "仔細看看",
+    "result": {
+     "text": "是一隻大得驚人的蟾蜍，背上的苔蘚厚得能種花。牠慢吞吞地鼓了鼓喉嚨，咕——然後又變回了一塊石頭。",
+     "effects": [
+      {
+       "type": "discover",
+       "kind": "creature",
+       "id": "cr.moss_toad",
+       "level": 2
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 6
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.bell_grove"
+  ],
+  "when": {
+   "type": "weather",
+   "in": [
+    "rain",
+    "drizzle",
+    "fog",
+    "cloudy"
+   ]
+  },
+  "chance": 0.4,
+  "cooldownHours": 48
+ },
+ {
+  "id": "ev.wt_hush_beast",
+  "title": "守鈴塔的啞獸",
+  "category": "story",
+  "trigger": "enter",
+  "text": [
+   {
+    "text": "{我}一踏上小丘，所有的聲音就消失了。不是安靜——是被吃掉了。風吹動藤蔓，卻沒有聲音；{我}張開嘴，聽不見自己的呼吸。石台上，那口裂開的守鈴旁邊，蜷著一團沒有形狀的黑暗。它沒有臉，但{我}知道它在「看」。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "fight",
+    "label": "拔出武器",
+    "result": {
+     "text": "黑暗緩緩地浮了起來。",
+     "effects": [
+      {
+       "type": "combat",
+       "encounter": "enc.hush_beast"
+      }
+     ]
+    }
+   },
+   {
+    "id": "sneak",
+    "label": "趁它不注意，摸到守鈴旁邊撿碎片",
+    "check": {
+     "ability": "dex",
+     "dc": 15,
+     "skill": "skill.stealth",
+     "tags": [
+      "stealth"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "在一個沒有聲音的世界裡潛行，反而容易得多。{我}一步一步挪到守鈴旁，撿起一塊剝落的碎片，再一步一步退下小丘。黑暗始終沒有動。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.bell_shard",
+        "delta": 1
+       },
+       {
+        "type": "quest",
+        "id": "q.bells",
+        "op": "stage",
+        "stage": "shard"
+       },
+       {
+        "type": "xp",
+        "skill": "skill.stealth",
+        "amount": 15
+       },
+       {
+        "type": "flag",
+        "id": "hush_beast_present",
+        "value": true
+       },
+       {
+        "type": "move",
+        "location": "loc.bell_grove"
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}的腳碰到了一顆石子。在這個沒有聲音的地方，那一下震動卻像打雷一樣——黑暗猛地轉向了{我}。",
+      "effects": [
+       {
+        "type": "combat",
+        "encounter": "enc.hush_beast"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "fire",
+    "label": "點燃塔基的火晶苔",
+    "require": {
+     "type": "any",
+     "of": [
+      {
+       "type": "item",
+       "id": "item.torch",
+       "gte": 1
+      },
+      {
+       "type": "class",
+       "in": [
+        "class.inscriber"
+       ]
+      }
+     ]
+    },
+    "lockedHint": "需要火把，或刻印師的火焰刻印。",
+    "check": {
+     "ability": "int",
+     "dc": 13,
+     "skill": "skill.survival",
+     "tags": [
+      "fear"
+     ],
+     "dcMods": [
+      {
+       "when": {
+        "type": "flag",
+        "id": "knows_hush_beast"
+       },
+       "mod": -3,
+       "label": "知道它怕火"
+      }
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "火晶苔轟地燃起來，熾紅的光把整座小丘照亮。黑暗發出一種「沒有聲音的尖叫」，縮成一團，逃進了塔裡最深的陰影中。{我}趁機撿起守鈴旁的碎片。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.bell_shard",
+        "delta": 1
+       },
+       {
+        "type": "quest",
+        "id": "q.bells",
+        "op": "stage",
+        "stage": "shard"
+       },
+       {
+        "type": "flag",
+        "id": "hush_beast_present",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.survival",
+        "amount": 12
+       }
+      ]
+     },
+     "failure": {
+      "text": "苔蘚太潮濕，只冒出一陣白煙。黑暗被激怒了——",
+      "effects": [
+       {
+        "type": "combat",
+        "encounter": "enc.hush_beast"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "study",
+    "label": "退到小丘邊緣，研究它",
+    "check": {
+     "ability": "int",
+     "dc": 14,
+     "skill": "skill.arcana",
+     "tags": [
+      "knowledge",
+      "magic"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}強迫自己冷靜下來觀察。那東西不是活的——它是一個「洞」，一塊聲音被挖走後留下的空白。它被困在這裡，是因為守鈴裂了。只要守鈴重新響起，它就會被填滿、消失。不需要打倒它，只需要修好鐘。{我}在它的邊緣撿到了一塊剝落的鈴片，悄悄退開了。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.bell_shard",
+        "delta": 1
+       },
+       {
+        "type": "quest",
+        "id": "q.bells",
+        "op": "stage",
+        "stage": "shard"
+       },
+       {
+        "type": "discover",
+        "kind": "creature",
+        "id": "cr.hush_beast",
+        "level": 3
+       },
+       {
+        "type": "flag",
+        "id": "hush_beast_present",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.arcana",
+        "amount": 15
+       }
+      ]
+     },
+     "failure": {
+      "text": "{我}看得頭昏腦脹，耳朵開始刺痛。在被那股靜默吞沒之前，{我}踉蹌地退下了小丘。",
+      "effects": [
+       {
+        "type": "status",
+        "id": "hush_touched",
+        "hours": 6
+       },
+       {
+        "type": "move",
+        "location": "loc.bell_grove"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "song",
+    "label": "哼唱壁畫上的那段旋律",
+    "when": {
+     "type": "flag",
+     "id": "knows_melody_fragment"
+    },
+    "check": {
+     "ability": "cha",
+     "dc": 13,
+     "skill": "skill.performance",
+     "tags": [
+      "performance",
+      "magic"
+     ]
+    },
+    "outcomes": {
+     "success": {
+      "text": "{我}張開嘴，哼出那兩個在壁畫上學到的音。在沒有聲音的世界裡，那兩個音竟然清清楚楚地響了起來。黑暗顫抖了一下，像被什麼東西刺痛，往後退開了。{我}撿起守鈴旁的碎片。",
+      "effects": [
+       {
+        "type": "item",
+        "id": "item.bell_shard",
+        "delta": 1
+       },
+       {
+        "type": "quest",
+        "id": "q.bells",
+        "op": "stage",
+        "stage": "shard"
+       },
+       {
+        "type": "flag",
+        "id": "hush_beast_present",
+        "value": true
+       },
+       {
+        "type": "xp",
+        "skill": "skill.performance",
+        "amount": 12
+       }
+      ]
+     },
+     "failure": {
+      "text": "聲音卡在喉嚨裡，怎麼也唱不出來。黑暗朝{我}湧了過來——",
+      "effects": [
+       {
+        "type": "combat",
+        "encounter": "enc.hush_beast"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "retreat",
+    "label": "轉身離開",
+    "result": {
+     "text": "{我}退下小丘。聲音一點一點地回來了。{我}的手在發抖。",
+     "effects": [
+      {
+       "type": "status",
+       "id": "hush_touched",
+       "hours": 3
+      },
+      {
+       "type": "move",
+       "location": "loc.bell_grove"
+      }
+     ]
+    }
+   }
+  ],
+  "locations": [
+   "loc.old_watchtower"
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "not",
+     "cond": {
+      "type": "item",
+      "id": "item.bell_shard",
+      "gte": 1
+     }
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "flag",
+      "id": "hush_beast_defeated"
+     }
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "quest",
+      "id": "q.bells",
+      "state": "completed"
+     }
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "quest",
+       "id": "q.bells",
+       "state": "inactive"
+      },
+      {
+       "type": "quest",
+       "id": "q.bells",
+       "state": "active",
+       "stage": "grove"
+      },
+      {
+       "type": "quest",
+       "id": "q.bells",
+       "state": "active",
+       "stage": "tower"
+      }
+     ]
+    }
+   ]
+  },
+  "priority": 6,
+  "cooldownHours": 1
+ },
+ {
+  "id": "ev.wt_seren_sings",
+  "title": "守鈴之律",
+  "category": "story",
+  "trigger": "follow",
+  "text": [
+   {
+    "text": "賽倫站在守鈴前，閉上眼睛，張口唱了起來。那不是低律，也不是任何你聽過的歌。那是一段古老的、帶著光的旋律——每一個音都像在把什麼東西縫回去。守鈴在她的歌聲中嗡嗡共鳴，鈴身上的裂痕，竟然一點一點地亮了起來，然後合攏了。\n\n她唱完時，淚流滿面。「四百年了，」她說，「終於有一首律，是用來修補的。」"
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "label": "靜靜看著她",
+    "result": {
+     "text": "森林裡的上千個鈴，同時輕輕響了一聲，像在道謝。",
+     "effects": [
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "intimacy",
+       "delta": 10
+      },
+      {
+       "type": "rel",
+       "npc": "npc.seren",
+       "axis": "affinity",
+       "delta": 10
+      },
+      {
+       "type": "memory",
+       "npc": "npc.seren",
+       "tag": "sang_at_bell",
+       "importance": 5,
+       "valence": 5,
+       "text": "一起在守鈴前唱出了守鈴之律"
+      },
+      {
+       "type": "flag",
+       "id": "seren_sang_ward",
+       "value": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev.wt_after",
+  "title": "守鈴響起之後",
+  "category": "story",
+  "trigger": "follow",
+  "text": [
+   {
+    "text": "餘音在森林裡迴盪了很久很久。等一切都安靜下來，{我}才發現，這種安靜是不一樣的——是有鳥叫、有風聲、有遠處溪水聲的那種安靜。是「活著」的安靜。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "seren",
+    "label": "（若賽倫在場）請她唱完那首歌",
+    "when": {
+     "type": "all",
+     "of": [
+      {
+       "type": "flag",
+       "id": "seren_will_sing"
+      },
+      {
+       "type": "npcHere",
+       "npc": "npc.seren"
+      }
+     ]
+    },
+    "result": {
+     "text": "賽倫走上前。",
+     "next": "ev.wt_seren_sings"
+    }
+   },
+   {
+    "id": "ok",
+    "label": "深吸一口氣",
+    "result": {
+     "text": "{我}在石台上坐了一會兒，然後開始往回走。鎮上的人應該會想知道這件事。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": -10
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev.dream_bells",
+  "title": "鈴聲之夢",
+  "category": "personal",
+  "trigger": "sleep",
+  "text": [
+   {
+    "text": "夢裡，{我}站在一座很高的塔上。四周什麼聲音都沒有。有一個看不清臉的人遞給{我}一把錘子，說了一句話——{我}看見他的嘴在動，卻聽不見。醒來時，耳朵裡還殘留著一聲很遠的「噹」。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "label": "醒來",
+    "result": {
+     "text": "{我}在床上躺了一會兒，盯著天花板。",
+     "effects": [
+      {
+       "type": "stress",
+       "delta": 3
+      },
+      {
+       "type": "flag",
+       "id": "dreamed_bells",
+       "value": true
+      }
+     ]
+    }
+   }
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "quest",
+     "id": "q.bells",
+     "state": "active"
+    },
+    {
+     "type": "not",
+     "cond": {
+      "type": "flag",
+      "id": "dreamed_bells"
+     }
+    }
+   ]
+  },
+  "chance": 0.6,
+  "priority": 2
+ },
+ {
+  "id": "ev.dream_home",
+  "title": "故鄉之夢",
+  "category": "personal",
+  "trigger": "sleep",
+  "text": [
+   {
+    "text": "{我}夢見了上游的麥田。風把麥浪吹成一片金色的海，遠處有人在喊{我}的名字。醒來時，枕頭有一點濕。",
+    "when": {
+     "type": "background",
+     "in": [
+      "bg.farmhand"
+     ]
+    }
+   },
+   {
+    "text": "{我}夢見了書院的圖書館，書架高得看不見頂。每一本書都在低聲說話，但{我}一本也打不開。",
+    "when": {
+     "type": "background",
+     "in": [
+      "bg.scholar"
+     ]
+    }
+   },
+   {
+    "text": "{我}夢見了北境的雪。一片白茫茫裡，有人在喊口令，聲音被風吹散了。{我}伸手去摸胸前的軍牌，醒了過來。",
+    "when": {
+     "type": "background",
+     "in": [
+      "bg.veteran"
+     ]
+    }
+   },
+   {
+    "text": "{我}夢見了一條沒有盡頭的路。路邊站著很多人，每個人都在跟{我}揮手道別。",
+    "when": {
+     "type": "background",
+     "in": [
+      "bg.wanderer"
+     ]
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "label": "醒來",
+    "result": {
+     "text": "夢的感覺慢慢淡去了。",
+     "effects": [
+      {
+       "type": "need",
+       "id": "social",
+       "delta": -5
+      }
+     ]
+    }
+   }
+  ],
+  "chance": 0.25,
+  "cooldownHours": 120
+ },
+ {
+  "id": "ev.night_storm",
+  "title": "雷雨夜",
+  "category": "environment",
+  "trigger": "sleep",
+  "text": [
+   {
+    "text": "半夜，一聲巨響把{我}震醒。窗外電光一閃，整個房間亮得像白天。雨水猛烈地打在屋頂上，遠處傳來渡口的船互相碰撞的聲音。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "sleep",
+    "label": "把被子拉過頭，繼續睡",
+    "result": {
+     "text": "雷聲漸漸遠了。{我}在雨聲中又睡著了。",
+     "effects": [
+      {
+       "type": "need",
+       "id": "energy",
+       "delta": -5
+      }
+     ]
+    }
+   },
+   {
+    "id": "window",
+    "label": "起來看看窗外",
+    "result": {
+     "text": "閃電照亮了整條河。那一瞬間，{我}好像看見北邊的森林上空，有什麼東西也閃了一下——不是閃電的顏色。",
+     "effects": [
+      {
+       "type": "need",
+       "id": "energy",
+       "delta": -8
+      },
+      {
+       "type": "flag",
+       "id": "saw_storm_flash",
+       "value": true
+      }
+     ]
+    }
+   }
+  ],
+  "when": {
+   "type": "weather",
+   "in": [
+    "storm"
+   ]
+  },
+  "chance": 0.7,
+  "cooldownHours": 24
+ },
+ {
+  "id": "ev.dawn_bells",
+  "title": "清晨的鐘聲",
+  "category": "daily",
+  "trigger": "time",
+  "text": [
+   {
+    "text": "清晨六點，鎮上的鈴在晨風裡響成一片。遠處有公雞在叫，麵包店的煙囪開始冒煙。白蘆渡醒了。"
+   }
+  ],
+  "choices": [],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "hour",
+     "from": 6,
+     "to": 7
+    },
+    {
+     "type": "weather",
+     "in": [
+      "clear",
+      "cloudy"
+     ]
+    }
+   ]
+  },
+  "chance": 0.5,
+  "cooldownHours": 20
+ },
+ {
+  "id": "ev.weather_rain_start",
+  "title": "驟雨",
+  "category": "environment",
+  "trigger": "time",
+  "text": [
+   {
+    "text": "天空忽然暗了下來。幾秒鐘後，豆大的雨點就劈哩啪啦地落了下來。"
+   }
+  ],
+  "choices": [
+   {
+    "id": "shelter",
+    "label": "找地方躲雨",
+    "result": {
+     "text": "{我}縮在屋簷下，看著雨水在地上濺成一朵朵小花。"
+    }
+   },
+   {
+    "id": "dance",
+    "label": "乾脆在雨裡站著",
+    "result": {
+     "text": "{我}仰起臉，讓雨水打在臉上。冰涼的，有一點泥土的味道。",
+     "effects": [
+      {
+       "type": "status",
+       "id": "wet",
+       "hours": 3
+      },
+      {
+       "type": "need",
+       "id": "fun",
+       "delta": 8
+      },
+      {
+       "type": "need",
+       "id": "hygiene",
+       "delta": 5
+      }
+     ]
+    }
+   }
+  ],
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "weather",
+     "in": [
+      "rain",
+      "storm"
+     ]
+    },
+    {
+     "type": "location",
+     "in": [
+      "loc.market",
+      "loc.dock",
+      "loc.reedbank",
+      "loc.forest_edge"
+     ]
+    }
+   ]
+  },
+  "chance": 0.3,
+  "cooldownHours": 24
+ }
+]
